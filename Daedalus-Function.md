@@ -21,7 +21,7 @@ This section gives a technical overview for understanding how the external Daeda
 
 When the game is booted, the `GvrBootstrapper.LoadGothicVM(g1Dir: string)` call initializes the ZenKit VM. The call looks as follows:
 
-![VM initialization](./diagrams/Daedalus-vm-external-init.drawio.png)
+![VM initialization](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/2b671ffa-f82f-4a97-8beb-f82bf66399a7)
 
 As can be seen, the `VmGothicExternals` is GothicVR's internal layer for communicating with the ZenKit VM; which handles the execution of the Gothic Daedalus scripts.
 
@@ -31,7 +31,7 @@ In the above diagram you can see that the `VmGothicExternals` registers each sin
 
 When executing the Daedalus scripts, the ZenKit VM will then look up which of our functions is registered for the specific one being called. It will then execute our registered function and pass the `vmPtr` object which can be used to retrieve the function's parameters. The process is being described in the following diagram:
 
-![External function execution from VM](./diagrams/Daedalus-vm-external-execution.drawio.png)
+![External function execution from VM](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/147ed4f9-c673-41bb-bee6-261d2171f9b0)
 
 The above call will be executed when the invocation of an external function is found in a Daedalus script while evaluating it in the ZenKit VM.
 
