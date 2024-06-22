@@ -1,5 +1,3 @@
-# Player's Guide
-
 ## Setup
 
 This section contains any relevant info to get your installation of GothicVR up and running.
