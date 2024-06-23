@@ -1,0 +1,1 @@
+<p align="center">Copyright © 2024. UnZENity Contributors</p>
