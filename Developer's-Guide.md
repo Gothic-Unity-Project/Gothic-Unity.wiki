@@ -2,20 +2,14 @@
 <img src="https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/e0dfc27e-02b0-4558-a927-d8163a51205a" alt="Gothic UnZENity Logo left of text 'Developer's Guide'">
 </p>
 
-First make sure that your UnZENity installation is working. The setup instructions can be found in [[Player's Guide]].
+This documentation is for developers of Gothic-UnZENity only. If you need support on playing the game, please visit [[Player's Guide]].
 
-## Git LFS
+# 1. Setup
 
-The UnZENity repository uses `git lfs`. Please set it up via `git lfs install` to check out binary data (e.g. shared libraries inside `Dependencies`).
+## Troubleshooting
 
-## ZenKitCS and ZenKitCAPI
-
-These projects are required if you need to change interface methods for fetching ZenKit data or you want to execute tests for loading Gothic assets.
-
-**Instructions:**
-1. Check out [ZenKitCS](https://github.com/GothicKit/ZenKitCS) and/or [ZenKitCAPI](https://github.com/GothicKit/ZenKitCAPI)
-1. Check the `README.md` file(s) for build and test instructions
-1. If you built a new version, then put the created libraries (`ZenKit.dll`, `zenkitcapi.dll`, `libzenkitcapi.so`) into the UnZENity folder at `Assets/GothicVR/Dependencies`
-
-> [!TIP]
-> Latest builds of all three libs are stored in one package at ZenKitCS' repository [GitHub Action page](https://github.com/GothicKit/ZenKitCS/actions)
+**Q: When I start UnityEditor for the first time, I receive the following error: `The type or namespace name 'HurricaneVR' could not be found (are you missing a using directive or an assembly reference?)`**  
+A: By default, our project is configured to work with Hurricane VR. To use this paid asset, you need to import your own installation inside /Assets/HurricaneVR. Alternatively, switch to XR Interaction Toolkit (legacy) to test the game in certain areas. For this, you need to do the following changes:
+1. You need to change _/ProjectSettings/ProjectSettings.asset_ and remove _GUZ_HVR_INSTALLED_ from key _Standalone_
+2. Open up the Bootstrap scene and double click on _GameManager.Config_. The configured _GameConfiguration.asset_ will open, where you can change _Controls.GameControls_ from _HVR_ to _XRIT_
+3. Hit start end enjoy Gothic-UnZENity
