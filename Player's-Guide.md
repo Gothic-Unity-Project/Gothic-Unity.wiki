@@ -79,10 +79,10 @@ You can confirm the correct file structure by listing it with `adb shell ls /sto
 
 The `GameSettings.json` file can be used to modify some of UnZENity's settings.
 
-| Setting                | Location          | Required        | Example                                                   | Description                                                                                                                                                                                                 |
-|------------------------|-------------------|-----------------|-----------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| GothicIPath            | GameSettings.json | No | C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic | (PCVR only) UnZENity requires a full Gothic1 installation/file-dump at runtime. Name its location here (Windows users: Escape the backslash with `\\`). If not provided, the default Steam installation directory is used. <br>This setting gets ignored on Android (e.g. Pico 4/Quest 2). |
-| LogLevel               | GameSettings.json | No              | Warning                                                   | Defines the level of logging that will be saved. Values are: Debug/Warning/Error/Exception.                                                                                                                 |
+| Setting | Location | Required | Default | Description |
+|----|----|----|----|----|
+| GothicIPath | GameSettings.json | No | PCVR: C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic <br/> Pico4/Quest2: /storage/emulated/0/Android/data/com.GothicUnZENityProject.GothicUnZENity/files/Gothic1 | (PCVR only) UnZENity requires a full Gothic1 installation/file-dump at runtime. Name its location here (Windows users: Escape the backslash with `\\`). <br>This setting gets ignored on Android (e.g. Pico 4/Quest 2). |
+| LogLevel | GameSettings.json | No | Warning | Defines the level of logging that will be saved. Values are: Debug/Warning/Error/Exception. |
 
 Where to find the `GameSettings.json`:
 * **PCVR:** Location is inside download/installation directory: `.\GVR_Data\StreamingAssets\GameSettings.json`
