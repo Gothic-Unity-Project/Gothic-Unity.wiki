@@ -36,10 +36,10 @@ Information on where the `GameSettings.json` is located and more about the other
 
 #### Platform: Pico 4 and Quest 2
 
-To get the Gothic assets onto your headset you have to copy them to the UnZENity data directory on your headset: `/storage/emulated/0/Android/data/com.GothicUnZENity/files/Gothic1/`. After the copy, the folder should look something like the following. Make sure that the Gothic1's game files are in their own `files/Gothic1` subfolder!
+To get the Gothic assets onto your headset you have to copy them to the UnZENity data directory on your headset: `/sdcard/Android/data/com.GothicUnZENity/files/Gothic1/`. After the copy, the folder should look something like the following. Make sure that the Gothic1's game files are in their own `files/Gothic1` subfolder!
 
 ```
-/storage/emulated/0/Android/data/com.GothicUnZENity
+/sdcard/Android/data/com.GothicUnZENity
 ├── files
 |   ├── GameSettings.json (Automatically created during first game start. It's values can be altered.)
 |   ├── Gothic-UnZENity.log.txt (Re-created during every game start. Useful for troubleshootings.)
@@ -68,9 +68,9 @@ To copy your game files onto your device you can use `adb` (or `SideQuest`). To 
 
 Firstly, check if your headset can be reached from your PC with `adb devices`. This should list at least one device; if it shows more than one, make sure to specify your headset in the following commands with `adb -s <ID> ...`.
 
-If your headset is correctly connected, use `adb push <Path to your Gothic dir>/* /storage/emulated/0/Android/data/com.GothicUnZENityProject.GothicUnZENity/files/`.
+If your headset is correctly connected, use `adb push <Path to your Gothic dir>/* /sdcard/Android/data/com.GothicUnZENityProject.GothicUnZENity/files/`.
 
-You can confirm the correct file structure by listing it with `adb shell ls /storage/emulated/0/Android/data/com.GothicUnZENityProject.GothicUnZENity/files/`.
+You can confirm the correct file structure by listing it with `adb shell ls /sdcard/Android/data/com.GothicUnZENityProject.GothicUnZENity/files/`.
 </td>
 </tbody>
 </table>
@@ -81,18 +81,18 @@ The `GameSettings.json` file can be used to modify some of UnZENity's settings.
 
 | Setting | Location | Required | Default | Description |
 |----|----|----|----|----|
-| GothicIPath | GameSettings.json | No | PCVR: C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic <br/> Pico4/Quest2: /storage/emulated/0/Android/data/com.GothicUnZENityProject.GothicUnZENity/files/Gothic1 | (PCVR only) UnZENity requires a full Gothic1 installation/file-dump at runtime. Name its location here (Windows users: Escape the backslash with `\\`). <br>This setting gets ignored on Android (e.g. Pico 4/Quest 2). |
+| GothicIPath | GameSettings.json | No | - **PCVR:** C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic <br/> - **Android (Pico4/Quest2):** /sdcard/Android/data/com.GothicUnZENity/files/Gothic1 | (PCVR only) UnZENity requires a full Gothic1 installation/file-dump at runtime. Name its location here (Windows users: Escape the backslash with `\\`). <br>This setting gets ignored on Android (e.g. Pico 4/Quest 2). |
 | LogLevel | GameSettings.json | No | Warning | Defines the level of logging that will be saved. Values are: Debug/Warning/Error/Exception. |
 
 Where to find the `GameSettings.json`:
 * **PCVR:** Location is inside download/installation directory: `.\GVR_Data\StreamingAssets\GameSettings.json`
-* **Mobile VR (Quest2/Pico4):** After starting the game for the first time (and/or the file doesn't exist), it will create the `GameSettings.json` file at `/storage/emulated/0/Android/data/com.GothicUnZENityProject.GothicUnZENity/files/GameSettings.json`
+* **Mobile VR (Quest2/Pico4):** After starting the game for the first time (and/or the file doesn't exist), it will create the `GameSettings.json` file at `/sdcard/Android/data/com.GothicUnZENity/files/GameSettings.json`
 
 # Logging
 
 Where to find the log files?
 * **PCVR:** Location directory for the logging file: `%USERPROFILE%\AppData\LocalLow\GothicUnZENityProject\GothicUnZENity\Gothic-UnZENity.log.txt`
-* **Mobile VR (Quest2/Pico4):** Location directory for the logging file:`/storage/emulated/0/Android/data/com.GothicUnZENity/files/Gothic-UnZENity.log.txt`
+* **Mobile VR (Quest2/Pico4):** Location directory for the logging file:`/sdcard/Android/data/com.GothicUnZENity/files/Gothic-UnZENity.log.txt`
 
 # How to Play
 TBD
