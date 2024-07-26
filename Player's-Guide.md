@@ -91,7 +91,7 @@ Where to find the `GameSettings.json`:
 # Logging
 
 Where to find the log files?
-* **PCVR:** Location directory for the logging file: `C:\Users\%USERPROFILE%\AppData\LocalLow\GothicUnZENityProject\GothicUnZENity\gothicunzenity_log.txt`
+* **PCVR:** Location directory for the logging file: `%USERPROFILE%\AppData\LocalLow\GothicUnZENityProject\GothicUnZENity\Gothic-UnZENity.log.txt`
 * **Mobile VR (Quest2/Pico4):** Location directory for the logging file:`/storage/emulated/0/Android/data/com.GothicUnZENity/files/Gothic-UnZENity.log.txt`
 
 # How to Play
