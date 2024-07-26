@@ -25,7 +25,10 @@ To comply with the Gothic Modding License, the project does not contain any of t
 When playing on PC, all you will need to do is point UnZENity to your Gothic 1 installation directory. This can be done by setting the path in the [GameSettings](#configuration). This needs to be done before starting the game.
 
 > [!NOTE]
-> The default installation path for the Steam version of Gothic is `C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic` — where the backslashes are already escaped so that you can copy this string directly into your `GameSettings.json`.
+> The default installation path for the Steam version of Gothic is automatically used, if you don't provide something different. It's location is `C:\Program Files (x86)\Steam\steamapps\common\Gothic`.
+
+> [!NOTE]
+> If you want to alter the location of Gothic installation, please make sure you escape your path with double backslashes. e.g. `C:\\MyGames\\Gothic`
 
 Information on where the `GameSettings.json` is located and more about the other settings can be found in the [GameSettings](#configuration) section.
 
@@ -33,25 +36,26 @@ Information on where the `GameSettings.json` is located and more about the other
 
 #### Platform: Pico 4 and Quest 2
 
-To get the Gothic assets onto your headset you have to copy them to the UnZENity data directory on your headset: `/storage/emulated/0/Android/data/com.GothicUnZENityProject.GothicUnZENity/files/`. After the copy, the folder should look something like the following (Where required folders are marked; the other directories can be removed). Make sure that the Gothic game files are **not** in their own `files/Gothic` subfolder!
+To get the Gothic assets onto your headset you have to copy them to the UnZENity data directory on your headset: `/storage/emulated/0/Android/data/com.GothicUnZENity/files/Gothic1/`. After the copy, the folder should look something like the following. Make sure that the Gothic1's game files are in their own `files/Gothic1` subfolder!
 
 ```
-/storage/emulated/0/Android/data/com.GothicUnZENityProject.GothicUnZENity
+/storage/emulated/0/Android/data/com.GothicUnZENity
 ├── files
-│   ├── ...
-│   ├── GameSettings.json (already installed)
-│   ├── Data (required)
-│   ├── DirectX 8.0
-│   ├── launcher
-│   ├── Miles
-│   ├── Readme.htm
-│   ├── Saves
-│   ├── system
-│   ├── VDFS.CFG
-│   └── _work (required)
+|   ├── GameSettings.json (Automatically created during first game start. It's values can be altered.)
+|   ├── Gothic-UnZENity.log.txt (Re-created during every game start. Useful for troubleshootings.)
+│   ├── Gothic1
+│       ├── Data
+│       ├── DirectX 8.0
+│       ├── launcher
+│       ├── Miles
+│       ├── Readme.htm
+│       ├── Saves
+│       ├── system
+│       ├── VDFS.CFG
+│       └── _work
 ```
 
-To copy your game files onto your device you can use `adb`. To access your headset's files you have to enable the Developer Mode in your headset's settings.
+To copy your game files onto your device you can use `adb` (or `SideQuest`). To access your headset's files you have to enable the Developer Mode in your headset's settings.
 
 > [!NOTE]
 > The following assumes you have adb installed, the Developer Mode enabled and your headset connected to your PC - if not, see below
@@ -77,11 +81,8 @@ The `GameSettings.json` file can be used to modify some of UnZENity's settings.
 
 | Setting                | Location          | Required        | Example                                                   | Description                                                                                                                                                                                                 |
 |------------------------|-------------------|-----------------|-----------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| GothicIPath            | GameSettings.json | Yes (PCVR only) | C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic | UnZENity requires a full Gothic1 installation/file-dump at runtime. Name its location here (Windows users: Escape the backslash with `\\`). <br>This setting gets ignored on Android (e.g. Pico 4/Quest 2). |
-| GothicILanguage        | GameSettings.json | Yes             | en                                                        | Name of the language, Gothic is installed with: cs/en/de/fr/it/pl/es/ru                                                                                                                                     |
+| GothicIPath            | GameSettings.json | No | C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic | (PCVR only) UnZENity requires a full Gothic1 installation/file-dump at runtime. Name its location here (Windows users: Escape the backslash with `\\`). If not provided, the default Steam installation directory is used. <br>This setting gets ignored on Android (e.g. Pico 4/Quest 2). |
 | LogLevel               | GameSettings.json | No              | Warning                                                   | Defines the level of logging that will be saved. Values are: Debug/Warning/Error/Exception.                                                                                                                 |
-| GothicMenuFontPath     | GameSettings.json | No              | Gothic_Titel_Offiziell.ttf                                | Font which is used within Gothic Menu. .ttf/.otf supported. Feel free to check (e.g.) on worldofgothic for some cool fonts. If not defined, the game will fallback to a default font.                       |
-| GothicSubtitleFontPath | GameSettings.json | No              | Gothic_Ingame_Offiziell.ttf                               | Same like font setting above but for subtitles in game.                                                                                                                                                     |
 
 Where to find the `GameSettings.json`:
 * **PCVR:** Location is inside download/installation directory: `.\GVR_Data\StreamingAssets\GameSettings.json`
@@ -91,7 +92,7 @@ Where to find the `GameSettings.json`:
 
 Where to find the log files?
 * **PCVR:** Location directory for the logging file: `C:\Users\%USERPROFILE%\AppData\LocalLow\GothicUnZENityProject\GothicUnZENity\gothicunzenity_log.txt`
-* **Mobile VR (Quest2/Pico4):** Location directory for the logging file:`/storage/emulated/0/Android/data/com.GothicUnZENityProject.GothicUnZENity/files/gothicunzenity_log.txt`
+* **Mobile VR (Quest2/Pico4):** Location directory for the logging file:`/storage/emulated/0/Android/data/com.GothicUnZENity/files/Gothic-UnZENity.log.txt`
 
 # How to Play
 TBD
