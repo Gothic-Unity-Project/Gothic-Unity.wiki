@@ -2,10 +2,11 @@
 [Home](Home)<br>
 
 **Overview**<br>
-[Player's Guide](Player's-Guide)<br>
-[Developer's Guide](Developer's-Guide)<br>
+[Player's Guide](/Player/Home)<br>
+[Developer's Guide](/Developer/Home)<br>
 
 **Developers**<br>
-[Unity Setup](Unity-Setup)<br>
-[Developer Hints](Developer-Hints)<br>
-[Daedalus Function](Daedalus-Function)<br>
+[Unity Setup](/Developer/Unity-Setup)<br>
+[Developer Hints](/Developer/Developer-Hints)<br>
+[Daedalus Function](/Developer/Daedalus-Function)<br>
+[Hurricane VR Hints](/Developer/Hurricane-VR-Hints)<br>
