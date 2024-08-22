@@ -2,7 +2,7 @@
 [[Home|Home]]<br>
 
 **Overview**<br>
-[[Player's Guide|Player/Player's-Guide]]<br>
+[Player's Guide](wiki/Player/Player's-Guide]<br>
 [[Developer's Guide|Developer/Player's-Guide]]<br>
 
 **Developers**<br>
