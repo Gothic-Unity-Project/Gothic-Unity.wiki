@@ -1,5 +1,3 @@
-# P!
-
 <p align="center"><img src="https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/285c43fc-16ef-44f8-a4a5-978f01db00ab" alt="Gothic UnZENity Logo left of text 'Player's Guide'"></p>
 
 <p align="center"><a href="#setup">Setup</a> (<a href="#platform-pcvr">Windows</a> | <a href="#platform-pico-4-and-quest-2">Pico 4 / Quest 2</a>) | <a href="#configuration">Configuration</a> | <a href="#how-to-play">Playing</a></p>
