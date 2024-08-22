@@ -1,8 +1,8 @@
 **Contents**<br>
-[[Home|Home]]<br>
+[Home](Home)<br>
 
 **Overview**<br>
-[[Player/Player's-Guide]]<br>
+[Player's Guide](wiki/Player/Player's-Guide)<br>
 [[Developer/Player's-Guide]]<br>
 
 **Developers**<br>
