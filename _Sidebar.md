@@ -2,8 +2,8 @@
 [Home](Home)<br>
 
 **Overview**<br>
-[Player's Guide](Player-Player's-Guide)<br>
-[[Developer/Player's-Guide]]<br>
+[Player's Guide](Player's-Guide)<br>
+[[Developer's-Guide]]<br>
 
 **Developers**<br>
 [[Developer/Unity-Setup]]<br>
