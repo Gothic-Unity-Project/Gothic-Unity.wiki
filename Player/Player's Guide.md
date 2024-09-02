@@ -36,7 +36,12 @@ Information on where the `GameSettings.json` is located and more about the other
 
 #### Platform: Pico 4 and Quest 2
 
-To get the Gothic assets onto your headset you have to copy them to the UnZENity data directory on your headset: `/sdcard/Android/data/com.GothicUnZENity/files/Gothic1/`. After the copy, the folder should look something like the following. Make sure that the Gothic1's game files are in their own `files/Gothic1` subfolder!
+To get the Gothic assets onto your headset you have to copy them to the UnZENity data directory on your headset: `/sdcard/Android/data/com.GothicUnZENity/files/Gothic1/`. Make sure that the Gothic1's game files are in their own subfolder (`files/Gothic1`).
+
+> [!NOTE]
+> Start the game once to let it create the folder structures automatically for you. Hit play and stop the game once, then copy your Gothic1 files into these folders afterwards.
+
+After copy of your Gothic1 game files, the folders should look something like the following. 
 
 ```
 /sdcard/Android/data/com.GothicUnZENity
