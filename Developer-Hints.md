@@ -41,8 +41,9 @@ The named UnZENity modules leverage Unity's C# modules to define proper dependen
 > [!NOTE]
 > If you need to add a dependency to a Unity package/module or another UnZENity module, please follow [this guide --> Referencing another Assembly](https://docs.unity3d.com/Manual/ScriptCompilationAssemblyDefinitionFiles.html
 ).
+>
 > ![image](https://github.com/user-attachments/assets/5e020637-63de-419f-bbab-be764807d410)
-)
+
 
 The dependency graph goes like this: Every module depends from UnZENity.Core and has no interaction with other UnZENity modules.
 ```
