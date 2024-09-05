@@ -99,5 +99,14 @@ Where to find the log files?
 * **PCVR:** Location directory for the logging file: `%USERPROFILE%\AppData\LocalLow\GothicUnZENityProject\GothicUnZENity\Gothic-UnZENity.log.txt`
 * **Mobile VR (Quest2/Pico4):** Location directory for the logging file:`/sdcard/Android/data/com.GothicUnZENity/files/Gothic-UnZENity.log.txt`
 
-# How to Play
+
+# Controls
+
+## Quest2
+![Quest2 controls](../Player/_images/Quest2_controller-mapping.png)
+
+## Valve Index
+TBD
+
+## HTC Vive
 TBD
