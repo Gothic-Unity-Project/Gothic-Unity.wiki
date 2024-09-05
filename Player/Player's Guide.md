@@ -103,7 +103,7 @@ Where to find the log files?
 # Controls
 
 ## Quest2
-![Quest2 controls](../Player/_images/Quest2_controller-mapping.png)
+![Quest2 controls](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Quest2_controller-mapping.png)
 
 ## Valve Index
 TBD
