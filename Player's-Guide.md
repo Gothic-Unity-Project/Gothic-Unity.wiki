@@ -1,5 +1,25 @@
 <p align="center"><img src="https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/285c43fc-16ef-44f8-a4a5-978f01db00ab" alt="Gothic UnZENity Logo left of text 'Player's Guide'"></p>
 
+# Table of Contents  
+[Setup](#setup)
+[Setup](#setup)
+[Setup](#setup)
+[Emphasis](#emphasis)  
+...snip...    
+<a name="headers"/>
+## Headers
+
+<p align="center">
+  <a href="#setup">Setup</a><br/>
+  <a href="#platform-pcvr">Windows</a> / 
+  <a href="#platform-pico-4-and-quest-2">Pico 4 & Quest 2</a><br/>
+  <a href="#convert-videos">Convert video files</a>
+<br/>
+<br/>
+  <a href="#configuration">Configuration</a>
+  <a href="#how-to-play">Playing</a>
+</p>
+
 <p align="center"><a href="#setup">Setup</a> (<a href="#platform-pcvr">Windows</a> | <a href="#platform-pico-4-and-quest-2">Pico 4 / Quest 2</a>) | <a href="#configuration">Configuration</a> | <a href="#how-to-play">Playing</a></p>
 
 ## 1. Setup
@@ -20,7 +40,7 @@ To comply with the Gothic Modding License, the project does not contain any of t
 
 ---
 
-#### Platform: PCVR</th>
+#### Platform: PCVR
 
 When playing on PC, all you will need to do is point UnZENity to your Gothic 1 installation directory. This can be done by setting the path in the [GameSettings](#configuration). This needs to be done before starting the game.
 
@@ -76,9 +96,48 @@ Firstly, check if your headset can be reached from your PC with `adb devices`. T
 If your headset is correctly connected, use `adb push <Path to your Gothic dir>/* /sdcard/Android/data/com.GothicUnZENityProject.GothicUnZENity/files/`.
 
 You can confirm the correct file structure by listing it with `adb shell ls /sdcard/Android/data/com.GothicUnZENityProject.GothicUnZENity/files/`.
-</td>
-</tbody>
-</table>
+
+### Convert video files
+![Gothic-video-example](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Gothic-video-example.png)
+
+Gothic uses Bink video files. To use videos within Gothic-UnZENity, you need to convert them to .mp4 files.
+1. Download ffmpeg (e.g. via: )
+2. Place it inside GOTHIC_INSTALL_DIR/_work/DATA/videos/
+3. Execute the following command to convert each file: `./ffmpeg.exe -i VIDEONAME.bik VIDEONAME.mp4`
+4. If you play on PICO/Quest, copy the .mp4 files onto the device
+
+> [!NOTE]
+> You can also copy&paste the following Powershell script into your videos folder, which will convert all videos at once.
+
+<details>
+<summary>convert-all.ps1</summary>
+
+```ps1
+try
+{
+	$processOptions = @{
+		FilePath = "./ffmpeg.exe"
+		WorkingDirectory = "."
+		NoNewWindow = $true
+		Wait = $true
+	}
+
+	$bikFiles = Get-ChildItem -Path "./" -Filter "*.bik"
+	foreach($bikFile in $bikFiles)
+	{
+		Write-Output "Running conversion for: $bikFile"
+		$baseName = $bikFile.Basename		
+		Start-Process @processOptions -ArgumentList @("-i", $bikFile, "$baseName.mp4", "-y")
+	}
+}
+catch
+{
+	  write-warning $_
+}
+Read-Host -Prompt "Please check if there's any error or if you see all the *.mp4 files. If correct, just copy&paste these video files into your game directory..."
+```
+</details>
+
 
 ## Configuration
 
