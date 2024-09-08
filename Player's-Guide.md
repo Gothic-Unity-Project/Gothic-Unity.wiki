@@ -4,7 +4,7 @@
 * [Setup](#setup)
   * [Installing the Game Assets](#installing-the-game-assets)
     * [Platform: PCVR (Windows)](#platform-pcvr)
-    * [Platform: PICO4/Quest2](#platform-pico-4-and-quest-2)
+    * [Platform: Quest/Pico](#platform-quest-and-pico)
   * [Convert video files](#convert-video-files)
 * [Configuration](#configuration)
 * [Logging](#logging)
@@ -22,7 +22,7 @@ Before you can start playing, you will need to set up your installation of UnZEN
 | Platform | Architecture | Comment |
 |----------|--------------|---------|
 | PC       | Windows x64  |         |
-| PICO 4   | Android x64  |         |
+| Pico 4   | Android x64  |         |
 | Quest 2  | Android x64  |         |
 
 ## Installing the Game Assets
@@ -32,6 +32,7 @@ To comply with the Gothic Modding License, the project does not contain any of t
 ---
 
 ### Platform: PCVR
+<img alt="Windows logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Windows_logo_-_2012.svg/240px-Windows_logo_-_2012.svg.png" width="100"/>
 
 When playing on PC, all you will need to do is point UnZENity to your Gothic 1 installation directory. This can be done by setting the path in the [GameSettings](#configuration). This needs to be done before starting the game.
 
@@ -45,7 +46,10 @@ Information on where the `GameSettings.json` is located and more about the other
 
 ---
 
-### Platform: Pico 4 and Quest 2
+### Platform: Quest and Pico
+<img alt="Pico logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Pico_website_logo.svg/320px-Pico_website_logo.svg.png" width="100"/>
+<br/>
+<img alt="Meta logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Meta-Logo.png/320px-Meta-Logo.png" width="100"/>
 
 To get the Gothic assets onto your headset you have to copy them to the UnZENity data directory on your headset: `/sdcard/Android/data/com.GothicUnZENity/files/Gothic1/`. Make sure that the Gothic1's game files are in their own subfolder (`files/Gothic1`).
 
@@ -90,13 +94,13 @@ You can confirm the correct file structure by listing it with `adb shell ls /sdc
 
 
 ## Convert video files
-![Gothic-video-example](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Gothic-video-example.png)
+<img alt="Gothic video examplelogo" src="https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Gothic-video-example.png" width="250"/>
 
 Gothic uses Bink video files. To use videos within Gothic-UnZENity, you need to convert them to .mp4 files.
 1. Download ffmpeg (e.g. via: )
 2. Place it inside GOTHIC_INSTALL_DIR/_work/DATA/videos/
 3. Execute the following command to convert each file: `./ffmpeg.exe -i VIDEONAME.bik VIDEONAME.mp4`
-4. If you play on PICO/Quest, copy the .mp4 files onto the device
+4. If you play on Pico/Quest, copy the .mp4 files onto the device
 
 > [!NOTE]
 > You can also copy&paste the following Powershell script into your videos folder, which will convert all videos at once.
