@@ -100,7 +100,7 @@ You can confirm the correct file structure by listing it with `adb shell ls /sdc
 Gothic uses Bink video files. To use videos within Gothic-UnZENity, you need to convert them to .mp4 files.
 1. Download ffmpeg.exe (via https://www.ffmpeg.org/download.html#build-windows)
 2. Place it inside GOTHIC_INSTALL_DIR/_work/DATA/videos/
-3. Execute the following command to convert each file: `./ffmpeg.exe -i VIDEONAME.bik VIDEONAME.mp4`
+3. Execute the following command to convert each file: ```./ffmpeg.exe -i VIDEONAME.bik -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range pc -vcodec libx264 -profile:v baseline VIDEONAME.mp4 -y```
 4. If you play on Pico/Quest, copy the .mp4 files onto the device
 
 > [!NOTE]
@@ -113,7 +113,7 @@ Gothic uses Bink video files. To use videos within Gothic-UnZENity, you need to 
 try
 {
 	$processOptions = @{
-		FilePath = "./ffmpeg.exe"
+		FilePath = "ffmpeg"
 		WorkingDirectory = "."
 		NoNewWindow = $true
 		Wait = $true
@@ -123,8 +123,8 @@ try
 	foreach($bikFile in $bikFiles)
 	{
 		Write-Output "Running conversion for: $bikFile"
-		$baseName = $bikFile.Basename		
-		Start-Process @processOptions -ArgumentList @("-i", $bikFile, "$baseName.mp4", "-y")
+		$baseName = $bikFile.Basename
+		Start-Process @processOptions -ArgumentList @("-i", $bikFile, "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "pc", "-vcodec", "libx264", "-profile:v", "baseline", "$baseName.mp4", "-y")
 	}
 }
 catch
