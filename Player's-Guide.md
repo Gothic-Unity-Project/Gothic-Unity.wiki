@@ -98,7 +98,7 @@ You can confirm the correct file structure by listing it with `adb shell ls /sdc
 <img alt="Gothic video examplelogo" src="https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Gothic-video-example.png" width="250"/>
 
 Gothic uses Bink video files. To use videos within Gothic-UnZENity, you need to convert them to .mp4 files.
-1. Download ffmpeg (e.g. via: )
+1. Download ffmpeg.exe (via https://www.ffmpeg.org/download.html#build-windows)
 2. Place it inside GOTHIC_INSTALL_DIR/_work/DATA/videos/
 3. Execute the following command to convert each file: `./ffmpeg.exe -i VIDEONAME.bik VIDEONAME.mp4`
 4. If you play on Pico/Quest, copy the .mp4 files onto the device
