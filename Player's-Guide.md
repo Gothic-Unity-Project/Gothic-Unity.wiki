@@ -1,28 +1,19 @@
 <p align="center"><img src="https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/285c43fc-16ef-44f8-a4a5-978f01db00ab" alt="Gothic UnZENity Logo left of text 'Player's Guide'"></p>
 
-# Table of Contents  
-[Setup](#setup)
-[Setup](#setup)
-[Setup](#setup)
-[Emphasis](#emphasis)  
-...snip...    
-<a name="headers"/>
-## Headers
+# Table of Contents
+* [Setup](#setup)
+  * [Installing the Game Assets](#installing-the-game-assets)
+    * [Platform: PCVR (Windows)](#platform-pcvr)
+    * [Platform: PICO4/Quest2](#platform-pico-4-and-quest-2)
+  * [Convert video files](#convert-video-files)
+* [Configuration](#configuration)
+* [Logging](#logging)
+* [Controls](#controls)
+  * [Quest2](#quest2)
+  * [Valve Index](#valve-index)
 
-<p align="center">
-  <a href="#setup">Setup</a><br/>
-  <a href="#platform-pcvr">Windows</a> / 
-  <a href="#platform-pico-4-and-quest-2">Pico 4 & Quest 2</a><br/>
-  <a href="#convert-videos">Convert video files</a>
-<br/>
-<br/>
-  <a href="#configuration">Configuration</a>
-  <a href="#how-to-play">Playing</a>
-</p>
 
-<p align="center"><a href="#setup">Setup</a> (<a href="#platform-pcvr">Windows</a> | <a href="#platform-pico-4-and-quest-2">Pico 4 / Quest 2</a>) | <a href="#configuration">Configuration</a> | <a href="#how-to-play">Playing</a></p>
-
-## 1. Setup
+# Setup
 
 Before you can start playing, you will need to set up your installation of UnZENity. This page assumes that you have already installed UnZENity on your target device (e.g. a Quest 2) using Unity, the Andoid APK or the Windows installer.
 
@@ -34,13 +25,13 @@ Before you can start playing, you will need to set up your installation of UnZEN
 | PICO 4   | Android x64  |         |
 | Quest 2  | Android x64  |         |
 
-### Installing the Game Assets
+## Installing the Game Assets
 
 To comply with the Gothic Modding License, the project does not contain any of the original Gothic game assets. Because of that, you will have to provide the Gothic game data yourself. This process differs between different devices so make sure to choose the right instructions from the sections below. It is assumed that you have a working installation of Gothic on your PC; GOG, Steam or CD installations should all work interchangeably.
 
 ---
 
-#### Platform: PCVR
+### Platform: PCVR
 
 When playing on PC, all you will need to do is point UnZENity to your Gothic 1 installation directory. This can be done by setting the path in the [GameSettings](#configuration). This needs to be done before starting the game.
 
@@ -54,7 +45,7 @@ Information on where the `GameSettings.json` is located and more about the other
 
 ---
 
-#### Platform: Pico 4 and Quest 2
+### Platform: Pico 4 and Quest 2
 
 To get the Gothic assets onto your headset you have to copy them to the UnZENity data directory on your headset: `/sdcard/Android/data/com.GothicUnZENity/files/Gothic1/`. Make sure that the Gothic1's game files are in their own subfolder (`files/Gothic1`).
 
@@ -97,7 +88,8 @@ If your headset is correctly connected, use `adb push <Path to your Gothic dir>/
 
 You can confirm the correct file structure by listing it with `adb shell ls /sdcard/Android/data/com.GothicUnZENityProject.GothicUnZENity/files/`.
 
-### Convert video files
+
+## Convert video files
 ![Gothic-video-example](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Gothic-video-example.png)
 
 Gothic uses Bink video files. To use videos within Gothic-UnZENity, you need to convert them to .mp4 files.
@@ -139,7 +131,7 @@ Read-Host -Prompt "Please check if there's any error or if you see all the *.mp4
 </details>
 
 
-## Configuration
+# Configuration
 
 The `GameSettings.json` file can be used to modify some of UnZENity's settings.
 
