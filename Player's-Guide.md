@@ -7,6 +7,7 @@
     * [Platform: Quest/Pico](#platform-quest-and-pico)
   * [Convert video files](#convert-video-files)
 * [Configuration](#configuration)
+  * [Supported init settings](#supported-ini-settings)
 * [Logging](#logging)
 * [Controls](#controls)
   * [Quest2](#quest2)
@@ -148,6 +149,22 @@ The `GameSettings.json` file can be used to modify some of UnZENity's settings.
 Where to find the `GameSettings.json`:
 * **PCVR:** Location is inside download/installation directory: `.\GVR_Data\StreamingAssets\GameSettings.json`
 * **Mobile VR (Quest2/Pico4):** After starting the game for the first time (and/or the file doesn't exist), it will create the `GameSettings.json` file at `/sdcard/Android/data/com.GothicUnZENity/files/GameSettings.json`
+
+## Supported ini settings
+
+The following settings are supported by Gothic-UnZENity and will be recognized.
+
+**Gothic.ini**
+```ini
+[GAME]
+playLogoVideos=1
+
+```
+
+**GothicGame.ini**
+```ini
+TBD
+```
 
 # Logging
 
