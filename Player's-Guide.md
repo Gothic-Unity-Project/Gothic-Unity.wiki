@@ -11,6 +11,7 @@
 * [Controls](#controls)
   * [Quest2](#quest2)
   * [Valve Index](#valve-index)
+  * [HTC Vive](#htc-vive)
 
 
 # Setup
