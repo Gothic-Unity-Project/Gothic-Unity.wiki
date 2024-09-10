@@ -21,14 +21,19 @@ Feel free to install a mod via Spine/Steam Workshop/etc. and test it out.
 
 On top of normal mods, there are entries which use Modding tools which highjack into Gothic DLLs and (e.g.) overwrite logic like loading additional DLL files or injecting code changes at memory addresses. A few of them _might_ be supported by UnZENity in the future, a lot won't. The following table gives some hints about what could be possible.
 
-**General**  
+
+**General**
+
 Whichever mod tool we want to support in the future, we should aim for an implementation based on the following data points:
 1. What are famous mods/total conversions leveraging one or multiple of these tools
 2. Which capabilities do these mods leverage? (It would be helpful to build a Daedalus parser/checker which will tell us what API calls a mod is acutally using before implementing it all)
 3. Then pick or leave this mod, document it's usage here and implement its mod tools to support the mod/total conversion fully
 
+
 **Ikarus**
-![Sektenspinner - Ikarus creator - logo](https://forum.worldofplayers.de/forum/customavatars/thumbs/avatar11242_2.gif)
+
+<img alt="Sektenspinner - Ikarus creator - logo" src="https://forum.worldofplayers.de/forum/customavatars/thumbs/avatar11242_2.gif" width="100px" />
+
 * Release date: ~2010
 * Core functionality: A daedalus library for the game Gothic. Exploits the interpreter to allow arbitrary memory access and defines a lot of useful functions for interfacing with the engine.
 * Documentation: https://github.com/Lehona/Ikarus/blob/master/Ikarus_Doc.d
@@ -36,8 +41,11 @@ Whichever mod tool we want to support in the future, we should aim for an implem
 * UnZENity support notes: We need to implement a logic so that certain memory overwrites are supported by us. As of today (2024), ZenKit is experimenting with it. We should see if and how we can leverage its implementation once needed.
 * Implementation priority: :white_check_mark: High - low-level Memory overwritings which we might support partially/mostly.
 
+
 **LeGo**
-![LeGo logo](https://forum.worldofplayers.de/forum/customavatars/avatar28709_60.gif)
+
+<img alt="LeGo logo" src="https://forum.worldofplayers.de/forum/customavatars/avatar28709_60.gif" width="100px" />
+
 * Release date: ~2011
 * Core functionality: Script extender on top of Ikarus. Provides high-level capabilities of Ikarus memory features.
 * Documentation: https://lego.worldofplayers.de/
@@ -45,8 +53,11 @@ Whichever mod tool we want to support in the future, we should aim for an implem
 * UnZENity support notes: As it's an high-level extender on top of Ikarus, we might support its functionalities easier (e.g. API call to write an additional health-bar on screen (LeGo) is easier to reimplement in UnZENity than the memory overwritings (Ikarus))
 * Implementation priority: :white_check_mark: High - as it offers well defined high-level functionality which we can reimplement in Unity logic. But we need to be careful: A mod/total conversion leveraging LeGo can also leverage low level Ikarus functionality. We need to check its usage mod-by-mod.
 
+
 **Ninja**
-![Ninja logo](https://private-user-images.githubusercontent.com/20203034/336043998-adff73c7-a449-4a4c-8e80-0540deb67e6f.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjU5NjEzODEsIm5iZiI6MTcyNTk2MTA4MSwicGF0aCI6Ii8yMDIwMzAzNC8zMzYwNDM5OTgtYWRmZjczYzctYTQ0OS00YTRjLThlODAtMDU0MGRlYjY3ZTZmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA5MTAlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwOTEwVDA5MzgwMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWQzM2RmOGY5MmJlNWVkYThmOWMxZTViMTczYmU3ZGU1NTFlNjdhZWQ5NWI5YWQ2MThkMjFmYjQ1ZTJkZDcxM2YmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0._NUsLV4G_7nlRKzi1mP5JHAUMLcAlaMezaSBIDFrbPM)
+
+<img alt="Ninja logo" src="https://private-user-images.githubusercontent.com/20203034/336043998-adff73c7-a449-4a4c-8e80-0540deb67e6f.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjU5NjEzODEsIm5iZiI6MTcyNTk2MTA4MSwicGF0aCI6Ii8yMDIwMzAzNC8zMzYwNDM5OTgtYWRmZjczYzctYTQ0OS00YTRjLThlODAtMDU0MGRlYjY3ZTZmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA5MTAlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwOTEwVDA5MzgwMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWQzM2RmOGY5MmJlNWVkYThmOWMxZTViMTczYmU3ZGU1NTFlNjdhZWQ5NWI5YWQ2MThkMjFmYjQ1ZTJkZDcxM2YmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0._NUsLV4G_7nlRKzi1mP5JHAUMLcAlaMezaSBIDFrbPM" width="100px" />
+
 * Release date: ~2010
 * Core functionality: Ninja hooks into Daedalus loading mechanism to provide overwriting of single Daedalus functions only. Without it, a mod needs to ship a whole new .dat file with Daedalus scripts for one line of change alone.
 * Documentation: https://github.com/szapp/Ninja/wiki
@@ -54,8 +65,11 @@ Whichever mod tool we want to support in the future, we should aim for an implem
 * UnZENity support notes: Ninja is mostly used on mods-on-top-of-mods. An example is the running feature. If a mod/total conversion recreated the .dat file for game logic, players might install Ninja with an additional .d file to add running support for the hero. If a mod/total conversion is already _major_, it won't need Ninja and rewrite the whole .dat file on its own.
 * Implementation priority: :large_orange_diamond: Medium - Depending on players who request certain "mods" on top of other UnZENity supported mods/total conversions.
 
+
 **Union**
-![Union logo](https://www.worldofgothic.de/images/imgmanager/574.png)
+
+<img alt="Union logo" src="https://www.worldofgothic.de/images/imgmanager/574.png" width="100px" />
+
 * Release date: ~ 2019
 * Core functionality: Union is a system to patch and extend Gothic's engine the ZenGin. It allows you to load .dll files - ZenGin extensions created using the Gothic/Union SDK and .patch files - files designed to patch the game's executable. The Union installer also contains the SystemPack a collection of bug fixes and engine edits that improve performance.
 * Documentation: https://gothic-modding-community.github.io/gmc/zengin/union/
@@ -63,8 +77,11 @@ Whichever mod tool we want to support in the future, we should aim for an implem
 * UnZENity support notes: Union is a Jack of all trades. It means that it overwrites memory and also supports loading of external patches and .dlls. Justifications to skip it's support: extensive overwriting of memory, UnZENity is cross-platform (windows .dll loading won't work on e.g. android), loading external dll files might harm the running system, the API isn't backwards compatible and needs to be altered with Union releases (information is based on discussions with Gothic modding folks).
 * Implementation priority: :x: Low - Too complex with too much functionality which needs to be supported.
 
+
 **System Pack**
-![System Pack logo](https://worldofplayers.ru/attachments/30364/)
+
+<img alt="System Pack logo" src="https://worldofplayers.ru/attachments/30364/" width="100px" />
+
 * Release date: ~ 2019
 * Core functionality: Patching Gothic exe(s) and provide support for Windows 10, new resolutions, etc.
 * Links: https://www.worldofgothic.de/dl/download_595.htm
