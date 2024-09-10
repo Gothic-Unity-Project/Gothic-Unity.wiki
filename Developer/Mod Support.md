@@ -87,5 +87,5 @@ Whichever mod tool we want to support in the future, we should aim for an implem
 * Links: https://www.worldofgothic.de/dl/download_595.htm
 * Documentation: n/a
 * Source code: n/a
-* Suppport hints by UnZENity: :x: No need to be supported. If it changes the .exe and binary .dll's alone, we reimplement it already via Unity.
-* Implementation priority: none
+* Suppport hints by UnZENity: No need to be supported. If it changes the .exe and binary .dll's alone, we reimplement it already via Unity.
+* Implementation priority: :x: None
