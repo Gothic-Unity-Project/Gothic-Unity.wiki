@@ -8,6 +8,7 @@
 **Developers**<br>
 [[Unity Setup]]<br>
 [[Developer Hints]]<br>
-[[Daedalus Function]]<br>
 [[Hurricane VR]]<br>
+[[Build Pipelines]]<br>
+[[Daedalus Function]]<br>
 [[Mod Support]]<br>
