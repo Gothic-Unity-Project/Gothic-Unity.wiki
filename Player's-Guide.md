@@ -152,12 +152,21 @@ Where to find the `GameSettings.json`:
 
 ## Supported ini settings
 
-The following settings are supported by Gothic-UnZENity and will be recognized.
+The following settings are supported by Gothic-UnZENity and will be recognized when changed.
 
 **Gothic.ini**
 ```ini
 [GAME]
 playLogoVideos=1
+
+[INTERNAL]
+playerInstanceName=PC_HERO
+
+[SKY_OUTDOOR]
+zDayColor0=116 89 75
+zDayColor1=80 90 80
+zDayColor2=120 140 180
+zDayColor3=120 140 180
 
 ```
 
