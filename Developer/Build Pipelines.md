@@ -3,8 +3,9 @@ The following pipelines are available:
 
 ### Test and Build
 
+File: [test_and_build.yml](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/blob/main/.github/workflows/test_and_build.yml)
+
 **Build_test_without_HVR**
-[test_and_build.yml](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/blob/main/.github/workflows/test_and_build.yml)
 
 Triggers
 * PR: open, synchronized (new push to branch), labeled
@@ -23,7 +24,8 @@ This will be triggered when a specific PR label is added only.
 
 
 ### Release
-[release.yml](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/blob/main/.github/workflows/release.yml)
+
+File: [release.yml](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/blob/main/.github/workflows/release.yml)
 
 **buildForAllPlatforms**
 
