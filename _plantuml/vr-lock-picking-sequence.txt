@@ -1,0 +1,30 @@
+@startuml
+participant HVRHand as Hand
+participant VRLockPickInteraction.cs as LockPick
+participant VRDoorLockInteraction.cs as Door
+
+group start tracking
+  LockPick <- Door: inform: Inside lock collider
+  LockPick -> LockPick: activate handling
+end
+
+group loop
+  Hand -> LockPick: Send hand rotation data
+  LockPick -> LockPick: track until threshold (~40°) is reached
+  LockPick -> Door: inform: rotated [left/right]
+  LockPick <- Door: inform: [wrong/correct]
+  group wrong
+    LockPick -> LockPick: handle failure/break of lock pick
+    LockPick -> LockPick: Stop handling if broken\nand no other lock picks available
+  end
+  group correct
+    LockPick <-- Door: IF fully opened
+    LockPick -> LockPick: deactivate handling
+  end
+end
+
+group stop tracking
+  LockPick <- Door: inform: Outside lock collider
+  LockPick -> LockPick: deactivate handling
+end
+@enduml
