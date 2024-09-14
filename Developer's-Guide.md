@@ -20,3 +20,10 @@ A: By default, our project is configured to work with Hurricane VR. To use this 
 ![image](https://github.com/user-attachments/assets/e4b64d4a-4da6-4c13-b6f9-8cc01fcc97ea)
 
 4. Hit start end enjoy Gothic-UnZENity
+
+---
+
+**Q: My Hurricane VR hands are purple**  
+A: The materials need to be converted to Universal Render Pipeline (URP) ones. UnZENity provides a menu for it: UnZENity->VR-> HVR - Convert Materials to URP
+![image](https://github.com/user-attachments/assets/1bc982e9-a1e2-41db-818c-430dfd0d0a88)
+
