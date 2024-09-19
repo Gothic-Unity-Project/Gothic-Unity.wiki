@@ -1,5 +1,3 @@
-## Software Architecture
-
 ## Module structure
 The game is built in different modules for:
 1. Decide at boot time whether to load VR, Flat, or other integrations (Adapter pattern)
