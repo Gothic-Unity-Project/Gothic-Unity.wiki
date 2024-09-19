@@ -12,3 +12,4 @@
 [[Build Pipelines]]<br>
 [[Daedalus Function]]<br>
 [[Mod Support]]<br>
+[[Coding Style Guide]]<br>
