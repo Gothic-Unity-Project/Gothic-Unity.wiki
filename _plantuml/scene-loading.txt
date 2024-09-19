@@ -1,0 +1,67 @@
+@startuml
+
+box "Player controls and Camera"
+participant Player
+end box
+
+participant Bootstrap
+participant GameModeSelect
+participant PreCaching
+participant MainMenu
+participant Loading
+participant "World(s)" as World
+activate Bootstrap
+
+Bootstrap -> Player: LoadScene(Player)
+activate Player
+
+group (optional) If multiple installation folders are defined
+  Bootstrap -> GameModeSelect: LoadScene(GameModeSelect)
+  activate GameModeSelect
+  Bootstrap -> GameModeSelect: Select Game Mode (G1, G2, ...)
+  GameModeSelect -> GameModeSelect: User clicks preferred\ngame mode
+  GameModeSelect -> Bootstrap: Call Bootstrap(GameMode)
+  deactivate GameModeSelect
+end
+
+Bootstrap -> Bootstrap: InitGame(GameMode)
+note right: Initializes ZenKit from\nselected Gothic installation
+
+group (optional) If no static cache exists
+  Bootstrap -> PreCaching: LoadScene(PreCaching)
+  activate PreCaching
+  PreCaching -> PreCaching: Cache and store static\ndata on file system
+  PreCaching -> Bootstrap: Call PreCachingDone()
+  deactivate PreCaching
+end
+
+group MainMenu Loop
+  Bootstrap -> MainMenu: LoadScene(MainMenu)
+  activate MainMenu
+  MainMenu -> MainMenu: User clicks start
+  MainMenu -> Bootstrap: Call LoadWorld()
+  deactivate MainMenu
+end
+
+group MainLoop
+  Bootstrap -> Loading: LoadScene(Loading)
+  activate Loading
+  Loading -> Loading: Load world, items, and NPCs
+  Loading -> Bootstrap: Call WorldLoaded()
+  deactivate Loading
+
+  Bootstrap -> World: LoadScene(CurrentWorld)
+  activate World
+  World -> World: GameLoop
+  World -> Bootstrap: Call TriggerWorldChange(NewWorld)
+  deactivate World
+end
+
+group Another MainLoop
+  Bootstrap -> Loading: ...
+  Loading -> Loading: ...
+  Bootstrap -> World: ...
+  World -> World: ...
+end
+
+@enduml

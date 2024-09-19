@@ -13,5 +13,5 @@ Vobs like chest (lids) and doors are rotatable and will leverage components HVRG
 
 ## Workflow for Lock Picking
 
-![PlantUML lock picking workflow in VR](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/vr-lock-picking-sequence.txt)
+![PlantUML lock picking workflow in VR](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/vr-lock-picking-sequence.png)
 

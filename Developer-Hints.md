@@ -136,11 +136,12 @@ The named files are tightly coupled within ZenKit. With this correlation:
 
 ## Scene loading
 
-We work with async-await for scene loading. It provides us a way to skip frames after x amount of WorldMeshes or VobItems being created.
+
+For the PreCaching and Loading scene, we work with async-await. It provides us a way to skip frames after x amount of WorldMeshes or VobItems being created.
 
 Hint: async is _*not!*_ async as another thread. The way we use it, it's nearly the same as Coroutine. i.e. we just define synchronously when to skip to the next frame.
 
-![SceneLoading](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/5e8c7aee-d1b4-44b3-85a5-c1620cb76faf)
+![SceneLoading](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/scene-loading.png)
 
 
 ## Prefab usage

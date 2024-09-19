@@ -10,7 +10,7 @@ end
 
 group loop
   Hand -> LockPick: Send hand rotation data
-  LockPick -> LockPick: track until threshold (~40°) is reached
+  LockPick -> LockPick: track until threshold (~40ï¿½) is reached
   LockPick -> Door: inform: rotated [left/right]
   LockPick <- Door: inform: [wrong/correct]
   group wrong
