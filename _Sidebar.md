@@ -10,7 +10,6 @@
 [[Developer Hints]]<br>
 [[Hurricane VR]]<br>
 [[Build Pipelines]]<br>
-[[Daedalus Function]]<br>
 [[Mod Support]]<br>
 [[Coding Style Guide]]<br>
 [[Modding Links]]

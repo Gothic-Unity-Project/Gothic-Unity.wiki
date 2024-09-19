@@ -96,6 +96,29 @@ _AbstractMeshBuilder.TryGetExistingGoInsideNodeHierarchy()_
 ```
 
 
+### Daedalus Externals
+
+This section gives a technical overview for understanding how the external Daedalus functions work in the application's context. It is divided in the initialization and the workflow when the game is running.
+
+When the game is booted, the `GUZBootstrapper.LoadGothicVM(gothicDir: string)` call initializes the ZenKit VM. The call looks as follows:
+
+![VM initialization](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/2b671ffa-f82f-4a97-8beb-f82bf66399a7)
+
+As can be seen, the `VmGothicExternals` is GothicVR's internal layer for communicating with the ZenKit VM; which handles the execution of the Gothic Daedalus scripts.
+
+The Daedalus scripting language used by Gothic has a list of external functions that can be called from within each script. These can be used e.g. to spawn NPCs, add items to the inventory or handle dialogs.
+These functions have to be implemented by us, so that they can interact with our project's code. For this to work, the ZenKit VM is able to register our own implementations for each function that will be executed when being called from a Daedalus script.
+In the above diagram you can see that the `VmGothicExternals` registers each single function with the `RegisterExternal<>("", ...)` method.
+
+When executing the Daedalus scripts, the ZenKit VM will then look up which of our functions is registered for the specific one being called. It will then execute our registered function and pass the `vmPtr` object which can be used to retrieve the function's parameters. The process is being described in the following diagram:
+
+![External function execution from VM](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/147ed4f9-c673-41bb-bee6-261d2171f9b0)
+
+The above call will be executed when the invocation of an external function is found in a Daedalus script while evaluating it in the ZenKit VM.
+
+> *Note*: When no Daedalus function with the same name is explicitly registered, the default handler `DefaultExternal` is called which currently logs the function's name so that missing functions can be easily identified in the game's logs.
+
+
 ### AI handling
 
 Ai consists of two elements:
