@@ -53,7 +53,16 @@ Core
   <- Tests
 ```
 
-### General
+
+## Scene loading
+For the PreCaching and Loading scene, we work with async-await. It provides us a way to skip frames after x amount of WorldMeshes or VobItems being created.
+
+Hint: async is _*not!*_ async as another thread. The way we use it, it's nearly the same as Coroutine. i.e. we just define synchronously when to skip to the next frame.
+
+![SceneLoading](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/scene-loading.png)
+
+
+## General
 
 ![General architecture](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/0be86697-79fe-4f4d-aa1f-9c91b61a68f5)
 
@@ -61,6 +70,31 @@ Core
 * Creator - Creator handles creation (loading) of objects. (e.g. NpcCreator, VobCreator)
 * Manager - Manager handle changes on objects at runtime (e.g. WayNetManager to find WayPoint/FreePoint based on Vector3 position or NpcManager to handle Daedalus calls for checking inventory items)
 * Properties - Attached to Prefabs. They will store all properties needed for an object. (e.g. NpcProperties, SpotProperties)
+
+
+## Prefab usage
+We load all Gothic assets at runtime. Nevertheless, Prefabs can come in handy at some times.
+Therefore, we implemented a logic to merge GameObject structure including their components via Regex.
+Especially used for Vobs.
+
+Example for merging GameObjects from source code documentation at
+_AbstractMeshBuilder.TryGetExistingGoInsideNodeHierarchy()_
+```c#
+/// Example GOs (from a Prefab):
+/// BIP01
+///   |- BIP01 CHEST_.*_1
+
+/// Example node hierarchy:
+/// BIP01
+///   |- BIP01 CHESTLOCK
+///   |- BIP01 CHEST_SMALL_1
+
+/// Merged GOs:
+/// BIP01
+///   |- BIP01 CHEST_SMALL_1 - from prefab; but the order changed later, when glued together with new GOs. No issue on that so far.
+///   |- BIP01 CHESTLOCK     - from nodes; new
+```
+
 
 ### AI handling
 
@@ -91,6 +125,7 @@ It means, that every QueueAction handles it's state on it's own and tells the Qu
 
 More information about AnimationQueue mechanism at [ataulien/Inside-Gothic - Action-Queue](https://ataulien.github.io/Inside-Gothic/ActionQueue/)
 
+
 ### Root motion handling
 
 Gothic delivers root motions via BIP01 bone. We use this information to leverage
@@ -109,14 +144,12 @@ Gothic animations don't necessarily start at BIP01=(0,0,0)
 Therefore we need to calculate the offset. I.e. first frame's BIP01 is handled as (0,0,0) and followings will be subtracted with it.
 (Otherwise e.g. walking will hick up as NPC will _spawn_ slightly in front of last animation loop.)
 
+
 ## Gothic assets loading
 
 We fully rely on ZenKit to import gothic assets. To consume data within Unity (C#) we leverage ZenKitCS as C -> C# interface.
 
-### Asset information
-
-#### Meshes
-
+**Meshes**  
 Visible assets are called meshes. There are multiple ways from Gothic data to print them on screen.
 
 If you have a name of an object (e.g. HUM_BODY_NAKED0 or CHESTBIG_OCCHESTLARGE) you should try to load it's mesh files in the following order.
@@ -129,38 +162,3 @@ If you have a name of an object (e.g. HUM_BODY_NAKED0 or CHESTBIG_OCCHESTLARGE) 
 The named files are tightly coupled within ZenKit. With this correlation:
 
 ![ZenKit Mesh/Animation classes and correlation](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/b98e2c9a-7371-4c37-bc31-0bc310cb54cf)
-
----
-
-## Scene loading
-
-
-For the PreCaching and Loading scene, we work with async-await. It provides us a way to skip frames after x amount of WorldMeshes or VobItems being created.
-
-Hint: async is _*not!*_ async as another thread. The way we use it, it's nearly the same as Coroutine. i.e. we just define synchronously when to skip to the next frame.
-
-![SceneLoading](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/scene-loading.png)
-
-
-## Prefab usage
-We load all Gothic assets at runtime. Nevertheless, Prefabs can come in handy at some times.
-Therefore, we implemented a logic to merge GameObject structure including their components via Regex.
-Especially used for Vobs.
-
-Example for merging GameObjects from source code documentation at
-_AbstractMeshBuilder.TryGetExistingGoInsideNodeHierarchy()_
-```c#
-/// Example GOs (from a Prefab):
-/// BIP01
-///   |- BIP01 CHEST_.*_1
-
-/// Example node hierarchy:
-/// BIP01
-///   |- BIP01 CHESTLOCK
-///   |- BIP01 CHEST_SMALL_1
-
-/// Merged GOs:
-/// BIP01
-///   |- BIP01 CHEST_SMALL_1 - from prefab; but the order changed later, when glued together with new GOs. No issue on that so far.
-///   |- BIP01 CHESTLOCK     - from nodes; new
-```
