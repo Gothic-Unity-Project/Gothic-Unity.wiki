@@ -98,6 +98,9 @@ You can confirm the correct file structure by listing it with `adb shell ls /sdc
 ## Convert video files
 <img alt="Gothic video examplelogo" src="https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Gothic-video-example.png" width="250"/>
 
+> [!NOTE]
+> This video section is optional. If you don't convert videos, they'll be skipped.
+
 Gothic uses Bink video files. To use videos within Gothic-UnZENity, you need to convert them to .mp4 files.
 1. Download ffmpeg.exe (via https://www.ffmpeg.org/download.html#build-windows)
 2. Place it inside GOTHIC_INSTALL_DIR/_work/DATA/videos/
