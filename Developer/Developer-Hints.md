@@ -15,6 +15,10 @@ Current structure:
 |  |-- UnZENity-Flat/
 |    |-- Resources      - Overwritten prefabs and other elements to load at runtime.
 |    |-- Scripts        - C# Module: UnZENity.Flat
+|  |-- UnZENity-Gothic1/
+|    |-- Scripts        - C# Module: UnZENity.G1
+|  |-- UnZENity-Gothic2/
+|    |-- Scripts        - C# Module: UnZENity.G2
 |  |-- UnZENity-Lab/
 |    |-- Scripts        - C# Module: UnZENity.Lab
 |  |-- UnZENity-Tests/
@@ -24,11 +28,10 @@ Current structure:
 |    |-- Resources      - Overwritten prefabs and other elements to load at runtime.
 |    |-- Scripts        - C# Module: UnZENity.VR
 |--- Other modules
-|  |-- HurricaneVR      - Installation of HVR if available. Will be leveraged by UnZENity-VR module
+|  |-- HurricaneVR      - Installation of HVR (if available). Will be leveraged by UnZENity-VR module
 |  |-- Plugins          - Used for Rider.Flow and other editor plugins if needed locally
-|  |-- Resources        - Unused. But Unity is always recreating it. ;-/
-|  |-- Samples          - (deprecated) related to XRIT and other old VR implementation tests.
-|  |-- StreamingAssets  - .json configuration for Players to define (e.g.) Gothic installation path after installation.
+|  |-- Resources        - Unused. But Unity is always recreating it ;-/
+|  |-- StreamingAssets  - Json configuration for Players to define (e.g.) Gothic installation path after installation
 |  |-- TextMesh Pro     - Resources like shaders/sprites to ensure TMP is working properly. (No C# scripts as they're included via package.json)
 |  |-- XR               - OpenXR settings
 ```
