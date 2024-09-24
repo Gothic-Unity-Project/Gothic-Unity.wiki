@@ -30,8 +30,7 @@ Current structure:
 |  |-- Samples          - (deprecated) related to XRIT and other old VR implementation tests.
 |  |-- StreamingAssets  - .json configuration for Players to define (e.g.) Gothic installation path after installation.
 |  |-- TextMesh Pro     - Resources like shaders/sprites to ensure TMP is working properly. (No C# scripts as they're included via package.json)
-|  |-- XR               - (deprecated) related to XRIT.
-|  |-- XRI              - (deprecated) related to XRIT.
+|  |-- XR               - OpenXR settings
 ```
 
 ### C# modules (.asmdef)
