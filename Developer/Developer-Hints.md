@@ -187,3 +187,9 @@ If you have a name of an object (e.g. HUM_BODY_NAKED0 or CHESTBIG_OCCHESTLARGE) 
 The named files are tightly coupled within ZenKit. With this correlation:
 
 ![ZenKit Mesh/Animation classes and correlation](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/b98e2c9a-7371-4c37-bc31-0bc310cb54cf)
+
+## Q&A
+
+**Q: What is the default font size?**  
+A: We chose 14 as the TMP_Text font size for Gothic UI texts. This is based on a small UI element which will otherwise break text _Menu.d -> INSTANCE MENU_ITEM_DAY(C_MENU_ITEM_DEF)_ 
+
