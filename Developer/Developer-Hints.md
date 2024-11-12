@@ -191,5 +191,5 @@ The named files are tightly coupled within ZenKit. With this correlation:
 ## Q&A
 
 **Q: What is the default font size?**  
-A: We chose 14 as the TMP_Text font size for Gothic UI texts. This is based on a small UI element which will otherwise break text _Menu.d -> INSTANCE MENU_ITEM_DAY(C_MENU_ITEM_DEF)_ 
+A: We chose 12 as the TMP_Text font size for Gothic UI texts. This is based on a small UI element which will otherwise break text _Menu.d -> INSTANCE MENU_ITEM_DAY(C_MENU_ITEM_DEF)_ 
 
