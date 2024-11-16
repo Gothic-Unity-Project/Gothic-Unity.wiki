@@ -17,5 +17,8 @@ Vobs like chest (lids) and doors are rotatable and will leverage components HVRG
 
 ## Classes
 
+* HVRGrabbable - Attach it to a GameObject to make it grabbable. (i.e. can be grabbed by a HVRGrabbing GameObject)
+* HVRGrabberBase - Base class of a grabber (like a Hand)
+* HVRHandGrabber - Grabbing hand
 * HVRSocketLink - Hard wiring a specific Grabbable (GameObject) with a Socketable (HVRTagSocketFilter won't apply any longer)
 
