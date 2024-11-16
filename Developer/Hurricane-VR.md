@@ -15,3 +15,7 @@ Vobs like chest (lids) and doors are rotatable and will leverage components HVRG
 
 ![PlantUML lock picking workflow in VR](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/vr-lock-picking-sequence.png)
 
+## Classes
+
+* HVRSocketLink - Hard wiring a specific Grabbable (GameObject) with a Socketable (HVRTagSocketFilter won't apply any longer)
+
