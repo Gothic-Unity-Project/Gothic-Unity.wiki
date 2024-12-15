@@ -13,10 +13,10 @@ A: By default, our project is configured to work with Hurricane VR. To use this 
 1. You need to deactive UnZENity-VR module compilation via:  
 ![image](https://github.com/user-attachments/assets/d217f12b-ff7c-4238-92d8-44aab1392b99)  
 (It will alter _/ProjectSettings/ProjectSettings.asset_ and remove _GUZ_HVR_INSTALLED_ from key _Standalone_)
-2. Open up the Bootstrap scene and double click on _GameManager.Config_.  
+2. Open up the Bootstrap scene and double click on _GameManager.DeveloperConfig_.  
 ![image](https://github.com/user-attachments/assets/fe3debc5-654e-490a-89d5-d99727af55fe)
 
-3. The configured _GameConfiguration.asset_ will open, where you can change _Controls.GameControls_ from _HVR_ to _Flat_  
+3. The configured _DeveloperConfig.asset_ will open, where you can change _Controls.GameControls_ from _HVR_ to _Flat_  
 ![image](https://github.com/user-attachments/assets/e4b64d4a-4da6-4c13-b6f9-8cc01fcc97ea)
 
 4. Hit start end enjoy Gothic-UnZENity
