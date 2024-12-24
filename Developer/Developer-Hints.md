@@ -64,6 +64,23 @@ Hint: async is _*not!*_ async as another thread. The way we use it, it's nearly 
 ![SceneLoading](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/scene-loading.png)
 
 
+## Pre-Caching
+Without pre-caching, loading the game takes about 30-60 seconds. This is due to the fact, that without pre-caching, we have time consuming tasks:
+1. Load all VOBs inside the whole world (10k elements)
+2. World chunks are sliced based on lights on the ground which needs to be calculated
+3. TextureArrays are dynamically created, but data needs to be fetched before
+
+As we want to reduce this time, we implemented PreCaching scene. Its mental modal is:
+1. We use it to calculate VOB bounds so that we can lazy load them at runtime later. i.e. each VOB is created in the normal game, but only with a LazyLoading component. Once Culling kicks in, we will now lazy load the object.
+2. World chunk creation is calculated once in the PreCaching scene. During runtime, we only need to load the data again.
+3. TextureArray information is stored in PreCaching scene. i.e. during runtime we still create the texture array, but the calculation about "what's in it" is done initially.
+
+It's expected to speed up loading times to a maximum of 10 seconds.
+
+> [!NOTE]  
+> TODO: Add figures to showcase the improvement.
+
+
 ## General
 
 ![General architecture](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/0be86697-79fe-4f4d-aa1f-9c91b61a68f5)
