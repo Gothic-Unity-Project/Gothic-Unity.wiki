@@ -3,7 +3,7 @@
 
 **Overview**<br>
 [[Player's Guide]]<br>
-[[Developer's Guide]]<br>
+[[Developer Setup]]<br>
 
 **Developers**<br>
 [[Unity Setup]]<br>

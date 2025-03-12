@@ -65,7 +65,7 @@ Hint: async is _*not!*_ async as another thread. The way we use it, it's nearly 
 
 
 ## Pre-Caching
-Without pre-caching, loading the game takes about 30-60 seconds. This is due to the fact, that without pre-caching, we have time consuming tasks:
+Without pre-caching, loading the game takes about 30-60 seconds. This is due to the fact, that without pre-caching, we have time-consuming tasks:
 1. Load all VOBs inside the whole world (10k elements)
 2. World chunks are sliced based on lights on the ground which needs to be calculated
 3. TextureArrays are dynamically created, but data needs to be fetched before
@@ -75,10 +75,9 @@ As we want to reduce this time, we implemented PreCaching scene. Its mental moda
 2. World chunk creation is calculated once in the PreCaching scene. During runtime, we only need to load the data again.
 3. TextureArray information is stored in PreCaching scene. i.e. during runtime we still create the texture array, but the calculation about "what's in it" is done initially.
 
-It's expected to speed up loading times to a maximum of 10 seconds.
+![SceneLoading](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/scene-pre-caching.png)
 
-> [!NOTE]  
-> TODO: Add figures to showcase the improvement.
+Loading Gothic's world.zen world mesh creation improves from ~45 sec to ~10 sec with this logic.
 
 
 ## General
@@ -204,6 +203,22 @@ If you have a name of an object (e.g. HUM_BODY_NAKED0 or CHESTBIG_OCCHESTLARGE) 
 The named files are tightly coupled within ZenKit. With this correlation:
 
 ![ZenKit Mesh/Animation classes and correlation](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/b98e2c9a-7371-4c37-bc31-0bc310cb54cf)
+
+
+## Features - Misc
+
+## Animation system
+
+As we load assets at runtime, we can't use Unity's Timeline API or Animator (Mecanim) solution. Legacy Animations are possible, but they
+don't offer the flexibility we need in terms of layering and blending. We therefore need to create our own Animation system. The following
+diagram highlights some related classes and their correlation. They are located inside UnZENity-Core module at GUZ.Core.Animations.
+![ZenKit Mesh/Animation classes and correlation](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/animation-system.png)
+
+### Lock picking
+
+Diagram of implemented Lock Picking solution. Interaction class at GUZ.VR.Components.VobItem.VRLockPickInteraction
+![ZenKit Mesh/Animation classes and correlation](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/vr-lock-picking-sequence.png)
+
 
 ## Q&A
 

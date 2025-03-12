@@ -1,0 +1,53 @@
+@startuml
+start
+
+
+' Bounds and TextureArray for VOBs
+fork
+  repeat
+    :load world (.zen);
+    :fetch List<IVirtualObject>;
+  group "VobBoundsCacheCreator.cs"
+    repeat
+      :load Vob;
+      fork
+        #aqua:fetch TextureArray information;
+      fork again
+        :create GameObject+Mesh;
+        #aqua:calculate Bounds;
+        :destroy GameObject;
+      end merge
+    repeat while (more Vobs?) is (yes) not (no)
+  end group
+  repeat while (more worlds?) is (yes) not (no)
+
+  group "VobBoundsCacheCreator.cs"
+    :load C_ITEMS;
+    repeat
+      :load Vob from item;
+      fork
+        #aqua:fetch TextureArray information;
+      fork again
+        :create GameObject+Mesh;
+        #aqua:calculate Bounds;
+        :destroy GameObject;
+      end merge
+    repeat while (more Vobs?) is (yes) not (no)
+  end group
+
+  group "StaticCache.cs"
+    fork
+      #aqua:fetch Vob TextureArray information;
+      #aqua:create Vob TextureArray cache file;
+    fork again
+      #aqua:fetch Vob bounds;
+      #aqua:create bounds cache file;
+    end merge
+  end group
+
+
+end merge
+stop
+
+@enduml
+

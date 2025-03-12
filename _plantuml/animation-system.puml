@@ -1,0 +1,49 @@
+﻿@startuml
+
+AnimationManager --> MultiTypeCache: use
+Npc.AnimationSystem --> Npc.AnimationTrackInstance: create and handle
+Npc.AnimationSystem --> AnimationManager: use
+Npc.AnimationTrackInstance --> AnimationTrack: wrap
+AnimationManager --> AnimationTrack: create
+AnimationTrack --> AnimationKeyFrame: use
+
+
+package Npc {
+  class AnimationSystem extends MonoBehaviour {
+   -_bones: Dictionary<string, Transform>
+   +AddAnimation(animationName: string)
+   -CacheBones()
+   -Update()
+  }
+
+  class AnimationTrackInstance {
+    +CurrentTime: float
+    +CurrentWeight: float
+  }
+}
+
+class AnimationTrack {
+  +BoneNames: string[]
+  +KeyFrames: AnimationKeyFrame[]
+  +Duration: float
+  +Layer: int
+  +BlendIn: float
+  +BlendOut: float
+}
+
+class AnimationKeyFrame {
+  +Time: float
+  +Bone: string
+  +Position: Vector3
+  +Rotation: Quaternion
+}
+
+class AnimationManager {
+  +GetCachedTrack(animationName: string, mdsBaseName: string, mdsOverlayName: string): AnimationTrack
+}
+
+class MultiTypeCache {
+  +AnimationTracks: Dictionary<string, AnimationTrack>
+}
+
+@enduml
