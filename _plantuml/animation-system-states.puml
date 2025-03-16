@@ -1,4 +1,4 @@
-﻿@startuml Animation State Diagram
+﻿@startuml
 
 ' Define skinparam
 skinparam state {
@@ -34,6 +34,7 @@ state "Bone" as Bone <<Bone>> {
     T_BlendIn --> B_BlendIn: [triggers all Bones to BlendIn]
     B_BlendIn --> B_Play : BlendInTrackBones()
     B_Play --> B_BlendOut : BlendOutTrackBones()
+    T_BlendOut --> B_BlendOut : [triggers all Bones to BlendOut]
     B_BlendOut --> B_Stop : [weight reaches 0]
 
     B_Play --> T_Play : [all Bones State = Play]
