@@ -1,0 +1,58 @@
+﻿@startuml Animation State Diagram
+
+' Define skinparam
+skinparam state {
+  BackgroundColor<<TrackInstance>> LightBlue
+  BackgroundColor<<Bone>> LightGreen
+}
+
+' Define order on diagram
+TrackInstance -[hidden]> Bone
+
+
+' Track States
+state "Animation Track Instance" as TrackInstance <<TrackInstance>> {
+    state T_BlendIn
+    state T_Play
+    state T_BlendOut
+    state T_Stop
+
+    [*] --> T_BlendIn: PlayAnimation()
+    T_BlendIn --> T_Play : [all bones weight = 1]
+    T_Play --> T_BlendOut : BlendOutTrack()
+    T_BlendOut --> T_Stop : [all bones weight = 0]
+    T_Stop --> [*]
+}
+
+' Bone States
+state "Bone" as Bone <<Bone>> {
+    state B_BlendIn
+    state B_Play
+    state B_BlendOut
+    state B_Stop
+
+    T_BlendIn --> B_BlendIn: [triggers all Bones to BlendIn]
+    B_BlendIn --> B_Play : BlendInTrackBones()
+    B_Play --> B_BlendOut : BlendOutTrackBones()
+    B_BlendOut --> B_Stop : [weight reaches 0]
+
+    B_Play --> T_Play : [all Bones State = Play]
+    B_Stop -> T_Stop : [all Bones State = Stop]
+}
+
+' Relationships and Notes
+note right of TrackInstance
+  TrackInstance state depends on its bones' states
+  TrackInstance is stopped only when all bones
+  reach weight = 0
+end note
+
+note bottom of Bone
+  Each bone maintains its own weight which ranges from 0.0 to 1.0
+
+  Multiple bones can be in different states within the same track
+
+  Bones can also be reactivated into state BlendIn via BlendInBones()
+end note
+
+@enduml

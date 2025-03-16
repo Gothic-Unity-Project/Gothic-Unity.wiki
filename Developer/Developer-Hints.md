@@ -214,6 +214,10 @@ don't offer the flexibility we need in terms of layering and blending. We theref
 diagram highlights some related classes and their correlation. They are located inside UnZENity-Core module at GUZ.Core.Animations.
 ![ZenKit Mesh/Animation classes and correlation](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/animation-system.png)
 
+AnimationStates:
+![AnimationStates](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/animation-system-states.png)
+
+
 ### Lock picking
 
 Diagram of implemented Lock Picking solution. Interaction class at GUZ.VR.Components.VobItem.VRLockPickInteraction
