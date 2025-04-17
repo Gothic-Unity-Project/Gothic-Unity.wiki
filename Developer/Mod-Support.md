@@ -56,7 +56,7 @@ Whichever mod tool we want to support in the future, we should aim for an implem
 
 **Ninja**
 
-<img alt="Ninja logo" src="https://private-user-images.githubusercontent.com/20203034/336043998-adff73c7-a449-4a4c-8e80-0540deb67e6f.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjU5NjEzODEsIm5iZiI6MTcyNTk2MTA4MSwicGF0aCI6Ii8yMDIwMzAzNC8zMzYwNDM5OTgtYWRmZjczYzctYTQ0OS00YTRjLThlODAtMDU0MGRlYjY3ZTZmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA5MTAlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwOTEwVDA5MzgwMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWQzM2RmOGY5MmJlNWVkYThmOWMxZTViMTczYmU3ZGU1NTFlNjdhZWQ5NWI5YWQ2MThkMjFmYjQ1ZTJkZDcxM2YmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0._NUsLV4G_7nlRKzi1mP5JHAUMLcAlaMezaSBIDFrbPM" width="100px" />
+<img alt="Ninja logo" src="https://github.com/szapp/Ninja/assets/20203034/adff73c7-a449-4a4c-8e80-0540deb67e6f" width="100px" />
 
 * Release date: ~2010
 * Core functionality: Ninja hooks into Daedalus loading mechanism to provide overwriting of single Daedalus functions only. Without it, a mod needs to ship a whole new .dat file with Daedalus scripts for one line of change alone.
