@@ -7,7 +7,7 @@
 
 **Developers**<br>
 [[Unity Setup]]<br>
-[[Developer Hints]]<br>
+[[Developer Hints2]]<br>
 [[Hurricane VR]]<br>
 [[Build Pipelines]]<br>
 [[Mod Support]]<br>
