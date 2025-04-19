@@ -224,6 +224,52 @@ Diagram of implemented Lock Picking solution. Interaction class at GUZ.VR.Compon
 ![ZenKit Mesh/Animation classes and correlation](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/vr-lock-picking-sequence.png)
 
 
+## Log handling
+
+We leverage [Uber Logger](https://github.com/bbbscarter/UberLogger) as a structured approach to categorize logs.
+Uber Logger is a wrapper around Debug.Log*() and is only activated on Editor builds. It's deactivated in builds automatically
+(or better: It's performance consuming Console/Debug view is disabled in builds):
+`#define  ENABLE_UBERLOGGING` which is not set in release builds by default.
+
+```c#
+// Logs created based on Categories/Modules
+GuzLogger.Log(string, LogModule);
+GuzLogger.LogWarning(string, LogModule);
+GuzLogger.LogError(string, LogModule);
+
+// These logs will never show up inside a non-Development build as they are split out by the compiler.
+// Use it for reoccurring and fps-consuming logs.
+GuzLogger.LogEditor(string, LogModule);
+GuzLogger.LogWarningEditor(string, LogModule);
+GuzLogger.LogErrorEditor(string, LogModule);
+
+// Category/Module filter for logs inside Uber Console
+public enum LogModule
+{
+    Ai,
+    Animations,
+    Dialog,
+    DxMusic,
+    Npc,
+    PreCaching,
+    ZenKit,
+    ZSpy,
+    [...]
+}
+```
+
+In the background, all the logs, pushed to these functions are handled by:
+1. _Uber Logger_ to display them in Uber Console
+2. _Unity Debug.Log*()_ itself to display them on Unity Console
+3. _FileLoggingHandler_ to store them in our UnZENity.log file
+
+> Hint: You can still use Debug.Log*() which will then be handled by Uber Logger as uncategorized (_No Channel_) and can't be separated
+during debug sessions.
+
+Uber Logger Console can be activated via _UnZENity --> Debug --> Uber Console_
+![Uber Console example](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/_Uber-Console-example.png)
+
+
 ## Q&A
 
 **Q: There are multiple sources of Configuration files (Gothic.ini, GothicGame.ini, GameSettings.json, DeveloperConfig.ScriptableObject). How do I access them?**  

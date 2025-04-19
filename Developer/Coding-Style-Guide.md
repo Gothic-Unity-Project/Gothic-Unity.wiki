@@ -267,7 +267,7 @@ namespace StyleSheetExample
                 DoSomething(i);
             }
 
-            // Don't remove the braces here.
+            // Don't remove the braces here if it helps clarity.
             for (int i = 0; i < 10; i++)
             {
                 for (int j = 0; j < 10; j++)
