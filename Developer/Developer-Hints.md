@@ -267,7 +267,7 @@ In the background, all the logs, pushed to these functions are handled by:
 during debug sessions.
 
 Uber Logger Console can be activated via _UnZENity --> Debug --> Uber Console_
-![Uber Console example](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/_Uber-Console-example.png)
+![Uber Console example](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Uber-Console-example.png)
 
 
 ## Q&A
