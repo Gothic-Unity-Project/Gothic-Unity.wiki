@@ -233,18 +233,18 @@ Uber Logger is a wrapper around Debug.Log*() and is only activated on Editor bui
 
 ```c#
 // Logs created based on Categories/Modules
-GuzLogger.Log(string, LogModule);
-GuzLogger.LogWarning(string, LogModule);
-GuzLogger.LogError(string, LogModule);
+Logger.Log(string, LogModule);
+Logger.LogWarning(string, LogModule);
+Logger.LogError(string, LogModule);
 
 // These logs will never show up inside a non-Development build as they are split out by the compiler.
 // Use it for reoccurring and fps-consuming logs.
-GuzLogger.LogEditor(string, LogModule);
-GuzLogger.LogWarningEditor(string, LogModule);
-GuzLogger.LogErrorEditor(string, LogModule);
+Logger.LogEditor(string, LogCat);
+Logger.LogWarningEditor(string, LogCat);
+Logger.LogErrorEditor(string, LogCat);
 
 // Category/Module filter for logs inside Uber Console
-public enum LogModule
+public enum LogCat
 {
     Ai,
     Animations,
