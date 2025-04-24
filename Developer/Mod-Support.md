@@ -26,8 +26,15 @@ On top of normal mods, there are entries which use Modding tools which highjack 
 
 Whichever mod tool we want to support in the future, we should aim for an implementation based on the following data points:
 1. What are famous mods/total conversions leveraging one or multiple of these tools
-2. Which capabilities do these mods leverage? (It would be helpful to build a Daedalus parser/checker which will tell us what API calls a mod is acutally using before implementing it all)
-3. Then pick or leave this mod, document it's usage here and implement its mod tools to support the mod/total conversion fully
+2. Which capabilities do these mods leverage? (It would be helpful to build a Daedalus parser/checker which will tell us what API calls a mod is actually using before implementing it all)
+3. Then pick or leave this mod, document its usage here and implement its mod tools to support the mod/total conversion fully
+
+
+**ZenKit - Patching .dat files**
+
+Gothic can only overwrite a whole .dat file and executes it as a full VM at runtime. ZenKit is doing it alike. Nevertheless, it also offers capabilities to overwrite functions.
+In theory, UnZENity could therefore support the following workflow:
+![ZenKit patching of Daedalus VMs](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/ZenKit-patching.drawio.png)
 
 
 **Ikarus**
