@@ -139,7 +139,7 @@ Read-Host -Prompt "Please check if there's any error or if you see all the *.mp4
 
 
 # Speech To Text
-UnZENity supports an option SpeechToText mode. It can be activated by pressing both HandGrips while the dialog choice menu is opened.
+UnZENity supports an optional SpeechToText mode. It can be activated by pressing both HandGrips while the dialog choice menu is opened.
 You will see a red record icon on the right top corner of the dialog menu indicating the recording. Once the buttons are released, a small magnifier
 indicates the GenAI/LLM is transforming your voice into text to auto-select the menu option.
 
