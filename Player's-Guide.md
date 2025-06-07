@@ -6,13 +6,11 @@
     * [Platform: PCVR (Windows)](#platform-pcvr)
     * [Platform: Quest/Pico](#platform-quest-and-pico)
   * [Convert video files](#convert-video-files)
+  * [Activate SpeechToText](#speech-to-text)
 * [Configuration](#configuration)
   * [Supported init settings](#supported-ini-settings)
 * [Logging](#logging)
 * [Controls](#controls)
-  * [Quest2](#quest2)
-  * [Valve Index](#valve-index)
-  * [HTC Vive](#htc-vive)
 
 
 # Setup
@@ -62,19 +60,19 @@ After copy of your Gothic1 game files, the folders should look something like th
 
 ```
 /sdcard/Android/data/com.GothicUnZENity
-├── files
-|   ├── GameSettings.json (Automatically created during first game start. It's values can be altered.)
-|   ├── Gothic-UnZENity.log.txt (Re-created during every game start. Useful for troubleshootings.)
-│   ├── Gothic1
-│       ├── Data
-│       ├── DirectX 8.0
-│       ├── launcher
-│       ├── Miles
-│       ├── Readme.htm
-│       ├── Saves
-│       ├── system
-│       ├── VDFS.CFG
-│       └── _work
+??? files
+|   ??? GameSettings.json (Automatically created during first game start. It's values can be altered.)
+|   ??? Gothic-UnZENity.log.txt (Re-created during every game start. Useful for troubleshootings.)
+?�� ??? Gothic1
+?��     ??? Data
+?��     ??? DirectX 8.0
+?��     ??? launcher
+?��     ??? Miles
+?��     ??? Readme.htm
+?��     ??? Saves
+?��     ??? system
+?��     ??? VDFS.CFG
+?��     ??? _work
 ```
 
 To copy your game files onto your device you can use `adb` (or `SideQuest`). To access your headset's files you have to enable the Developer Mode in your headset's settings.
@@ -140,6 +138,42 @@ Read-Host -Prompt "Please check if there's any error or if you see all the *.mp4
 </details>
 
 
+# Speech To Text
+UnZENity supports an option SpeechToText mode. It can be activated by pressing both HandGrips while the dialog choice menu is opened.
+You will see a red record icon on the right top corner of the dialog menu indicating the recording. Once the buttons are released, a small magnifier
+indicates the GenAI/LLM is transforming your voice into text to auto-select the menu option.
+
+> HINT: If you do not! want GenAI features, ignore the steps below. If you don't place the local LLM on your system, it is deactivated and can't be used.
+
+> HINT: If activated, The used AI model runs locally only! Data stays on your device alone.
+
+**How to activate:**
+1. Go to UnZENity release page and select the one with .sentis files stored: https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/releases
+2. Download SpeechToText.zip with the following files:
+  1. vocab.json
+  2. decoder_model.sentis
+  3. decoder_with_past_model.sentis
+  4. encoder_model.sentis
+  5. logmel_spectogram.sentis
+3. Place it inside StreamingAssets/SpeechToText folder (PCVR) or files/SpeechToText/* (Android)
+
+Once the game is started, you need to define your Microphone for recordings (Menu -> Settings -> VR Immersion -> Microphone) and allow usage of Microphone itself when prompted (Android).
+
+Checking if everything's set up correct:
+a.) Check if the recording button is visible when you press the controller buttons.
+b.) Change LogLevel to "Message" and look out for a message like "Whisper initialized".
+
+**WARNING:**  
+There are two known pitfalls:
+1. SpeechToText is transformed on GPU. (e.g.) Quest2 is known to cause stutter when recording voice and transforming your input. It's best experienced with PCVR due to the dedicated GPU.
+2. Unity's Microphone API can cause some delays when recording starts or ends. This is unrelated to GPU/CPU limitations and may vary based on device and Microphone driver.
+
+Links:  
+![HuggingFace](https://huggingface.co/front/assets/huggingface_logo-noborder.svg)
+* Models: https://huggingface.co/unity/inference-engine-whisper-tiny
+* License: https://choosealicense.com/licenses/apache-2.0/
+
+
 # Configuration
 
 The `GameSettings.json` file can be used to modify some of UnZENity's settings.
@@ -159,8 +193,17 @@ The following settings are supported by Gothic-UnZENity and will be recognized w
 
 **Gothic.ini**
 ```ini
+
+[PERFORMANCE]
+sightValue=14
+
 [GAME]
+subTitles=1
 playLogoVideos=1
+
+[SOUND]
+musicVolume=1
+musicEnabled=1
 
 [INTERNAL]
 playerInstanceName=PC_HERO
@@ -170,12 +213,32 @@ zDayColor0=116 89 75
 zDayColor1=80 90 80
 zDayColor2=120 140 180
 zDayColor3=120 140 180
+```
 
+There are also settings added and supported by UnZENity alone
+```ini
+[UNZENITY_VR_ACCESSIBILITY]
+sitStand=3
+; ... VR height adjustments: 0=sitting, 1=standing 3=player height without adjustments
+moveDirection=0
+; ... VR Movement direction based on Camera (0), LeftController (1), or RightController (2)
+rotationType=1
+; ... VR rotation options: 0=Smooth, 1=Snap
+snapRotationAmount=0
+; ... Values are between 0=5� and 8=45�
+smoothRotationSpeed=0.5
+; ... VR Smooth Rotation speed between 0=5 and 1=95 (Don't ask me what the number is. It's an internal one from our VR Controls Package ;-)
+smoothSpectator=0
+; ...  Spectator rotation smoothing for PCVR recordings: 0=off, 3=high smoothing
+
+[UNZENITY_VR_IMMERSION]
+microphone=0
+; ... Selected microphone for SpeechToText feature in VR. 0=off, 1...n=activated Microphone on your device.
 ```
 
 **GothicGame.ini**
 ```ini
-TBD
+n/a
 ```
 
 # Logging
@@ -187,11 +250,5 @@ Where to find the log files?
 
 # Controls
 
-## Quest2
-![Quest2 controls](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Quest2_controller-mapping.png)
-
-## Valve Index
-TBD
-
-## HTC Vive
-TBD
+Current controls can be viewed inside Gothic menu (main menu and ingame Menu).
+Look out for the UnZENity logo and click on it. It will show you the control scheme for your device.
