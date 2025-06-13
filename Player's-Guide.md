@@ -157,11 +157,14 @@ indicates the GenAI/LLM is transforming your voice into text to auto-select the 
   5. logmel_spectogram.sentis
 3. Place it inside StreamingAssets/SpeechToText folder (PCVR) or files/SpeechToText/* (Android)
 
-Once the game is started, you need to define your Microphone for recordings (Menu -> Settings -> VR Immersion -> Microphone) and allow usage of Microphone itself when prompted (Android).
+Once the game is started, you need to define your Microphone for recordings (Menu -> Settings -> VR Immersion -> Microphone) and allow usage of Microphone itself when prompted (Android).  
+<img alt="Microphone setting for SpeechToText" src="https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Microphone-settings.png" width="250"/>
 
 Checking if everything's set up correct:
 a.) Check if the recording button is visible when you press the controller buttons.
 b.) Change LogLevel to "Message" and look out for a message like "Whisper initialized".
+
+<img alt="SpeechToText active icon" src="https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Microphone-active-icon.png" width="250"/>
 
 **WARNING:**  
 There are two known pitfalls:
