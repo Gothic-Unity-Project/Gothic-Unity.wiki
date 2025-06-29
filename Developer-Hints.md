@@ -167,7 +167,7 @@ It means, that every QueueAction handles it's state on it's own and tells the Qu
 More information about AnimationQueue mechanism at [ataulien/Inside-Gothic - Action-Queue](https://ataulien.github.io/Inside-Gothic/ActionQueue/)
 
 
-### Root motion handling
+### Root motion handling (deprecated)
 
 Gothic delivers root motions via BIP01 bone. We use this information to leverage
 physics based walking.
