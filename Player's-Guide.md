@@ -15,6 +15,10 @@
 
 # Setup
 
+> [!NOTE]
+> Download latest UnZENity version at:  
+> [![Release](https://img.shields.io/github/release-pre/Gothic-UnZENity-Project/Gothic-UnZENity)](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/releases/latest)
+
 Before you can start playing, you will need to set up your installation of UnZENity. This page assumes that you have already installed UnZENity on your target device (e.g. a Quest 2) using Unity, the Andoid APK or the Windows installer.
 
 **Supported Platforms**
@@ -60,19 +64,17 @@ After copy of your Gothic1 game files, the folders should look something like th
 
 ```
 /sdcard/Android/data/com.GothicUnZENity
-??? files
-|   ??? GameSettings.json (Automatically created during first game start. It's values can be altered.)
-|   ??? Gothic-UnZENity.log.txt (Re-created during every game start. Useful for troubleshootings.)
-?   ??? Gothic1
-?       ??? Data
-?       ??? DirectX 8.0
-?       ??? launcher
-?       ??? Miles
-?       ??? Readme.htm
-?       ??? Saves
-?       ??? system
-?       ??? VDFS.CFG
-?       ??? _work
+|-- files
+|---- GameSettings.json (Automatically created during first game start. It's values can be altered.)
+|---- Gothic-UnZENity.log.txt (Re-created during every game start. Useful for troubleshootings.)
+|---- Gothic1 (Your stored game files to run UnZENity)
+|------ Data
+|------ Saves
+|------ system
+|------ _work
+|------ [...]
+|---- Gothic2 (Will be supported later...)
+|------ [...]
 ```
 
 To copy your game files onto your device you can use `adb` (or `SideQuest`). To access your headset's files you have to enable the Developer Mode in your headset's settings.
@@ -228,7 +230,7 @@ moveDirection=0
 rotationType=1
 ; ... VR rotation options: 0=Smooth, 1=Snap
 snapRotationAmount=0
-; ... Values are between 0=5° and 8=45°
+; ... Values are between 0=5Â° and 8=45Â°
 smoothRotationSpeed=0.5
 ; ... VR Smooth Rotation speed between 0=5 and 1=95 (Don't ask me what the number is. It's an internal one from our VR Controls Package ;-)
 smoothSpectator=0
