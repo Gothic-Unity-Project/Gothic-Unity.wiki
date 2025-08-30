@@ -86,6 +86,7 @@ public class MyClass
 1. Reflex works on Unity's MonoBehaviour events. It will inject all dependencies for MonoBehaviours only.
 2. A non-MonoBehaviour class can still inject its own dependencies, if it's created via Reflex inject as well. (e.g., Service injects Domain object). If you have a class constructed with _new()_, you won't get DI automation.
 3. Each Scene needs to have a SceneScope.component attached somewhere to trigger Reflex' auto-inject workflow on scene's GameObjects.
+4. If you want to have DI automation for an instanciated Prefab, we need to ad GameObjectSelfInspector.component to it. Then at _Awake()_ time, the MonoBehaviours will get injections.
 
 
 ## Scene loading
