@@ -55,6 +55,38 @@ Core
   <- Tests
 ```
 
+## Software architecture
+
+Our game is leveraging four main namespaces/layers:
+1. Model - Data handling
+2. Domain - Business rules
+3. Service - Orchestration
+4. Adapter - Unity integration layer
+
+![Software layer](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/software-architecture.png)
+
+
+### Dependency Injection
+Services and Domains are loaded via Dependency Injection via [Reflex framework](https://github.com/gustavopsantos/Reflex).
+
+Injections are done in two major ways:
+1. via [Inject] element on a property. (Use this mainly, as it's the shortest way to inject a dependency)
+2. Via Constructor (If you need a property being injected right at constructor time.)
+
+```c#
+public class MyClass
+{
+    [Inject]
+    private IMyInterface _dependency1;
+    
+    public MyClass(AnotherDependency dependency2)
+```
+
+**Hints:**
+1. Reflex works on Unity's MonoBehaviour events. It will inject all dependencies for MonoBehaviours only.
+2. A non-MonoBehaviour class can still inject its own dependencies, if it's created via Reflex inject as well. (e.g., Service injects Domain object). If you have a class constructed with _new()_, you won't get DI automation.
+3. Each Scene needs to have a SceneScope.component attached somewhere to trigger Reflex' auto-inject workflow on scene's GameObjects.
+
 
 ## Scene loading
 For the PreCaching and Loading scene, we work with async-await. It provides us a way to skip frames after x amount of WorldMeshes or VobItems being created.
