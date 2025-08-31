@@ -88,6 +88,7 @@ public class MyClass
 3. Each Scene needs to have a SceneScope.component attached somewhere to trigger Reflex' auto-inject workflow on scene's GameObjects.
 4. If you want to have DI automation for an instanciated Prefab, we need to ad GameObjectSelfInspector.component to it. Then at _Awake()_ time, the MonoBehaviours will get injections.
 5. If you instanciate a POCO (plain old C# object) via new(), then you need to Inject it's dependencies on demand. This can be done by calling Inject() which is an exension for all C# objects. Example: `new SomeObject().Inject()`
+6. If - and this should never happen ;-) - you need to have a static class which has obviously no new() or instance.Inject() capabilities, then you can also inject an instance by calling `DIContainer.Resolve<T>();`
 
 
 ## Scene loading
