@@ -33,7 +33,7 @@ Whichever mod tool we want to support in the future, we should aim for an implem
 3. Then pick or leave this mod, document its usage here and implement its mod tools to support the mod/total conversion fully
 
 
-**ZenKit - Patching .dat files (with Ninja)**
+**ZenKit - Patching .dat files (like Ninja is doing it)**
 
 Gothic can only overwrite a whole .dat file and executes it as a full VM at runtime. ZenKit is doing it alike. Nevertheless, it also offers capabilities to overwrite functions.
 In theory, UnZENity could therefore support the following workflow:
