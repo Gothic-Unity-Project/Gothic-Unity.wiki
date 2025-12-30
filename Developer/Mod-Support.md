@@ -33,12 +33,15 @@ Whichever mod tool we want to support in the future, we should aim for an implem
 3. Then pick or leave this mod, document its usage here and implement its mod tools to support the mod/total conversion fully
 
 
-**ZenKit - Patching .dat files**
+**ZenKit - Patching .dat files (with Ninja)**
 
 Gothic can only overwrite a whole .dat file and executes it as a full VM at runtime. ZenKit is doing it alike. Nevertheless, it also offers capabilities to overwrite functions.
 In theory, UnZENity could therefore support the following workflow:
 ![ZenKit patching of Daedalus VMs](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/ZenKit-patching.drawio.png)
 
+Beware:
+* ZenKit needs to provide a .d -> .dat compiler (not yet finalized afaik)
+* Values from different VMs need to stay in sync if used. e.g. VM1 is writing ValueA and calling MethodAB. It's forwarded by C# to VM2 MethodAB which needs ValueA, then we need to have ValueA already on this VM set before the Method call.
 
 **Ikarus**
 
