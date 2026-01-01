@@ -186,7 +186,7 @@ The `GameSettings.json` file can be used to modify some of UnZENity's settings.
 | Setting | Location | Required | Default | Description |
 |----|----|----|----|----|
 | GothicIPath | GameSettings.json | No | - **PCVR:** C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic <br/> - **Android (Pico4/Quest2):** /sdcard/Android/data/com.GothicUnZENity/files/Gothic1 | (PCVR only) UnZENity requires a full Gothic1 installation/file-dump at runtime. Name its location here (Windows users: Escape the backslash with `\\`). <br>This setting gets ignored on Android (e.g. Pico 4/Quest 2). |
-| LogLevel | GameSettings.json | No | Warning | Defines the level of logging that will be saved. Values are: Debug/Warning/Error/Exception. |
+| LogLevel | GameSettings.json | No | Warning | Defines the level of logging that will be saved. Values are: Message/Warning/Error. |
 
 Where to find the `GameSettings.json`:
 * **PCVR:** Location is inside download/installation directory: `.\GVR_Data\StreamingAssets\GameSettings.json`
