@@ -5,12 +5,6 @@ Feel free to install a mod via Spine/Steam Workshop/etc. and test it out.
 
 (Please add your investigations into the [Tested Mods](#tested-mods) section or create an issue if you feel this can/should be supported.)
 
-## Modding Tutorials
-Links about common Gothic modding information like how Daedalus works or meshes are set up.
-
-**Visuals/Mesh:**
-* (ger) 3dmax information how armor is placed on an NPC mesh (ger): https://www.gothic-editing.de/index_tuts.php?page=tuts_3dsmax_ruestung
-
 ## FAQ
 **Q: Does UnZENity support .tga textures?**  
 A: No, ZenKit can only parse -c.tex. But Gothic itself is creating these files out of .tga the first time they're loaded. Simply user or copy the generated `_work/data/textures/_compiled/*-c.tex` files.

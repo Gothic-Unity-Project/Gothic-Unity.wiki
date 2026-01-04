@@ -1,7 +1,3 @@
-<p align="center">
-<img src="https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/e0dfc27e-02b0-4558-a927-d8163a51205a" alt="Gothic UnZENity Logo left of text 'Developer's Guide'">
-</p>
-
 This documentation is for developers of Gothic-UnZENity only. If you need support on playing the game, please visit [[Player's Guide]].
 
 # 1. Setup
@@ -40,3 +36,9 @@ A: The materials need to be converted to Universal Render Pipeline (URP) ones. U
   * creating a new _GameConfiguration_ object via `Right Click > Create > ScriptableObjects > GameConfiguration`
   * dragging it into the _"Config"_ inspector-slot of the _GameManager_ scene object
 * Can be edited in the inspector by either selecting it in the file view, or double-clicking its field in the Inspector
+
+## Modding Tutorials
+Links about common Gothic modding information like how Daedalus works or meshes are set up.
+
+**Visuals/Mesh:**
+* (ger) 3dmax information how armor is placed on an NPC mesh (ger): https://www.gothic-editing.de/index_tuts.php?page=tuts_3dsmax_ruestung
