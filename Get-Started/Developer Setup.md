@@ -1,6 +1,4 @@
-This documentation is for developers of Gothic-UnZENity only. If you need support on playing the game, please visit [[Player's Guide]].
-
-# 1. Setup
+# Setup
 
 ## Troubleshooting
 
