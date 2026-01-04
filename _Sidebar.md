@@ -1,16 +1,26 @@
 **Contents**<br>
 [[Home]]<br>
 
-**Overview**<br>
-[[Player's Guide]]<br>
-[[Developer Setup]]<br>
+# For Players
+[[User-Guide]]<br>
 
-**Developers**<br>
-[[Unity Setup]]<br>
-[[Developer Hints]]<br>
+# For Developers
+## Get Started
+[[Developer Setup]]<br>
+[[Module and Project Structure]]<br>
+[[Coding Style Guide]]
+
+## Core Architecture
+[[Software Architecture]]<br>
+[[Technical Designs]]<br>
+[[Asset Loading and Animations]]
+
+## Integrations
 [[Hurricane VR]]<br>
-[[Video Recordings]]<br>
-[[Build Pipelines]]<br>
-[[Mod Support]]<br>
-[[Coding Style Guide]]<br>
+[[Mod Support|99-Mod-Support]]<br>
 [[Modding Links]]
+
+## Resources & Tools
+[[Developer Hints]]<br>
+[[OBS & Recording Setup|10-OBS-and-Recording-Setup]]<br>
+[[Build Pipelines|99-Build-Pipelines]]
