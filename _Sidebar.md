@@ -2,7 +2,7 @@
 [[Home]]<br>
 
 # For Players
-[[User Guide]]<br>
+[[Player's Guide|Player Guide]]<br>
 
 
 # For Developers

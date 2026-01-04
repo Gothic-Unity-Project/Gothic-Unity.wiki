@@ -1,4 +1,6 @@
-<p align="center"><img src="https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/285c43fc-16ef-44f8-a4a5-978f01db00ab" alt="Gothic UnZENity Logo left of text 'Player's Guide'"></p>
+<p align="center">
+  <img src="https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/285c43fc-16ef-44f8-a4a5-978f01db00ab" alt="Gothic UnZENity Logo left of text 'Player's Guide'">
+</p>
 
 # Table of Contents
 * [Setup](#setup)
@@ -16,7 +18,7 @@
 # Setup
 
 > [!NOTE]
-> Download latest UnZENity version at:  
+> Download latest UnZENity version at:
 > [![Release](https://img.shields.io/github/release-pre/Gothic-UnZENity-Project/Gothic-UnZENity)](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/releases/latest)
 
 Before you can start playing, you will need to set up your installation of UnZENity. This page assumes that you have already installed UnZENity on your target device (e.g. a Quest 2) using Unity, the Andoid APK or the Windows installer.
@@ -31,7 +33,8 @@ Before you can start playing, you will need to set up your installation of UnZEN
 
 ## Installing the Game Assets
 
-To comply with the Gothic Modding License, the project does not contain any of the original Gothic game assets. Because of that, you will have to provide the Gothic game data yourself. This process differs between different devices so make sure to choose the right instructions from the sections below. It is assumed that you have a working installation of Gothic on your PC; GOG, Steam or CD installations should all work interchangeably.
+To comply with the [GothicMOD License](https://www.worldofgothic.de/modifikation/?go=modlizenz), the project does not contain any of the original Gothic game assets. Because of that, you will have to provide the Gothic game data yourself.
+This process differs between different devices so make sure to choose the right instructions from the sections below. It is assumed that you have a working installation of Gothic on your PC; GOG, Steam or CD installations should all work interchangeably.
 
 ---
 
@@ -58,10 +61,10 @@ Information on where the `GameSettings.json` is located and more about the other
 To get the Gothic assets onto your headset you have to copy them to the UnZENity data directory on your headset: `/sdcard/Android/data/com.GothicUnZENity/files/Gothic1/`. Make sure that the Gothic1's game files are in their own subfolder (`files/Gothic1`).
 
 > [!NOTE]
-> Start the game once to let it create the folder structures automatically for you. Hit play and stop the game once, then copy your Gothic1 files into these folders afterwards.
+> Start the game once to let it create the folder structures automatically for you.
+> After stopping it, copy your Gothic1 files into these newly created folders.
 
-After copy of your Gothic1 game files, the folders should look something like the following. 
-
+After copying your Gothic game files, the folders should look something like this:
 ```
 /sdcard/Android/data/com.GothicUnZENity
 |-- files
@@ -77,29 +80,23 @@ After copy of your Gothic1 game files, the folders should look something like th
 |------ [...]
 ```
 
-To copy your game files onto your device you can use `adb` (or `SideQuest`). To access your headset's files you have to enable the Developer Mode in your headset's settings.
+To copy your game files onto your device you can use `SideQuest`. To access your headset's files, you have to enable the Developer Mode in your headset's settings.
 
 > [!NOTE]
-> The following assumes you have adb installed, the Developer Mode enabled and your headset connected to your PC - if not, see below
+> The following assumes you have SideQuest (which comes with adb) installed, the Developer Mode enabled and your headset connected to your PC - if not, see below
 > 
-> To install `adb` search in your preferred search engine for `how to install adb on <windows/linux>`.
+> To install `SideQuest` search in your preferred search engine for `How to install SideQuest on <windows/linux>`.
 > 
-> For enabling the Developer Mode, just search for `how to enable developer mode on <quest 2/pico 4>`.
+> For enabling the Developer Mode, just search for `How to enable developer mode on <quest 2/pico 4>`.
 >
 > To connect your headset, use a USB Type-C cable.
-
-Firstly, check if your headset can be reached from your PC with `adb devices`. This should list at least one device; if it shows more than one, make sure to specify your headset in the following commands with `adb -s <ID> ...`.
-
-If your headset is correctly connected, use `adb push <Path to your Gothic dir>/* /sdcard/Android/data/com.GothicUnZENityProject.GothicUnZENity/files/`.
-
-You can confirm the correct file structure by listing it with `adb shell ls /sdcard/Android/data/com.GothicUnZENityProject.GothicUnZENity/files/`.
 
 
 ## Convert video files
 <img alt="Gothic video examplelogo" src="https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Gothic-video-example.png" width="250"/>
 
 > [!NOTE]
-> This video section is optional. If you don't convert videos, they'll be skipped.
+> This video section is optional. If you don't convert videos, they'll be skipped during gameplay.
 
 Gothic uses Bink video files. To use videos within Gothic-UnZENity, you need to convert them to .mp4 files.
 1. Download ffmpeg.exe (via https://www.ffmpeg.org/download.html#build-windows)
@@ -108,7 +105,7 @@ Gothic uses Bink video files. To use videos within Gothic-UnZENity, you need to 
 4. If you play on Pico/Quest, copy the .mp4 files onto the device
 
 > [!NOTE]
-> You can also copy&paste the following Powershell script into your videos folder, which will convert all videos at once.
+> You can also copy&paste the following PowerShell script into your videos folder, which will convert all videos at once.
 
 <details>
 <summary>convert-all.ps1</summary>
