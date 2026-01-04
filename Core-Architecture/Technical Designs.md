@@ -87,19 +87,32 @@ More information about AnimationQueue mechanism at [ataulien/Inside-Gothic - Act
 
 ## Fighting
 
+
+
 ### Hit detection
+
+**Physical detection**  
 Fighting in Gothic follows a specific pattern:
 1. The current animation needs to be within frames defined in DEF_OPT_FRAME
 2. The animation hasn't already hit someone
-3. The distance of attacker's BBOX (used from MeshRenderer) and the center of target needs to be within range
+3. The bone defined in DEF_HIT_LIMB is physically OnTriggerEnter()/OnTriggerStay() during attack window.
+
+This implementation should be enough. It offers performance improvements,
+as the Box colliders can be calculated once during mesh creation and stay deactivated until needed during a fight.
+
+**Range detection (For future reference if needed)**  
+1. The distance of attacker's BBOX (used from MeshRenderer) and the center of target needs to be within range
    --> Why not using transform.position (center) from both?: A monsters mouth or claws are at the edge, not the center. 
        Therefore, a distance check between the edge and the others center is more precise e.g., for a huge troll's hands
-4. The allowed hit distance is calculated by FIGHT_RANGE_BASE + C_ITEM.range/FIGHT_RANGE_FIST
-5. (TBD) The monster needs to be in focus of attacker to be hit. Otherwise e.g., a horde of Goblins will hit each other when attacking player.
+2. The allowed hit distance is calculated by FIGHT_RANGE_BASE + C_ITEM.range/FIGHT_RANGE_FIST
 
 The hit detection is done via Bounds.ClosestPoint(enemy.transform.position) when the current animation allows for hit detection.
 A collider's OnTrigger() wouldn't fit here, as the enemy's collider would need to dynamically alter based on "who" is checking
 for detection when iterating through all monsters in sight.
+
+**Further improvements to align with original G1 logic**  
+1. (TBD) The monster needs to be in focus of attacker to be hit. Otherwise e.g., a horde of Goblins will hit each other when attacking player.
+
 
 
 ## Additional Features
