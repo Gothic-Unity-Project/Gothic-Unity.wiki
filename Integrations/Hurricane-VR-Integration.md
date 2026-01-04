@@ -1,4 +1,4 @@
-## Hurricane VR (HVR) Hints
+## Hurricane VR (HVR) Integration
 
 ### Layers
 HVR requires four layers being set up:

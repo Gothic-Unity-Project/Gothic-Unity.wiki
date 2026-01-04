@@ -114,6 +114,64 @@ As we want to reduce this time, we implemented PreCaching scene. Its mental moda
 
 Loading Gothic's world.zen world mesh creation improves from ~45 sec to ~10 sec with this logic.
 
+## Performance considerations
+
+Based on assessed G1 and G2-NoR data, the following textures are used in both vanilla games
+```
+PIXELxPIXEL:   G1  G2-NoR
+
+     4x4:     115       9
+     8x8:       1       1
+
+    16x4:       1       1
+   16x16:      41      37
+   16x32:       4       4
+   16x64:      13      13
+  16x128:       5       5
+
+   32x32:      47      53
+   32x64:      18      18
+  32x128:       2       2
+  32x256:       2       5
+
+   64x16:       2       2
+   64x32:       1       1
+   64x64:     215     242
+  64x128:      18      19
+  64x256:       3       7
+  64x512:       6       9
+
+  128x16:       2       0
+  128x32:       5       3
+  128x64:      14      12
+ 128x128:     237     270
+ 128x256:      29      53
+ 128x512:       0       8
+128x1024:       0       3
+
+  256x32:      36      30
+  256x64:       6       5
+ 256x128:     217     214
+ 256x256:     626     717
+ 256x512:      12      36
+256x1024:       0       9
+256x2048:       0       2
+
+  512x64:       0       2
+512x128:        1       7
+512x256:       18      55
+512x512:      170     774
+512x1024:       0       6
+
+1024x128:       2       1
+1024x256:       5       6
+1024x512:       8      51
+1024x1024:      3      73
+
+2048x256:       0       1
+2048x1024:      0       3
+```
+
 
 ## General
 
