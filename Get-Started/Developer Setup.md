@@ -30,7 +30,7 @@ A: The materials need to be converted to Universal Render Pipeline (URP) ones. G
 ## GameConfiguration
 * One for _Production_ is set by default
 * You can create your own by:
-  * Navigating to the `Gothic-Unity-Core/Resources/GameConfigurations` directory in Unity
+  * Navigating to the `Gothic-Core/Resources/GameConfigurations` directory in Unity
   * creating a new _GameConfiguration_ object via `Right Click > Create > ScriptableObjects > GameConfiguration`
   * dragging it into the _"Config"_ inspector-slot of the _GameManager_ scene object
 * Can be edited in the inspector by either selecting it in the file view, or double-clicking its field in the Inspector
