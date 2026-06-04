@@ -4,39 +4,39 @@ namespace UnityEngine {
     class MonoBehaviour
 }
 
-namespace GUZ.Core.Adapter {
+namespace Gothic.Core.Adapter {
 }
-note right of GUZ.Core.Adapter
+note right of Gothic.Core.Adapter
   Adapter layer presents data and handles
   interactions within Unity environment
 end note
 
-namespace GUZ.Core.Services {
+namespace Gothic.Core.Services {
 }
-note right of GUZ.Core.Services
+note right of Gothic.Core.Services
   Service layer orchestrates between
   Domain and Model layers
 end note
 
-namespace GUZ.Core.Model {
+namespace Gothic.Core.Model {
 }
-note right of GUZ.Core.Model
+note right of Gothic.Core.Model
   Model layer handles pure data structures
   and basic data operations
 end note
 
-namespace GUZ.Core.Domain {
+namespace Gothic.Core.Domain {
 }
-note right of GUZ.Core.Domain
+note right of Gothic.Core.Domain
   Domain layer implements business rules
   and logic using the Model data
 end note
 
-UnityEngine.MonoBehaviour <|-- GUZ.Core.Adapter
-GUZ.Core.Adapter ..> GUZ.Core.Model
-GUZ.Core.Adapter ..> GUZ.Core.Services
-GUZ.Core.Domain ..> GUZ.Core.Model
-GUZ.Core.Domain ..> GUZ.Core.Services
-GUZ.Core.Services ..> GUZ.Core.Domain
+UnityEngine.MonoBehaviour <|-- Gothic.Core.Adapter
+Gothic.Core.Adapter ..> Gothic.Core.Model
+Gothic.Core.Adapter ..> Gothic.Core.Services
+Gothic.Core.Domain ..> Gothic.Core.Model
+Gothic.Core.Domain ..> Gothic.Core.Services
+Gothic.Core.Services ..> Gothic.Core.Domain
 
 @enduml

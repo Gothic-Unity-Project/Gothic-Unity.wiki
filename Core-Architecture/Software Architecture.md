@@ -6,7 +6,7 @@ Our game is leveraging four main namespaces/layers:
 3. Service - Orchestration
 4. Adapter - Unity integration layer
 
-![Software layer](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/software-architecture.png)
+![Software layer](https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_plantuml/software-architecture.png)
 
 
 ### Dependency Injection
@@ -70,13 +70,13 @@ public enum LogCat
 In the background, all the logs, pushed to these functions are handled by:
 1. _Uber Logger_ to display them in Uber Console
 2. _Unity Debug.Log*()_ itself to display them on Unity Console
-3. _FileLoggingHandler_ to store them in our UnZENity.log file
+3. _FileLoggingHandler_ to store them in our Gothic-Unity.log file
 
 > Hint: You can still use Debug.Log*() which will then be handled by Uber Logger as uncategorized (_No Channel_) and can't be separated
 during debug sessions.
 
-Uber Logger Console can be activated via _UnZENity --> Debug --> Uber Console_
-![Uber Console example](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Uber-Console-example.png)
+Uber Logger Console can be activated via _Gothic --> Debug --> Uber Console_
+![Uber Console example](https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_images/Uber-Console-example.png)
 
 ## Q&A
 

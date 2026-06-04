@@ -16,7 +16,7 @@ If you have a name of an object (e.g. HUM_BODY_NAKED0 or CHESTBIG_OCCHESTLARGE) 
 
 The named files are tightly coupled within ZenKit. With this correlation:
 
-![ZenKit Mesh/Animation classes and correlation](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/b98e2c9a-7371-4c37-bc31-0bc310cb54cf)
+![ZenKit Mesh/Animation classes and correlation](https://github.com/Gothic-Unity-Project/Gothic-Unity/assets/20187490/b98e2c9a-7371-4c37-bc31-0bc310cb54cf)
 
 ## Prefab usage
 We load all Gothic assets at runtime. Nevertheless, Prefabs can come in handy at some times.
@@ -45,11 +45,11 @@ _AbstractMeshBuilder.TryGetExistingGoInsideNodeHierarchy()_
 
 As we load assets at runtime, we can't use Unity's Timeline API or Animator (Mecanim) solution. Legacy Animations are possible, but they
 don't offer the flexibility we need in terms of layering and blending. We therefore need to create our own Animation system. The following
-diagram highlights some related classes and their correlation. They are located inside UnZENity-Core module at GUZ.Core.Animations.
-![ZenKit Mesh/Animation classes and correlation](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/animation-system.png)
+diagram highlights some related classes and their correlation. They are located inside Unity-Core module at Gothic.Core.Animations.
+![ZenKit Mesh/Animation classes and correlation](https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_plantuml/animation-system.png)
 
 AnimationStates:
-![AnimationStates](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/animation-system-states.png)
+![AnimationStates](https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_plantuml/animation-system-states.png)
 
 ### Root motion handling (deprecated)
 
@@ -62,7 +62,7 @@ It includes:
 3. This Rigidbody's physics based movement (e.g. grounding) is copied to root (on top of BIP01) to provide this change to the whole animated object
 4. In the end, the full BIP01 root motion is copied to root, to ensure the animated object isn't snapping back to 0.
 
-![Root motion handling](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/1eed2df8-aec4-452a-a6fe-21a9042c4274)
+![Root motion handling](https://github.com/Gothic-Unity-Project/Gothic-Unity/assets/20187490/1eed2df8-aec4-452a-a6fe-21a9042c4274)
 
 **Root motion corrections:**
 Gothic animations don't necessarily start at BIP01=(0,0,0)

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/285c43fc-16ef-44f8-a4a5-978f01db00ab" alt="Gothic UnZENity Logo left of text 'Player's Guide'">
+  <img src="https://github.com/Gothic-Unity-Project/Gothic-Unity/assets/20187490/285c43fc-16ef-44f8-a4a5-978f01db00ab" alt="Gothic Unity Logo left of text 'Player's Guide'">
 </p>
 
 # Table of Contents
@@ -18,10 +18,10 @@
 # Setup
 
 > [!NOTE]
-> Download latest UnZENity version at:
-> [![Release](https://img.shields.io/github/release-pre/Gothic-UnZENity-Project/Gothic-UnZENity)](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/releases/latest)
+> Download latest Gothic Unity version at:
+> [![Release](https://img.shields.io/github/release-pre/Gothic-Unity-Project/Gothic-Unity)](https://github.com/Gothic-Unity-Project/Gothic-Unity/releases/latest)
 
-Before you can start playing, you will need to set up your installation of UnZENity. This page assumes that you have already installed UnZENity on your target device (e.g. a Quest 2) using Unity, the Andoid APK or the Windows installer.
+Before you can start playing, you will need to set up your installation of Gothic Unity. This page assumes that you have already installed Gothic Unity on your target device (e.g. a Quest 2) using Unity, the Andoid APK or the Windows installer.
 
 **Supported Platforms**
 
@@ -41,7 +41,7 @@ This process differs between different devices so make sure to choose the right 
 ### Platform: PCVR
 <img alt="Windows logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Windows_logo_-_2012.svg/240px-Windows_logo_-_2012.svg.png" width="100"/>
 
-When playing on PC, all you will need to do is point UnZENity to your Gothic 1 installation directory. This can be done by setting the path in the [GameSettings](#configuration). This needs to be done before starting the game.
+When playing on PC, all you will need to do is point Gothic Unity to your Gothic 1 installation directory. This can be done by setting the path in the [GameSettings](#configuration). This needs to be done before starting the game.
 
 > [!NOTE]
 > The default installation path for the Steam version of Gothic is automatically used, if you don't provide something different. It's location is `C:\Program Files (x86)\Steam\steamapps\common\Gothic`.
@@ -58,7 +58,7 @@ Information on where the `GameSettings.json` is located and more about the other
 <br/>
 <img alt="Meta logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Meta-Logo.png/320px-Meta-Logo.png" width="100"/>
 
-To get the Gothic assets onto your headset you have to copy them to the UnZENity data directory on your headset: `/sdcard/Android/data/com.GothicUnZENity/files/Gothic1/`. Make sure that the Gothic1's game files are in their own subfolder (`files/Gothic1`).
+To get the Gothic assets onto your headset you have to copy them to the Gothic Unity data directory on your headset: `/sdcard/Android/data/com.GothicUnity/files/Gothic1/`. Make sure that the Gothic1's game files are in their own subfolder (`files/Gothic1`).
 
 > [!NOTE]
 > Start the game once to let it create the folder structures automatically for you.
@@ -66,11 +66,11 @@ To get the Gothic assets onto your headset you have to copy them to the UnZENity
 
 After copying your Gothic game files, the folders should look something like this:
 ```
-/sdcard/Android/data/com.GothicUnZENity
+/sdcard/Android/data/com.GothicUnity
 |-- files
 |---- GameSettings.json (Automatically created during first game start. It's values can be altered.)
-|---- Gothic-UnZENity.log.txt (Re-created during every game start. Useful for troubleshootings.)
-|---- Gothic1 (Your stored game files to run UnZENity)
+|---- Gothic-Unity.log.txt (Re-created during every game start. Useful for troubleshootings.)
+|---- Gothic1 (Your stored game files to run Gothic Unity)
 |------ Data
 |------ Saves
 |------ system
@@ -93,12 +93,12 @@ To copy your game files onto your device you can use `SideQuest`. To access your
 
 
 ## Convert video files
-<img alt="Gothic video examplelogo" src="https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Gothic-video-example.png" width="250"/>
+<img alt="Gothic video examplelogo" src="https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_images/Gothic-video-example.png" width="250"/>
 
 > [!NOTE]
 > This video section is optional. If you don't convert videos, they'll be skipped during gameplay.
 
-Gothic uses Bink video files. To use videos within Gothic-UnZENity, you need to convert them to .mp4 files.
+Gothic uses Bink video files. To use videos within Gothic Unity, you need to convert them to .mp4 files.
 1. Download ffmpeg.exe (via https://www.ffmpeg.org/download.html#build-windows)
 2. Place it inside GOTHIC_INSTALL_DIR/_work/DATA/videos/
 3. Execute the following command to convert each file: ```./ffmpeg.exe -i VIDEONAME.bik -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range pc -vcodec libx264 -profile:v baseline VIDEONAME.mp4 -y```
@@ -138,7 +138,7 @@ Read-Host -Prompt "Please check if there's any error or if you see all the *.mp4
 
 
 # Speech To Text
-UnZENity supports an optional SpeechToText mode. It can be activated by pressing both HandGrips while the dialog choice menu is opened.
+Gothic Unity supports an optional SpeechToText mode. It can be activated by pressing both HandGrips while the dialog choice menu is opened.
 You will see a red record icon on the right top corner of the dialog menu indicating the recording. Once the buttons are released, a small magnifier
 indicates the GenAI/LLM is transforming your voice into text to auto-select the menu option.
 
@@ -147,7 +147,7 @@ indicates the GenAI/LLM is transforming your voice into text to auto-select the 
 > HINT: If activated, The used AI model runs locally only! Data stays on your device alone.
 
 **How to activate:**
-1. Go to UnZENity release page and select the one with .sentis files stored: https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/releases
+1. Go to Gothic Unity release page and select the one with .sentis files stored: https://github.com/Gothic-Unity-Project/Gothic-Unity/releases
 2. Download SpeechToText.zip with the following files:
   1. vocab.json
   2. decoder_model.sentis
@@ -157,13 +157,13 @@ indicates the GenAI/LLM is transforming your voice into text to auto-select the 
 3. Place it inside StreamingAssets/SpeechToText folder (PCVR) or files/SpeechToText/* (Android)
 
 Once the game is started, you need to define your Microphone for recordings (Menu -> Settings -> VR Immersion -> Microphone) and allow usage of Microphone itself when prompted (Android).  
-<img alt="Microphone setting for SpeechToText" src="https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Microphone-settings.png" width="250"/>
+<img alt="Microphone setting for SpeechToText" src="https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_images/Microphone-settings.png" width="250"/>
 
 Checking if everything's set up correct:
 a.) Check if the recording button is visible when you press the controller buttons.
 b.) Change LogLevel to "Message" and look out for a message like "Whisper initialized".
 
-<img alt="SpeechToText active icon" src="https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_images/Microphone-active-icon.png" width="250"/>
+<img alt="SpeechToText active icon" src="https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_images/Microphone-active-icon.png" width="250"/>
 
 **WARNING:**  
 There are two known pitfalls:
@@ -178,20 +178,20 @@ Links:
 
 # Configuration
 
-The `GameSettings.json` file can be used to modify some of UnZENity's settings.
+The `GameSettings.json` file can be used to modify some of Gothic Unity's settings.
 
 | Setting | Location | Required | Default | Description |
 |----|----|----|----|----|
-| GothicIPath | GameSettings.json | No | - **PCVR:** C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic <br/> - **Android (Pico4/Quest2):** /sdcard/Android/data/com.GothicUnZENity/files/Gothic1 | (PCVR only) UnZENity requires a full Gothic1 installation/file-dump at runtime. Name its location here (Windows users: Escape the backslash with `\\`). <br>This setting gets ignored on Android (e.g. Pico 4/Quest 2). |
+| GothicIPath | GameSettings.json | No | - **PCVR:** C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic <br/> - **Android (Pico4/Quest2):** /sdcard/Android/data/com.GothicUnity/files/Gothic1 | (PCVR only) Gothic Unity requires a full Gothic1 installation/file-dump at runtime. Name its location here (Windows users: Escape the backslash with `\\`). <br>This setting gets ignored on Android (e.g. Pico 4/Quest 2). |
 | LogLevel | GameSettings.json | No | Warning | Defines the level of logging that will be saved. Values are: Message/Warning/Error. |
 
 Where to find the `GameSettings.json`:
 * **PCVR:** Location is inside download/installation directory: `.\GVR_Data\StreamingAssets\GameSettings.json`
-* **Mobile VR (Quest2/Pico4):** After starting the game for the first time (and/or the file doesn't exist), it will create the `GameSettings.json` file at `/sdcard/Android/data/com.GothicUnZENity/files/GameSettings.json`
+* **Mobile VR (Quest2/Pico4):** After starting the game for the first time (and/or the file doesn't exist), it will create the `GameSettings.json` file at `/sdcard/Android/data/com.Gothic.Unity/files/GameSettings.json`
 
 ## Supported ini settings
 
-The following settings are supported by Gothic-UnZENity and will be recognized when changed.
+The following settings are supported by Gothic Unity and will be recognized when changed.
 
 **Gothic.ini**
 ```ini
@@ -217,9 +217,9 @@ zDayColor2=120 140 180
 zDayColor3=120 140 180
 ```
 
-There are also settings added and supported by UnZENity alone
+There are also settings added and supported by Gothic Unity alone
 ```ini
-[UNZENITY_VR_ACCESSIBILITY]
+[GOTHIC_VR_ACCESSIBILITY]
 sitStand=3
 ; ... VR height adjustments: 0=sitting, 1=standing 3=player height without adjustments
 moveDirection=0
@@ -233,7 +233,7 @@ smoothRotationSpeed=0.5
 smoothSpectator=0
 ; ...  Spectator rotation smoothing for PCVR recordings: 0=off, 3=high smoothing
 
-[UNZENITY_VR_IMMERSION]
+[GOTHIC_VR_IMMERSION]
 microphone=0
 ; ... Selected microphone for SpeechToText feature in VR. 0=off, 1...n=activated Microphone on your device.
 ```
@@ -246,11 +246,11 @@ n/a
 # Logging
 
 Where to find the log files?
-* **PCVR:** Location directory for the logging file: `%USERPROFILE%\AppData\LocalLow\GothicUnZENityProject\GothicUnZENity\Gothic-UnZENity.log.txt`
-* **Mobile VR (Quest2/Pico4):** Location directory for the logging file:`/sdcard/Android/data/com.GothicUnZENity/files/Gothic-UnZENity.log.txt`
+* **PCVR:** Location directory for the logging file: `%USERPROFILE%\AppData\LocalLow\GothicUnityProject\GothicUnity\Gothic-Unity.log.txt`
+* **Mobile VR (Quest2/Pico4):** Location directory for the logging file:`/sdcard/Android/data/com.GothicUnity/files/Gothic-Unity.log.txt`
 
 
 # Controls
 
 Current controls can be viewed inside Gothic menu (main menu and ingame Menu).
-Look out for the UnZENity logo and click on it. It will show you the control scheme for your device.
+Look out for the Gothic Unity logo and click on it. It will show you the control scheme for your device.

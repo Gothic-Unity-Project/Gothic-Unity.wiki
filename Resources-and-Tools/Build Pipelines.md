@@ -3,14 +3,14 @@ The following pipelines are available:
 
 ### Test and Build
 
-File: [test_and_build.yml](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/blob/main/.github/workflows/test_and_build.yml)
+File: [test_and_build.yml](https://github.com/Gothic-Unity-Project/Gothic-Unity/blob/main/.github/workflows/test_and_build.yml)
 
 **Build_test_without_HVR**
 
 Triggers
 * PR: open, synchronized (new push to branch), labeled
 
-Used to test if every UnZENity-VR/* script has the `#if GUZ_HVR_INSTALLED` flag. If not, this pipeline will fail.
+Used to test if every Unity-VR/* script has the `#if GUZ_HVR_INSTALLED` flag. If not, this pipeline will fail.
 It is used to ensure every developer can check out our game and build in Unity without need to install Hurricane VR.
 
 
@@ -25,7 +25,7 @@ This will be triggered when a specific PR label is added only.
 
 ### Release
 
-File: [release.yml](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/blob/main/.github/workflows/release.yml)
+File: [release.yml](https://github.com/Gothic-Unity-Project/Gothic-Unity/blob/main/.github/workflows/release.yml)
 
 **buildForAllPlatforms**
 

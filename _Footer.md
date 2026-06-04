@@ -1,1 +1,1 @@
-<p align="center">Copyright Â© 2026. UnZENity Contributors</p>
+<p align="center">Copyright © 2026. Gothic Unity Contributors</p>

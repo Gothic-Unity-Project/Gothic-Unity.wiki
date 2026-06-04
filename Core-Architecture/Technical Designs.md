@@ -5,7 +5,7 @@ For the PreCaching and Loading scene, we work with async-await. It provides us a
 
 Hint: async is _*not!*_ async as another thread. The way we use it, it's nearly the same as Coroutine. i.e. we just define synchronously when to skip to the next frame.
 
-![SceneLoading](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/scene-loading.png)
+![SceneLoading](https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_plantuml/scene-loading.png)
 
 
 ## Pre-Caching
@@ -19,14 +19,14 @@ As we want to reduce this time, we implemented PreCaching scene. Its mental moda
 2. World chunk creation is calculated once in the PreCaching scene. During runtime, we only need to load the data again.
 3. TextureArray information is stored in PreCaching scene. i.e. during runtime we still create the texture array, but the calculation about "what's in it" is done initially.
 
-![SceneLoading](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/scene-pre-caching.png)
+![SceneLoading](https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_plantuml/scene-pre-caching.png)
 
 Loading Gothic's world.zen world mesh creation improves from ~45 sec to ~10 sec with this logic.
 
 
 ## General
 
-![General architecture](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/0be86697-79fe-4f4d-aa1f-9c91b61a68f5)
+![General architecture](https://github.com/Gothic-Unity-Project/Gothic-Unity/assets/20187490/0be86697-79fe-4f4d-aa1f-9c91b61a68f5)
 
 * Creator - Creator handles creation (loading) of objects. (e.g. NpcCreator, VobCreator)
 * Manager - Manager handle changes on objects at runtime (e.g. WayNetManager to find WayPoint/FreePoint based on Vector3 position or NpcManager to handle Daedalus calls for checking inventory items)
@@ -39,7 +39,7 @@ This section gives a technical overview for understanding how the external Daeda
 
 When the game is booted, the `GUZBootstrapper.LoadGothicVM(gothicDir: string)` call initializes the ZenKit VM. The call looks as follows:
 
-![VM initialization](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/2b671ffa-f82f-4a97-8beb-f82bf66399a7)
+![VM initialization](https://github.com/Gothic-Unity-Project/Gothic-Unity/assets/20187490/2b671ffa-f82f-4a97-8beb-f82bf66399a7)
 
 As can be seen, the `VmGothicExternals` is GothicVR's internal layer for communicating with the ZenKit VM; which handles the execution of the Gothic Daedalus scripts.
 
@@ -49,7 +49,7 @@ In the above diagram you can see that the `VmGothicExternals` registers each sin
 
 When executing the Daedalus scripts, the ZenKit VM will then look up which of our functions is registered for the specific one being called. It will then execute our registered function and pass the `vmPtr` object which can be used to retrieve the function's parameters. The process is being described in the following diagram:
 
-![External function execution from VM](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/147ed4f9-c673-41bb-bee6-261d2171f9b0)
+![External function execution from VM](https://github.com/Gothic-Unity-Project/Gothic-Unity/assets/20187490/147ed4f9-c673-41bb-bee6-261d2171f9b0)
 
 The above call will be executed when the invocation of an external function is found in a Daedalus script while evaluating it in the ZenKit VM.
 
@@ -81,7 +81,7 @@ QueueActions (animations) can become quite complex (e.g. AI_UseMob() requires 1/
 We therefore put them into Command pattern ([wiki](https://en.wikipedia.org/wiki/Command_pattern)).
 It means, that every QueueAction handles it's state on it's own and tells the Queue owner, when it's done and another Action can be triggered.
 
-![Animation](https://github.com/Gothic-UnZENity-Project/Gothic-UnZENity/assets/20187490/ae03b856-17c3-4770-a5a3-bc5b40076d37)
+![Animation](https://github.com/Gothic-Unity-Project/Gothic-Unity/assets/20187490/ae03b856-17c3-4770-a5a3-bc5b40076d37)
 
 More information about AnimationQueue mechanism at [ataulien/Inside-Gothic - Action-Queue](https://ataulien.github.io/Inside-Gothic/ActionQueue/)
 
@@ -119,5 +119,5 @@ for detection when iterating through all monsters in sight.
 
 ### Lock picking
 
-Diagram of implemented Lock Picking solution. Interaction class at GUZ.VR.Components.VobItem.VRLockPickInteraction
-![ZenKit Mesh/Animation classes and correlation](https://raw.githubusercontent.com/wiki/Gothic-UnZENity-Project/Gothic-UnZENity/_plantuml/vr-lock-picking-sequence.png)
+Diagram of implemented Lock Picking solution. Interaction class at Gothic.VR.Components.VobItem.VRLockPickInteraction
+![ZenKit Mesh/Animation classes and correlation](https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_plantuml/vr-lock-picking-sequence.png)

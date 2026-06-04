@@ -1,6 +1,6 @@
 # General
 
-Our Gothic-UnZENity style guide is taken from MS' official C# guide with a few additional changes where useful.
+Our Gothic Unity style guide is taken from MS' official C# guide with a few additional changes where useful.
 You will find a full example of it below.
 
 We added a few settings into .editorconfig (e.g. underscore warning for private fields) which is automatically read by Rider and VS.
