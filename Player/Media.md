@@ -54,7 +54,7 @@
   <img
     src="https://mixed-news.com/en/wp-content/uploads/2025/02/Gothic-UnZENity-Aufmacher-1-1200x675.png"
     alt="Mixed - Gothic in VR preview"
-    width="100">
+    width="500">
 </a>
 
 ### Mixed.de (DE)
@@ -62,5 +62,5 @@
   <img
     src="https://mixed.de/wp-content/uploads/2025/02/Gothic-UnZENity-Aufmacher-1-1200x675.png"
     alt="Mixed - Gothic in VR preview"
-    width="100">
+    width="500">
 </a>
