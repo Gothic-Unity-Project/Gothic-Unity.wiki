@@ -42,11 +42,11 @@
 ## Media
 
 ### Hoshi82 (DE; YouTube)
-[![Video title](https://i.ytimg.com/vi/Gc1mIFv4Pvo/hqdefault.jpg)](https://www.youtube.com/watch?v=Gc1mIFv4Pvo" "RPG Kurga")
+[![Hoshi82](https://i.ytimg.com/vi/Gc1mIFv4Pvo/hqdefault.jpg)](https://www.youtube.com/watch?v=Gc1mIFv4Pvo)
 
 
 ### RPG Kurga (DE; YouTube)
-[![Video title](https://i.ytimg.com/vi/1HK7Dv9q8x8/hqdefault.jpg)](https://www.youtube.com/watch?v=1HK7Dv9q8x8" "RPG Kurga")
+[![RPG Kurga](https://i.ytimg.com/vi/1HK7Dv9q8x8/hqdefault.jpg)](https://www.youtube.com/watch?v=1HK7Dv9q8x8)
 
 
 ### Mixed.com (EN)
