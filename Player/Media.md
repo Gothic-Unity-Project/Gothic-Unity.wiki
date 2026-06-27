@@ -3,7 +3,7 @@
 </p>
 
 # Logos
-(Sharing is caring ??)
+(Sharing is caring 😉)
 
 <a href="https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_images/logo/Gothic-Unity-logo.png" title="Gothic Unity logo">
   <img
