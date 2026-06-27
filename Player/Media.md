@@ -26,9 +26,9 @@
     width="100">
 </a>
 
-<a href="https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_images/logo/Gothic-Unity-logo-inverse-transparent.png" title="Gothic Unity logo - transparent + inverse">
+<a href="https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_images/logo/Gothic-Unity-logo-transparent-inverse.png" title="Gothic Unity logo - transparent + inverse">
   <img
-    src="https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_images/logo/Gothic-Unity-logo-inverse-transparent.png"
+    src="https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_images/logo/Gothic-Unity-logo-transparent-inverse.png"
     alt="Gothic Unity logo - transparent + inverse"
     width="100">
 </a>
