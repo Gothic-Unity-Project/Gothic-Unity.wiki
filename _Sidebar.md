@@ -3,6 +3,7 @@
 
 # For Players
 [[Player's Guide|Player Guide]]<br>
+[[Media]]<br>
 
 
 # For Developers
