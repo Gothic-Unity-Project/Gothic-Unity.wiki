@@ -239,8 +239,22 @@ microphone=0
 ```
 
 **GothicGame.ini**
+(Aka the Mod.ini. Can be named like the actual mod. Supported key=value pairs below.)
 ```ini
-n/a
+[FILES]
+vdf=...
+; Lists the exact .mod/.vdf archives this ini wants mounted.
+
+[SETTINGS]
+player=PC_HERO
+; Daedalus symbol which covers the actual player object.
+world=...
+; Startup world for the selected mod.
+
+[GOTHIC_UNITY]
+unitySkipMusicPlayback=0
+; ... Safety hatch, not a user setting (the in-game music toggle only mutes, see Gothic.ini musicEnabled).
+; ... Set unitySkipMusicPlayback=1 for mods whose music crashes dmusic natively, e.g. Gothic II New Balance
 ```
 
 # Logging
