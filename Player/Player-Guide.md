@@ -255,6 +255,9 @@ world=...
 unitySkipMusicPlayback=0
 ; ... Safety hatch, not a user setting (the in-game music toggle only mutes, see Gothic.ini musicEnabled).
 ; ... Set unitySkipMusicPlayback=1 for mods whose music crashes dmusic natively, e.g. Gothic II New Balance
+unityFallbackLanguage=
+;... Some mods need special treatment on how to find the right installed version.
+;... Name them here like: en,de,pl
 ```
 
 # Logging
