@@ -271,3 +271,5 @@ Where to find the log files?
 
 Current controls can be viewed inside Gothic menu (main menu and ingame Menu).
 Look out for the Gothic Unity logo and click on it. It will show you the control scheme for your device.
+
+Cheats (Marvin mode) and their support in Gothic Unity are listed on [[Cheats and Marvin Mode]].

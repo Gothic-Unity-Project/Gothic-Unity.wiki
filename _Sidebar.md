@@ -3,6 +3,7 @@
 
 # For Players
 [[Player's Guide|Player Guide]]<br>
+[[Cheats & Marvin Mode|Cheats and Marvin Mode]]<br>
 [[Media]]<br>
 
 
