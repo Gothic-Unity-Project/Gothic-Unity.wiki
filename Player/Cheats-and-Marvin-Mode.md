@@ -6,6 +6,7 @@ in VR and Flat mode.
 
 # Table of Contents
 * [Marvin in Gothic Unity](#marvin-in-gothic-unity)
+  * [Marvin console (VR)](#marvin-console-vr)
 * [Legend](#legend)
 * [References](#references)
 * [Activation / deactivation](#activation--deactivation)
@@ -21,10 +22,36 @@ in VR and Flat mode.
 > to players, like in the original games, is planned.
 
 * **VR:** The Marvin menu is a panel next to the left hand with three tabs: **Logs** (game log with filters),
-  **Marvin** (cheat buttons) and **Inspector** (select an object or the hero and change its values).
+  **Marvin** (console) and **Inspector** (select an object or the hero and change its values).
 * **Flat:** No Marvin menu yet.
-* There is no console with free text input yet. Cheats are buttons with preset values (e.g. a fixed waypoint or
-  item list), so some original commands are only partly covered.
+* The Marvin tab works only after a game has been started or loaded.
+
+## Marvin console (VR)
+
+The Marvin tab is a console like the original F2 console, with commands typed on a virtual keyboard below the panel.
+
+* **Only valid input:** keys that would lead to an unknown command or value are greyed out. Everything you can
+  type is a working command.
+* **Auto-complete:** as soon as there is only one way to continue, the line completes itself (e.g. `C` → `CHEAT `).
+  Deleting jumps back to the last point with a choice.
+* **Suggestions:** tappable buttons below the command line show the matching commands or values (waypoints, items,
+  NPCs, guilds), with pages for long lists. If a free value is needed, a placeholder like `<HOUR>` is shown.
+* **Recent commands:** the last 5 successful commands are shown as buttons and run again with one tap (current
+  session only).
+* **Run** is only possible once the command is complete.
+
+| Command | What it does |
+|---|---|
+| `cheat full` | Fill hit points and mana |
+| `cheat level` | Hero gains 5 levels (+50 LP, +60 max HP, +100 max mana, all refilled) |
+| `cheat guild <GUILD>` | Set the hero's guild. The list contains the `GIL_*` guilds of the running game (G1 or G2) |
+| `goto waypoint <WAYPOINT>` | Teleport to a waypoint of the current world |
+| `insert <INSTANCE> [<AMOUNT>]` | Item into the inventory, or NPC/monster spawned in front of the hero (max. 10 at once). Amount 1-999, default 1 |
+| `set time <HOUR> <MINUTE>` | Set the game time. NPC routines follow with the next game minute |
+
+> [!NOTE]
+> `cheat level` and `cheat guild` only exist in Gothic Unity. `cheat guild` only changes the guild values - it
+> doesn't run the scripts that usually come with joining a guild (armor, attitudes, dialogs).
 
 
 # Legend
@@ -34,7 +61,7 @@ in VR and Flat mode.
 | ✅ | **G1 / G2:** confirmed for this game by at least one source.<br>**VR / Flat:** available in Gothic Unity |
 | 🚧 | **VR / Flat:** in development, developer builds only |
 | 🧪 | **VR / Flat:** experimental, not merged yet |
-| ≈ | **VR / Flat:** similar, but not the same as the original (e.g. preset button instead of free input) |
+| ≈ | **VR / Flat:** similar, but not the same as the original |
 | ? | **G1 / G2:** not confirmed for this game. Both games run on the same engine console, so it likely works |
 | – | Not available |
 | Ref | Sources mentioning the entry, see [References](#references) |
@@ -137,21 +164,21 @@ Opened with F2 in the original games.
 | Command | What it does | G1 | G2 | VR | Flat | Ref |
 |---|---|---|---|---|---|---|
 | `cheat god` | God mode toggle | ✅ | ✅ | 🧪 button "God mode" | – | [1][5][7][8][9] |
-| `cheat full` | Full heal (G2: HP + mana) | ✅ | ✅ | – | – | [1][5][8][9] |
+| `cheat full` | Full heal (G2: HP + mana) | ✅ | ✅ | 🚧 | – | [1][5][8][9] |
 | `cheat eat` | Restore HP | ✅ | ? | – | – | [9] |
 | `kill` (G1 also `cheat kill`) | Kill focused NPC, no XP | ✅ | ✅ | – | – | [1][5][8][9] |
-| `insert <instance>` | Spawn item, monster or NPC | ✅ | ✅ | 🚧 ≈ buttons "Give items", "Spawn NPC" (preset list) | – | [1][5][7][8][9] |
-| `edit abilities` (G1 also `eab`) | Edit attributes, level, XP, LP | ✅ | ✅ | 🚧 ≈ button "Level +5"; values editable in the Inspector tab | – | [5][7][8] |
+| `insert <instance>` | Spawn item, monster or NPC | ✅ | ✅ | 🚧 (max. 10 NPCs at once) | – | [1][5][7][8][9] |
+| `edit abilities` (G1 also `eab`) | Edit attributes, level, XP, LP | ✅ | ✅ | 🚧 ≈ `cheat level` (+5 levels); values editable in the Inspector tab | – | [5][7][8] |
 | `edit ai`, `edit species` | AI / species settings | ? | ✅ | – | – | [6] |
 | `remove` | Back to the hero after transforming into a creature | ✅ | ? | – | – | [8] |
 | `firstperson` | First-person view | ? | ✅ | – | – | [5] |
-| *(Gothic Unity only)* | Change the hero's guild (Novice, Scavenger) | – | – | 🚧 buttons "Guild → …" | – | – |
+| `cheat guild <GUILD>` *(Gothic Unity only)* | Change the hero's guild | – | – | 🚧 | – | – |
 
 ## Teleport & movement
 
 | Command | What it does | G1 | G2 | VR | Flat | Ref |
 |---|---|---|---|---|---|---|
-| `goto waypoint <WP>` | Teleport to waypoint | ✅ | ✅ | 🚧 ≈ button "TP → WP" (preset waypoint) | – | [1][5][7][8][9] |
+| `goto waypoint <WP>` | Teleport to waypoint | ✅ | ✅ | 🚧 | – | [1][5][7][8][9] |
 | `goto pos <x> <y> <z>` | Teleport to coordinates | ✅ | ? | – | – | [1][8][9] |
 | `goto vob <name> [n]` | Teleport to VOB / NPC | ✅ | ? | – | – | [1][8][9] |
 | `goto camera` | Hero to camera position (with F6, then F4) | ✅ | ? | – | – | [1][8] |
@@ -163,7 +190,7 @@ Opened with F2 in the original games.
 
 | Command | What it does | G1 | G2 | VR | Flat | Ref |
 |---|---|---|---|---|---|---|
-| `set time <h> <m>` | Set game time | ✅ | ✅ | 🚧 ≈ button "Skip Time +30min" | – | [1][5][8] |
+| `set time <h> <m>` | Set game time | ✅ | ✅ | 🚧 | – | [1][5][8] |
 | `toggle time` | Show time | ? | ? | – | – | [1] |
 | `ztimer multiplyer <f>` / `ztimer realtime` | Game speed / back to normal | ? | ✅ | – | – | [1][6] |
 | `zstartrain`, `zstartsnow` | Weather | ? | ✅ | – | – | [1][5][6] |
@@ -174,7 +201,7 @@ Opened with F2 in the original games.
 | `LC1`, `LC2` | Switch level (dev leftover) | ? | ? | – | – | [1] |
 | `print` | Screenshot | ✅ | ? | – | – | [8][9] |
 | `version` | Game version | ✅ | ✅ | – | – | [1][5][8][9] |
-| `autocomplement on/off` | Auto-complete commands | ✅ | ? | – | – | [8][9] |
+| `autocomplement on/off` | Auto-complete commands | ✅ | ? | ≈ always on | – | [8][9] |
 | `hurtswampschark`, `harpie`, `lurker`, `lichtbringer` | G1 extras (creatures / quest artifact) | ✅ | – | – | – | [8][9] |
 
 ## Camera
