@@ -7,6 +7,8 @@ Welcome to _Gothic Unity_'s documentation pages. Here you can find instructions 
 
 > [!TIP]
 > **Players**: Visit [[Player's Guide|Player Guide]] for instructions on how to play our recent version.
+>
+> **Cheats**: See [[Cheats and Marvin Mode]] for the Marvin mode keys, codes and console commands that Gothic Unity supports.
 
 > [!NOTE]
 > **Media**: Check our [[Media]] references for videos and our logos to spread the word
