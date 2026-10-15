@@ -6,8 +6,8 @@ and console commands, and which of them Gothic Unity supports.
 > [!TIP]
 > **Turn Marvin mode on / off** (in a game world, not in the main menu):
 > 1. Open the menu.
-> 2. Type `marvin` (on) or `42` (off) on a keyboard, or click the pulsing Gothic-Unity logo 3 times (in VR, each
->    click vibrates the hand).
+> 2. click the pulsing Gothic-Unity logo 3 times (in VR, each click vibrates the hand)
+> or type `marvin` (on) or `42` (off) on a keyboard
 > 3. Close the menu. "testmode on" or "WHAT WAS THE QUESTION?" appears top left.
 
 # Table of Contents
@@ -23,10 +23,6 @@ and console commands, and which of them Gothic Unity supports.
 
 # Marvin in Gothic Unity
 
-Marvin mode lasts until the game is closed and works in every build (see the tip on top). Developers can skip
-the steps with `DeveloperConfig.ActivateMarvinMode`, which starts the game with Marvin mode on. Flat mode has no
-Marvin menu yet.
-
 In VR, the Marvin menu is a panel at the left hand with three tabs:
 
 * **Logs** - game log, filterable by severity and category.
@@ -38,8 +34,7 @@ In VR, the Marvin menu is a panel at the left hand with three tabs:
 Like the original F2 console, typed on a virtual keyboard below the panel.
 
 * **Only valid input:** keys leading to an unknown command or value are greyed out.
-* **Auto-complete:** with only one way to continue, the line completes itself (`C` → `CHEAT `). Deleting jumps
-  back to the last choice.
+* **Auto-complete:** the line completes itself (`C` → `CHEAT `).
 * **Suggestions:** buttons show matching commands or values (waypoints, items, NPCs, guilds), paged for long lists.
   Free values show a placeholder like `<HOUR>`.
 * **Recent commands:** the last 5 successful commands, one tap to run again (current session only).
@@ -90,70 +85,8 @@ Sources are of mixed quality. [1]-[3] (OpenGothic) only confirm that an entry *e
 | How | G1 | G2 | VR | Notes | Ref |
 |---|---|---|---|---|---|
 | Type `marvin` in the status screen (B), close it | ✅ (from v1.07) | ✅ | ≈ menu instead of status screen, or 3 logo clicks | "testmode on" top left | [4][5][7][8][9] |
-| `Gothic.ini` test mode `0` → `1` | ✅ (before v1.07) | ? | – | | [8] |
 | Start parameter `-devmode` | ? | ✅ | – | | [4] |
-| Type `42` in the status screen | ? | ✅ | ≈ menu, or 3 logo clicks | Marvin off, tries to undo other cheats | [4] |
-
-> [!WARNING]
-> Deactivating can have side effects in mods. Activate, change, save, deactivate, load [4].
-
-
-# Marvin mode keys
-
-None supported in Gothic Unity yet.
-
-| Key | What it does | G1 | G2 | Ref |
-|---|---|---|---|---|
-| F2 | Open / close console | ✅ | ✅ | [2][4][5][8][9] |
-| F3 | Fullscreen ↔ window | ✅ | ✅ | [2][5][8] |
-| F4 | Normal camera (reset to hero) | ✅ | ✅ | [2][5][8] |
-| F5 | Freeze camera position | ✅ | ✅ | [2][5][8] |
-| F6 | Free camera, hero stays | ✅ | ✅ | [2][5][8] |
-| F7 | Jump to another section / pinned camera | ✅ | ✅ | [2][5][8] |
-| F8 | Refill HP + mana, revive; with a movement key the hero flies | ✅ | ✅ | [3][5][8] |
-| F9 | Pause time | ? | ✅ | [2][5] |
-| F10 | Next frame (while paused) | ? | ✅ | [2][5] |
-| K | Move a few metres forward, through walls | ✅ | ✅ | [3][5][8] |
-| O | Control the focused NPC; again on yourself to return | ✅ | ✅ | [3][5][8] |
-| H | Hero hurts himself | ✅ | ✅ | [5][8] |
-| Z | Hero walks in circles | ✅ | ✅ | [5][8] |
-| C | Focused NPC attacks | ? | ✅ | [5] |
-| F | First-person view | ? | ✅ | [5] |
-| G | Show frame rate | ? | ✅ | [5] |
-| Alt+P | Show position | ? | ✅ | [2][5] |
-| Alt+O | Debug info | ? | ✅ | [5] |
-| Alt+K | Combat system info | ? | ✅ | [5] |
-| Alt+E | Environment values | ? | ✅ | [5] |
-| Alt+U | Show waynet | ? | ✅ | [5] |
-| Alt+Ü | Toggle active camera | ? | ✅ | [5] |
-
-Outside Marvin mode (G2) [4]: Ctrl+Alt+F8 resets the player's position, Shift+Esc opens a blocked main menu,
-F1-F4 change view distance.
-
-
-# Status screen codes
-
-Typed in the status screen like `marvin`. Documented for G2 only. Only `marvin` / `42` are supported in Gothic
-Unity (in the menu, see the tip on top).
-
-| Code | What it does | G1 | G2 | Ref |
-|---|---|---|---|---|
-| `marvin` / `42` | Marvin mode on / off | ✅ / ? | ✅ | [4][8] |
-| `guardian` | Player invincible | ? | ✅ | [4] |
-| `taki` | Fill health + mana | ? | ✅ | [4] |
-| `defoe` | Control the focused NPC | ? | ✅ | [4] |
-| `verne` | Switch to another NPC | ? | ✅ | [4] |
-| `spy` | Info about the focused NPC | ? | ✅ | [4] |
-| `clock` / `realtime` | Show game time / time since start | ? | ✅ | [4] |
-| `frate` | Show FPS | ? | ✅ | [4] |
-| `melville` | Rain | ? | ✅ | [4] |
-| `southpark` / `clerks` | Everything 300 % speed / slow motion | ? | ✅ | [4] |
-| `highlander` / `eowyn` | Focused NPC 300 % speed / slow motion | ? | ✅ | [4] |
-| `garfield`, `shrike`, `godzilla`, `kingkong`, `grommit` | Everyone fat / thin / huge / tiny / flat | ? | ✅ | [4] |
-| `caipirinha` / `maitai` | Render without textures / wireframe | ? | ✅ | [4] |
-| `garrett`, `hesse` | 1 ore nugget | ? | ✅ | [4] |
-| `lares` | Lares' ornament piece | ? | ✅ | [4] |
-| `thequeenisdead` | Scroll: summon undead Mud | ? | ✅ | [4] |
+| Type `42` in the status screen | ? | ✅ | ≈ also `42` in menu, or 3 logo clicks | Marvin off, tries to undo other cheats | [4] |
 
 
 # Console commands
@@ -243,3 +176,61 @@ Opened with F2 in the original games.
 | `stop jingle` / `play jingle`, `stop fx` / `play fx` | Music / sound effects off / on | ? | ✅ | – | [5] |
 | `play theme <name>`, `play sound <name>` | Play music theme / sound | ? | ✅ | – | [6] |
 | `play video <name>` (`intro`, `Credits`, `Extro_kdf`, `Extro_pal`, `Extro_djg`, …) | Cutscene videos (names are G2) | ? | ✅ | – | [6] |
+
+# Marvin mode keys
+
+None supported in Gothic Unity yet.
+
+| Key | What it does | G1 | G2 | Ref |
+|---|---|---|---|---|
+| F2 | Open / close console | ✅ | ✅ | [2][4][5][8][9] |
+| F3 | Fullscreen ↔ window | ✅ | ✅ | [2][5][8] |
+| F4 | Normal camera (reset to hero) | ✅ | ✅ | [2][5][8] |
+| F5 | Freeze camera position | ✅ | ✅ | [2][5][8] |
+| F6 | Free camera, hero stays | ✅ | ✅ | [2][5][8] |
+| F7 | Jump to another section / pinned camera | ✅ | ✅ | [2][5][8] |
+| F8 | Refill HP + mana, revive; with a movement key the hero flies | ✅ | ✅ | [3][5][8] |
+| F9 | Pause time | ? | ✅ | [2][5] |
+| F10 | Next frame (while paused) | ? | ✅ | [2][5] |
+| K | Move a few metres forward, through walls | ✅ | ✅ | [3][5][8] |
+| O | Control the focused NPC; again on yourself to return | ✅ | ✅ | [3][5][8] |
+| H | Hero hurts himself | ✅ | ✅ | [5][8] |
+| Z | Hero walks in circles | ✅ | ✅ | [5][8] |
+| C | Focused NPC attacks | ? | ✅ | [5] |
+| F | First-person view | ? | ✅ | [5] |
+| G | Show frame rate | ? | ✅ | [5] |
+| Alt+P | Show position | ? | ✅ | [2][5] |
+| Alt+O | Debug info | ? | ✅ | [5] |
+| Alt+K | Combat system info | ? | ✅ | [5] |
+| Alt+E | Environment values | ? | ✅ | [5] |
+| Alt+U | Show waynet | ? | ✅ | [5] |
+| Alt+Ü | Toggle active camera | ? | ✅ | [5] |
+
+Outside Marvin mode (G2) [4]: Ctrl+Alt+F8 resets the player's position, Shift+Esc opens a blocked main menu,
+F1-F4 change view distance.
+
+
+# Status screen codes
+
+Typed in the status screen like `marvin`. Documented for G2 only. Only `marvin` / `42` are supported in Gothic
+Unity (in the menu, see the tip on top).
+
+| Code | What it does | G1 | G2 | Ref |
+|---|---|---|---|---|
+| `marvin` / `42` | Marvin mode on / off | ✅ / ? | ✅ | [4][8] |
+| `guardian` | Player invincible | ? | ✅ | [4] |
+| `taki` | Fill health + mana | ? | ✅ | [4] |
+| `defoe` | Control the focused NPC | ? | ✅ | [4] |
+| `verne` | Switch to another NPC | ? | ✅ | [4] |
+| `spy` | Info about the focused NPC | ? | ✅ | [4] |
+| `clock` / `realtime` | Show game time / time since start | ? | ✅ | [4] |
+| `frate` | Show FPS | ? | ✅ | [4] |
+| `melville` | Rain | ? | ✅ | [4] |
+| `southpark` / `clerks` | Everything 300 % speed / slow motion | ? | ✅ | [4] |
+| `highlander` / `eowyn` | Focused NPC 300 % speed / slow motion | ? | ✅ | [4] |
+| `garfield`, `shrike`, `godzilla`, `kingkong`, `grommit` | Everyone fat / thin / huge / tiny / flat | ? | ✅ | [4] |
+| `caipirinha` / `maitai` | Render without textures / wireframe | ? | ✅ | [4] |
+| `garrett`, `hesse` | 1 ore nugget | ? | ✅ | [4] |
+| `lares` | Lares' ornament piece | ? | ✅ | [4] |
+| `thequeenisdead` | Scroll: summon undead Mud | ? | ✅ | [4] |
+
