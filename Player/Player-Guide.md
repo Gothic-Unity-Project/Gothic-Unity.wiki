@@ -7,7 +7,6 @@
   * [Installing the Game Assets](#installing-the-game-assets)
     * [Platform: PCVR (Windows)](#platform-pcvr)
     * [Platform: Quest/Pico](#platform-quest-and-pico)
-  * [Convert video files](#convert-video-files)
   * [Activate SpeechToText](#speech-to-text)
 * [Configuration](#configuration)
   * [Supported init settings](#supported-ini-settings)
@@ -90,51 +89,6 @@ To copy your game files onto your device you can use `SideQuest`. To access your
 > For enabling the Developer Mode, just search for `How to enable developer mode on <quest 2/pico 4>`.
 >
 > To connect your headset, use a USB Type-C cable.
-
-
-## Convert video files
-<img alt="Gothic video examplelogo" src="https://raw.githubusercontent.com/wiki/Gothic-Unity-Project/Gothic-Unity/_images/Gothic-video-example.png" width="250"/>
-
-> [!NOTE]
-> This video section is optional. If you don't convert videos, they'll be skipped during gameplay.
-
-Gothic uses Bink video files. To use videos within Gothic Unity, you need to convert them to .mp4 files.
-1. Download ffmpeg.exe (via https://www.ffmpeg.org/download.html#build-windows)
-2. Place it inside GOTHIC_INSTALL_DIR/_work/DATA/videos/
-3. Execute the following command to convert each file: ```./ffmpeg.exe -i VIDEONAME.bik -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range pc -vcodec libx264 -profile:v baseline VIDEONAME.mp4 -y```
-4. If you play on Pico/Quest, copy the .mp4 files onto the device
-
-> [!NOTE]
-> You can also copy&paste the following PowerShell script into your videos folder, which will convert all videos at once.
-
-<details>
-<summary>convert-all.ps1</summary>
-
-```ps1
-try
-{
-	$processOptions = @{
-		FilePath = "ffmpeg"
-		WorkingDirectory = "."
-		NoNewWindow = $true
-		Wait = $true
-	}
-
-	$bikFiles = Get-ChildItem -Path "./" -Filter "*.bik"
-	foreach($bikFile in $bikFiles)
-	{
-		Write-Output "Running conversion for: $bikFile"
-		$baseName = $bikFile.Basename
-		Start-Process @processOptions -ArgumentList @("-i", $bikFile, "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "pc", "-vcodec", "libx264", "-profile:v", "baseline", "$baseName.mp4", "-y")
-	}
-}
-catch
-{
-	  write-warning $_
-}
-Read-Host -Prompt "Please check if there's any error or if you see all the *.mp4 files. If correct, just copy&paste these video files into your game directory..."
-```
-</details>
 
 
 # Speech To Text
