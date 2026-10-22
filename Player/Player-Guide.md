@@ -9,7 +9,7 @@
     * [Platform: Quest/Pico](#platform-quest-and-pico)
   * [Activate SpeechToText](#speech-to-text)
 * [Configuration](#configuration)
-  * [Supported init settings](#supported-ini-settings)
+  * [Supported ini settings](#supported-ini-settings)
 * [Logging](#logging)
 * [Controls](#controls)
 
