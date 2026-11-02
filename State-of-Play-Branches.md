@@ -3,6 +3,7 @@ What Gothic-Unity can do on `main`, in the open branches and PRs, and on BoroBon
 - Checked on 2026-11-01.
 - `main` at commit ad6a9594 (2026-10-31).
 - "Our branches": the pushed `feature/…` and `fix/…` branches and the open PRs #456, #458, #460, #462, #465, #466, #467, #468. Nothing of it is on `main` yet.
+- #462 (chest slots) and #468 (saving and loading) are approved and have `main` merged in (2026-11-02, commit 34e943ab). They are next to merge; #467 follows them.
 - BoroBongo's branch [`experimental/game-completion-candidate-vibecoded-borobongo`](https://github.com/Gothic-Unity-Project/Gothic-Unity/tree/experimental/game-completion-candidate-vibecoded-borobongo) at commit 9debdbda (2026-10-31). Parts of it are now open as stacked PRs #471 to #479 ("Wave 2"); a PR number in that column means the feature is in that PR, "branch" means only on the branch so far.
 - Made by reading the code and testing in the Unity editor (mostly Gothic 1, little in the headset). BoroBongo's side comes from his code and PR descriptions, not from play tests. Done means it exists and works as far as we know - it can still have bugs.
 
