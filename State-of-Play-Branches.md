@@ -3,7 +3,7 @@ What Gothic-Unity can do on `main`, in the open branches and PRs, and on BoroBon
 - Checked on 2026-11-03.
 - `main` at commit dbad206f (2026-11-03).
 - Merged since the last check (2026-11-01): #462 chest slots, #468 saving and loading (both 2026-11-02), #456 ledge climbing, #440 slot scale (both 2026-11-03).
-- "Our branches": the pushed `feature/…` and `fix/…` branches and the open PRs #458, #460, #465, #466, #467. Nothing of it is on `main` yet. #467 is next to merge.
+- "Our branches": all of Todi's pushed branches not merged into `main` (97 on 2026-11-03), among them the open PRs #458 (`fix/npc-stutter`), #460 (`fix/load-pop-in`), #465 (`fix/npc-melee`), #466 (`feature/editor-without-headset`) and #467 (`fix/missing-externals`). #467 is next to merge. 24 branches were missing here until 2026-11-03 and are now in the tables, among them the Destiny of Myrtana fixes (`fix/dom-…`), `fix/texture-array-mips` and `feature/torch-hero-light`.
 - BoroBongo's branch [`experimental/game-completion-candidate-vibecoded-borobongo`](https://github.com/Gothic-Unity-Project/Gothic-Unity/tree/experimental/game-completion-candidate-vibecoded-borobongo) at commit 9debdbda (2026-10-31). Parts of it are open as stacked PRs #471 to #481 ("Wave 2"); #478 (saving and loading) was closed after #468 was merged. A PR number in that column means the feature is in that PR, "branch" means only on the branch so far.
 - Made by reading the code and testing in the Unity editor (mostly Gothic 1, little in the headset). BoroBongo's side comes from his code and PR descriptions, not from play tests. Done means it exists and works as far as we know - it can still have bugs.
 
@@ -13,14 +13,14 @@ Legend: ✓ done · ~ partial · ✗ missing · ? not checked · – not applica
 
 | Area | `main` ✓ / ~ / ✗ | With our branches ✓ / ~ / ✗ | BoroBongo ✓ / ~ / ✗ |
 |---|---|---|---|
-| [World](#world) | 5 / 2 / 10 | 16 / 1 / 0 | 11 / 3 / 3 |
-| [Hero](#hero) | 4 / 1 / 8 | 12 / 0 / 1 | 7 / 1 / 4 |
+| [World](#world) | 5 / 3 / 11 | 18 / 1 / 0 | 12 / 3 / 3 |
+| [Hero](#hero) | 4 / 1 / 10 | 14 / 0 / 1 | 7 / 2 / 5 |
 | [Combat](#combat) | 1 / 2 / 9 | 12 / 0 / 0 | 10 / 2 / 0 |
-| [NPCs](#npcs) | 1 / 4 / 19 | 24 / 0 / 0 | 18 / 4 / 1 |
-| [Story, dialog, items](#story-dialog-items) | 2 / 2 / 4 | 6 / 0 / 2 | 7 / 1 / 0 |
+| [NPCs](#npcs) | 1 / 4 / 26 | 31 / 0 / 0 | 20 / 6 / 1 |
+| [Story, dialog, items](#story-dialog-items) | 2 / 2 / 5 | 7 / 0 / 2 | 7 / 2 / 0 |
 | [Sound and visuals](#sound-and-visuals) | 0 / 4 / 2 | 6 / 0 / 0 | 2 / 1 / 1 |
-| [Session, comfort, platform](#session-comfort-platform) | 2 / 3 / 7 | 7 / 3 / 2 | 3 / 3 / 5 |
-| **All** | **15 / 18 / 59** | **83 / 4 / 5** | **58 / 15 / 14** |
+| [Session, comfort, platform](#session-comfort-platform) | 2 / 3 / 9 | 9 / 2 / 3 | 4 / 3 / 6 |
+| **All** | **15 / 19 / 72** | **97 / 3 / 6** | **62 / 19 / 16** |
 
 ## Same ground in two places
 
@@ -31,11 +31,22 @@ Our branches and BoroBongo's Wave 2 PRs build several features twice, in differe
 | Knockout, death, experience | #465, `feature/hero-death`, `feature/vr-knockout-view` | #474, #476 |
 | NPC fights, archers, spell casters | #465, `feature/npc-ranged-attacks`, `feature/magic` | #479, #481 |
 | NPC chase, falling, swimming, climbing | `feature/npc-chase-waynet` (waynet), `feature/npc-fall`, `feature/npc-water`, `feature/npc-ledge-climb` | #479 (NavMesh paths, one jump/fall/climb component) |
-| Perceptions, rooms, theft | `fix/passive-perceptions`, `feature/rooms`, `feature/theft-and-mob-use` | #472, #473 |
-| Equipment, NPC armor | `feature/equipment`, `feature/ai-equip-armor` | #477 |
+| Perceptions, rooms, theft | `fix/passive-perceptions`, `feature/rooms`, `feature/theft-and-mob-use`, `fix/world-item-inserted`, `fix/ai-quicklook` (both add `AI_Quicklook`) | #472, #473, #477 |
+| Equipment, NPC armor, helmets | `feature/equipment`, `feature/ai-equip-armor`, `fix/dom-head-armor` | #477 |
 | Hero parry, bow and crossbow | `feature/parry`, `feature/vr-bow` | #480, #481 |
 | Sound effects from the SFX folder | `fix/sfx-from-sfx-folder` | #479 |
 | Smaller script functions | `feature/og-small-externals`, `feature/npc-ai-externals`, #467 | #471 |
+| Script VM robustness | `fix/dom-external-guard` (every function guarded) | #471 (checks the kind of object handed over) |
+| "Is the hero", "is dead" rules | `fix/one-rule-per-npc-check` | #473, #479 |
+| Player locks | `fix/player-lock-owners` (locks have owners) | #476 (lock that allows turning), #474 follow-up |
+| Mob state for `Wld_GetMobState` | `fix/savegame-mob-state-model` | #479 |
+| Time jump: routines and fires | `fix/set-time-minute-counter` | #479 |
+| Books, letters, maps | `feature/documents` | #477 |
+| Hero knockout view and death menu | `feature/hero-death`, `feature/vr-knockout-view` | #476 |
+| Hit sounds and sparks | `feature/hit-sounds` | #480 (parry clash) |
+| Footsteps by ground material | `feature/npc-footsteps` | #479 |
+| Desktop simulator grip | `fix/simulator-grip` | #475 - the same fix twice, take one |
+| Item size in slots, shoulder grab area | #440, on `main` | #477 sets them again and will conflict |
 
 ## Left to implement
 
@@ -67,131 +78,201 @@ Our branches and BoroBongo's Wave 2 PRs build several features twice, in differe
 
 Every PR branch was reviewed by the architecture and Gothic reviewer agents, and the obvious findings were fixed in the branches. A separate audit of the whole merged code scores performance, code quality, extendability and how much one must read to make a change, from 1 to 10 (latest: 6, 6, 5, 6). Decisions, reviews and audits: [gothic-unity-dev.todi.wtf](https://gothic-unity-dev.todi.wtf).
 
+Tooling branches, no game feature:
+- `feature/vr-behaviour-tests` - behaviour scenarios run in the editor (known bugs tagged), docs in `Docs/behaviour-tests.md`.
+- `feature/codebase-health-agent` - the audit agent behind the scores above; only run when asked.
+- `todis-magical-wonderbranch` - `main` with all open PRs and pushed branches merged and fixed together, to test them as one build.
+
 ## Details
+
+Each area has two tables: **Open** - not fully on `main` yet - and **✅ Done on `main`** - merged and working as far as we know (the "Still open on top" column names branches that still add to it).
 
 ### World
 
+**Open** (14)
+
 | Feature | `main` | Our branches | BoroBongo | Left to do |
 |---|---|---|---|---|
-| Worlds, level changes, barrier | ✓ | | ✓ | |
-| Saving and loading without gaps | ✓ #468 | ✓ `fix/savegame-codemaster`, `fix/savegame-new-game-spawn` | ~ #478 closed | |
-| Gothic 2 subtitles and videos on Linux | ✗ | ✓ `fix/linux-path-case` | ✗ | |
-| Gothic 2's Valley of Mines loads fully | ✗ | ✓ `fix/wld-insert-item-missing` | ✓ | |
-| Day, night, sky | ✓ | | ✓ | |
-| Rain | ~ | | ✓ follows the player, branch | rain that follows the player |
+| Gothic 2 subtitles and videos on Linux | ✗ | ✓ `fix/linux-path-case` | ✗ |  |
+| Gothic 2's Valley of Mines loads fully | ✗ | ✓ `fix/wld-insert-item-missing` | ✓ |  |
+| Rain | ~ |  | ✓ follows the player, branch | rain that follows the player |
 | Trees and grass sway in the wind | ✗ | ✓ `feature/wind-sway`, with a menu option | ✗ | measure on Quest |
 | Particle effects: smoke, sparks, flames | ✗ off | ✓ `feature/world-particles`, `feature/fires` | ~ off by default | still behind a developer switch; measure on Quest |
-| Fires lit and put out by the scripts' routine | ✗ | ✓ `feature/fires` | ✓ | |
-| Animated lights | ✗ | ✓ `feat/animated-lights` (another developer's) | ✓ | |
-| Doors, chests, beds, wheels, switches | ✓ #462 | ✓ #467 | ✓ #479, two NPCs never share a bench | |
-| Triggers, movers, code masters, message filters | ~ | ✓ `fix/codemaster-like-engine`, `fix/message-filter-enable`, `fix/nested-movers`, `feature/damage-triggers` | ✓ | |
-| Logic objects under far objects (Gothic 2's Irdorath) | ✗ | ✓ `fix/irdorath-logic-vobs` | ✓ | |
-| Objects that need an item to work (Jharkendar) | ✗ | ✓ `fix/mob-target-needs-item` | ✓ | |
-| Damage zones and traps | ✗ | ✓ `feature/touch-damage` | ✗ | |
-| Earthquakes and screen effects from the scripts | ✗ | ✓ `feature/world-effects`, controller rumble instead of a shaking view | ~ rumble only | |
-| Dig spots and treasure | ✓ | | ✓ | |
+| Fires lit and put out by the scripts' routine | ✗ | ✓ `feature/fires` | ✓ |  |
+| Animated lights | ✗ | ✓ `feat/animated-lights` (another developer's) | ✓ |  |
+| A mob's state lives in the world model (`Wld_GetMobState`) | ~ kept on the Unity side | ✓ `fix/savegame-mob-state-model` | ✓ #479, set through `NpcHelperService` | choose between both |
+| Triggers, movers, code masters, message filters | ~ | ✓ `fix/codemaster-like-engine`, `fix/message-filter-enable`, `fix/nested-movers`, `feature/damage-triggers` | ✓ |  |
+| Logic objects under far objects (Gothic 2's Irdorath) | ✗ | ✓ `fix/irdorath-logic-vobs` | ✓ |  |
+| Objects that need an item to work (Jharkendar) | ✗ | ✓ `fix/mob-target-needs-item` | ✓ |  |
+| Damage zones and traps | ✗ | ✓ `feature/touch-damage` | ✗ |  |
+| Hidden objects stay hidden (world marks them invisible) | ✗ | ✓ `fix/dom-hidden-vob-visuals` | ? |  |
+| Earthquakes and screen effects from the scripts | ✗ | ✓ `feature/world-effects`, controller rumble instead of a shaking view | ~ rumble only |  |
+
+**✅ Done on `main`** (5)
+
+| Feature | On `main` | Still open on top | BoroBongo |
+|---|---|---|---|
+| ✅ Worlds, level changes, barrier | ✓ |  | ✓ |
+| ✅ Saving and loading without gaps | ✓ #468 | ✓ `fix/savegame-codemaster`, `fix/savegame-new-game-spawn` | ~ #478 closed |
+| ✅ Day, night, sky | ✓ |  | ✓ |
+| ✅ Doors, chests, beds, wheels, switches | ✓ #462 | ✓ #467 | ✓ #479, two NPCs never share a bench |
+| ✅ Dig spots and treasure | ✓ |  | ✓ |
 
 ### Hero
 
+**Open** (11)
+
 | Feature | `main` | Our branches | BoroBongo | Left to do |
 |---|---|---|---|---|
-| Move, turn, jump, swim, dive | ✓ | ✓ `fix/g2-hero-swim` | ✓ | |
-| Ladders | ✓ | | ✓ | |
-| Ledge climbing with Gothic's rules | ✓ #456 | | ✗ | |
-| Drowning | ✗ | ✓ `fix/hero-drowning` | ✗ | |
-| Fall damage | ✗ | ✓ `feature/hero-fall-damage` | ✗ | |
-| Sneaking | ✗ | ✓ `feature/hero-sneak` | ✓ | |
+| Drowning | ✗ | ✓ `fix/hero-drowning` | ✗ |  |
+| Fall damage | ✗ | ✓ `feature/hero-fall-damage` | ✗ |  |
+| Sneaking | ✗ | ✓ `feature/hero-sneak` | ✓ |  |
 | Armor, rings, amulets, belts | ~ weapons only | ✓ `feature/equipment` | ✓ #477 | choose between both |
-| Torches: lit torch kept in saves, flame rises | ✗ | ✓ `feature/torches` | ~ needed the removed HurricaneVR | |
-| Speed potions | ✗ | ✓ `feature/speed-potions` | ✓ | |
+| Torches: lit torch kept in saves, flame rises | ✗ | ✓ `feature/torches` | ~ needed the removed HurricaneVR |  |
+| Hand torch lights the world, its flame glows | ✗ | ✓ `feature/torch-hero-light` (stacked on `feature/torches`), option on a new "More" immersion page | ✗ |  |
+| Speed potions | ✗ | ✓ `feature/speed-potions` | ✓ |  |
 | Knockout, death, game over | ✗ | ✓ #465, `feature/hero-death`, `feature/vr-knockout-view` | ✓ #474, #476 | choose between both |
-| Full body under the headset | ✗ | ✗ | ✓ #476 | |
-| Camera height offset | ✓ #470 | | ✗ | |
-| A picked-up weapon counts as drawn after a moment | ✗ | ✓ `feature/hero-weapon-perception` | ? | |
+| Player locks have owners: a dialog ending no longer frees a seated player, knocked out the hero can't grab | ✗ | ✓ `fix/player-lock-owners` | ~ #476 lock that allows turning; #474 lists a counted lock as follow-up | choose between both |
+| Full body under the headset | ✗ | ✗ | ✓ #476 |  |
+| A picked-up weapon counts as drawn after a moment | ✗ | ✓ `feature/hero-weapon-perception` | ? |  |
+
+**✅ Done on `main`** (4)
+
+| Feature | On `main` | Still open on top | BoroBongo |
+|---|---|---|---|
+| ✅ Move, turn, jump, swim, dive | ✓ | ✓ `fix/g2-hero-swim` | ✓ |
+| ✅ Ladders | ✓ |  | ✓ |
+| ✅ Ledge climbing with Gothic's rules | ✓ #456 |  | ✗ |
+| ✅ Camera height offset | ✓ #470 |  | ✗ |
 
 ### Combat
 
+**Open** (11)
+
 | Feature | `main` | Our branches | BoroBongo | Left to do |
 |---|---|---|---|---|
-| Hero melee | ✓ | | ✓ | |
 | Gothic's damage rules, knockouts, finishing moves, experience | ~ | ✓ #465 | ✓ #474, #479 | choose between both |
 | NPC melee | ~ | ✓ #465 | ✓ #479, NPCs also fight each other | choose between both |
 | Parry and block | ✗ | ✓ `feature/parry` | ✓ #479 for NPCs, #480 for the hero | choose between both |
 | Hero bow and crossbow | ✗ | ✓ `feature/vr-bow` | ✓ #481 | choose between both |
 | NPC archers | ✗ | ✓ `feature/npc-ranged-attacks` | ✓ #481 | choose between both |
-| Hero magic: runes and scrolls | ✗ | ✓ `feature/magic` | ✓ branch | |
-| NPC spell casters | ✗ | ✓ `feature/magic` | ✓ #479 | |
+| Hero magic: runes and scrolls | ✗ | ✓ `feature/magic` | ✓ branch |  |
+| NPC spell casters | ✗ | ✓ `feature/magic` | ✓ #479 |  |
 | Transformations | ✗ | ✓ `feature/magic` | ✓ | saving while transformed |
-| Spell effects: sleep, freeze, light, burning, throw-back, chain lightning | ✗ | ✓ `feature/magic` | ~ #479: sleep, freeze, burning | |
-| Arrows and spells set off damage triggers | ✗ | ✓ `feature/damage-triggers` | ✓ | |
-| Hit sounds and sparks by material | ✗ | ✓ `feature/hit-sounds` | ~ parry clash only | |
+| Spell effects: sleep, freeze, light, burning, throw-back, chain lightning | ✗ | ✓ `feature/magic` | ~ #479: sleep, freeze, burning |  |
+| Arrows and spells set off damage triggers | ✗ | ✓ `feature/damage-triggers` | ✓ |  |
+| Hit sounds and sparks by material | ✗ | ✓ `feature/hit-sounds` | ~ #480: parry clash only |  |
+
+**✅ Done on `main`** (1)
+
+| Feature | On `main` | Still open on top | BoroBongo |
+|---|---|---|---|
+| ✅ Hero melee | ✓ |  | ✓ |
 
 ### NPCs
 
+**Open** (30)
+
 | Feature | `main` | Our branches | BoroBongo | Left to do |
 |---|---|---|---|---|
-| Routines, jobs, sleeping | ✓ | ✓ `fix/npc-route-resume`, `fix/routine-change-ends-state` | ✓ #479 | |
 | Perceptions and witnesses | ~ | ✓ `fix/passive-perceptions` | ✓ #472 | choose between both |
-| Rooms, break-ins, chest owners, theft | ✗ | ✓ `feature/rooms`, `feature/theft-and-mob-use` | ✓ #473 | choose between both |
-| NPCs start a dialog from up to 8 m, the hero is held in place | ~ | ✓ `fix/dialog-pins-hero` | ~ | |
-| Seeing through leaves | ✗ | ✓ `fix/sight-through-leaves` | ? | |
-| Bodies: monsters eat corpses, humans react to the dead | ✗ | ✓ `feature/assess-body` | ✓ | |
+| A thief gets a quick glance (`AI_Quicklook`) | ✗ | ✓ `fix/ai-quicklook`, head turns back after 2 s | ~ #472, keeps looking | choose between both |
+| Rooms, break-ins, chest owners, theft | ✗ | ✓ `feature/rooms`, `feature/theft-and-mob-use`, `fix/world-item-inserted` (items a script put into the world) | ✓ #473, theft with #477 | choose between both |
+| NPCs start a dialog from up to 8 m, the hero is held in place | ~ | ✓ `fix/dialog-pins-hero` | ~ |  |
+| Seeing through leaves | ✗ | ✓ `fix/sight-through-leaves` | ? |  |
+| One rule for "is the hero" and "is dead" (monsters measured to the hero's head) | ✗ | ✓ `fix/one-rule-per-npc-check` | ✓ #473, #479 | choose between both |
+| Bodies: monsters eat corpses, humans react to the dead | ✗ | ✓ `feature/assess-body` | ✓ |  |
 | Chasing around obstacles | ~ | ✓ `feature/npc-chase-waynet`, on the waynet | ✓ #479, NavMesh | choose between both |
-| Fleeing | ✗ | ✓ `feature/npc-flee` | ✓ | |
-| Falling, stopping at deep edges | ✗ | ✓ `feature/npc-fall` | ✓ #479 | |
+| Fleeing | ✗ | ✓ `feature/npc-flee` | ✓ |  |
+| Falling, stopping at deep edges | ✗ | ✓ `feature/npc-fall` | ✓ #479 |  |
 | Swimming | ✗ | ✓ `feature/npc-water` | ✓ #479 | choose between both |
-| Sliding along walls | ✗ | ✓ `feature/npc-wall-slide` | ✓ | |
-| Climbing ledges | ✗ | ✓ `feature/npc-ledge-climb` | ✓ #479 | |
-| Footsteps by ground material | ✗ | ✓ `feature/npc-footsteps` | ✓ #479 | |
-| Faces: talking, blinking | ✗ | ✓ `feature/npc-faces` | ✓ | |
-| Size set by the scripts | ✗ | ✓ `fix/npc-model-scale` | ✓ | |
-| Fatness, see-through ghosts | ✗ | ✓ `feature/npc-fatness-ghosts` | ~ fatness only | |
-| Random idle animations | ✗ | ✓ `feature/npc-random-anis` | ~ | |
-| Armor put on by the scripts | ✗ | ✓ `feature/ai-equip-armor` | ✓ #477 | |
-| Eating and drinking with the item's animation | ✗ | ✓ `feature/npc-ai-externals` | ✓ #471 | |
-| Picking up items, monsters eating off the ground | ✗ | ✓ `feature/npc-take-items` | ✓ | |
-| Remarks while busy, pointing, smaller AI commands | ✗ | ✓ `feature/og-small-externals`, `fix/g1-small-externals`, #467 | ✓ #471 | |
-| Monsters' own effects (fire shadowbeast, undead dragon) | ✗ | ✓ `feature/world-effects` | ✗ | |
-| Sleeping resets the NPCs | ✗ | ✓ `fix/sleep-resets-npcs` | ✓ | |
-| No stutter in crowded places | ~ | ✓ #458 | ~ | |
+| Sliding along walls | ✗ | ✓ `feature/npc-wall-slide` | ✓ |  |
+| Climbing ledges | ✗ | ✓ `feature/npc-ledge-climb` | ✓ #479 |  |
+| Footsteps by ground material | ✗ | ✓ `feature/npc-footsteps` | ✓ #479 | choose between both |
+| Faces: talking, blinking | ✗ | ✓ `feature/npc-faces` | ✓ |  |
+| Size set by the scripts | ✗ | ✓ `fix/npc-model-scale` | ✓ |  |
+| Fatness, see-through ghosts | ✗ | ✓ `feature/npc-fatness-ghosts` | ~ fatness only |  |
+| Random idle animations | ✗ | ✓ `feature/npc-random-anis` | ~ |  |
+| Armor put on by the scripts | ✗ | ✓ `feature/ai-equip-armor` | ✓ #477 |  |
+| Helmets: own slot next to the body armor | ✗ | ✓ `fix/dom-head-armor`, plus null checks in the armor and inventory script functions | ✓ #477 | choose between both |
+| Eating and drinking with the item's animation | ✗ | ✓ `feature/npc-ai-externals` | ✓ #471 |  |
+| Picking up items, monsters eating off the ground | ✗ | ✓ `feature/npc-take-items` | ✓ |  |
+| Remarks while busy, pointing, smaller AI commands | ✗ | ✓ `feature/og-small-externals`, `fix/g1-small-externals`, #467 | ✓ #471 |  |
+| Monsters' own effects (fire shadowbeast, undead dragon) | ✗ | ✓ `feature/world-effects` | ✗ |  |
+| Sleeping resets the NPCs | ✗ | ✓ `fix/sleep-resets-npcs` | ✓ |  |
+| Routines and fires follow a time jump (sleeping, `Wld_SetTime`, Marvin) | ✗ | ✓ `fix/set-time-minute-counter` | ~ #479 `GameTimeSkipped` event | compare both |
+| No stutter in crowded places | ~ | ✓ #458 | ~ |  |
+| NPCs appear on their spot, not 1 m beside it | ✗ | ✓ `fix/npc-spawn-own-body` | ? |  |
+| Idle NPCs don't run their state loop every frame | ✗ | ✓ `fix/dom-ai-loop-rate` | ? | measure on Quest |
+| An NPC doesn't freeze in an action that failed; a finished line stops its gesture once | ✗ | ✓ `fix/dom-output-before-prefab` | ? |  |
+
+**✅ Done on `main`** (1)
+
+| Feature | On `main` | Still open on top | BoroBongo |
+|---|---|---|---|
+| ✅ Routines, jobs, sleeping | ✓ | ✓ `fix/npc-route-resume`, `fix/routine-change-ends-state` | ✓ #479 |
 
 ### Story, dialog, items
 
+**Open** (7)
+
 | Feature | `main` | Our branches | BoroBongo | Left to do |
 |---|---|---|---|---|
-| Dialogs and choices like the engine | ✓ | ✓ `fix/dialog-like-engine` | ✓ | |
-| Quest log, chapters, videos, subtitles | ✓ | | ✓ | |
-| Books, letters, maps | ✗ | ✓ `feature/documents` | ✓ | |
-| Trading | ✗ | ✓ `feature/trading` | ✓ | |
-| Smithing, cooking, alchemy | ~ | ✓ `feature/mob-item-exchange` | ✓ | |
-| Lock picking with Gothic's rules | ~ coin flip | ✓ `fix/lockpick-rules` | ~ coin flip | |
+| Books, letters, maps | ✗ | ✓ `feature/documents` | ✓ #477 | choose between both |
+| Trading | ✗ | ✓ `feature/trading` | ✓ |  |
+| Smithing, cooking, alchemy | ~ | ✓ `feature/mob-item-exchange` | ✓ |  |
+| Lock picking with Gothic's rules | ~ coin flip | ✓ `fix/lockpick-rules` | ~ coin flip |  |
 | Pickpocketing (Gothic 1) | ✗ | ✗ | ✓ branch | port it |
 | Back to the main menu after the ending | ✗ | ✗ | ✓ branch | port it |
+| A failing script function doesn't break the script VM | ✗ | ✓ `fix/dom-external-guard`, every function guarded, first failure logged | ~ #471 checks the kind of object a function is handed | compare both |
+
+**✅ Done on `main`** (2)
+
+| Feature | On `main` | Still open on top | BoroBongo |
+|---|---|---|---|
+| ✅ Dialogs and choices like the engine | ✓ | ✓ `fix/dialog-like-engine` | ✓ |
+| ✅ Quest log, chapters, videos, subtitles | ✓ |  | ✓ |
 
 ### Sound and visuals
 
+**Open** (6)
+
 | Feature | `main` | Our branches | BoroBongo | Left to do |
 |---|---|---|---|---|
-| Music follows the situation: day, night, threat, fight | ~ zones only | ✓ `feature/situational-music` | ✓ | |
+| Music follows the situation: day, night, threat, fight | ~ zones only | ✓ `feature/situational-music` | ✓ |  |
 | Sound effects from Gothic's SFX folder first | ~ | ✓ `fix/sfx-from-sfx-folder` | ✓ #479 | choose between both |
-| Water splash | ✗ | ✓ `feature/water-splash` | ✗ | |
-| No pop-in after loading | ~ | ✓ #460 | ~ | |
-| Menu pictures blended correctly | ~ | ✓ `fix/menu-picture-blend` | ? | |
-| No colour flash when an NPC is highlighted | ✗ | ✓ `fix/dynamic-shader-sync-compile` | ? | |
+| Water splash | ✗ | ✓ `feature/water-splash` | ✗ |  |
+| No pop-in after loading, the loading screen stays until the world is built | ~ | ✓ #460, `fix/loading-feedback-headset` (stacked on #460) | ~ |  |
+| Menu pictures blended correctly | ~ | ✓ `fix/menu-picture-blend` | ? |  |
+| No colour flash when an NPC is highlighted | ✗ | ✓ `fix/dynamic-shader-sync-compile` | ? |  |
+
+**✅ Done on `main`** (0)
+
+| Feature | On `main` | Still open on top | BoroBongo |
+|---|---|---|---|
 
 ### Session, comfort, platform
 
+**Open** (12)
+
 | Feature | `main` | Our branches | BoroBongo | Left to do |
 |---|---|---|---|---|
-| Main menu, new game, intro | ✓ | ✓ `fix/savegame-new-game-spawn` | ✓ | |
-| Choose Gothic 1, Gothic 2 or a mod at start | ✗ | ✗ | ✓ #475 | |
-| Menu pauses the world | ✗ | ✓ `fix/menu-pauses-game` | ~ videos only | |
-| Body slots tick, quick stash, items keep their size in slots | ✓ #457, #440 | | ~ | |
-| Movement vignette, text size | ✗ | ✓ `feature/vr-comfort-vignette-text-size` | ✗ | |
-| Colour modes for colour-weak eyes | ✗ | ✓ `feature/color-vision` | ✗ | |
+| Choose Gothic 1, Gothic 2 or a mod at start | ✗ | ✗ | ✓ #475 |  |
+| Menu pauses the world | ✗ | ✓ `fix/menu-pauses-game` | ~ videos only |  |
+| Movement vignette, text size | ✗ | ✓ `feature/vr-comfort-vignette-text-size` | ✗ |  |
+| Colour modes for colour-weak eyes | ✗ | ✓ `feature/color-vision` | ✗ |  |
 | Controller layout: handedness, jump button, menu button | ✗ | ✓ `feature/vr-controls` | ✗ | free key binding |
 | Flat screen, gamepad | ~ unfinished | ✗ | ✗ | parked |
 | Ogg voice files for dubbed mods | ✗ | ✗ | ✓ branch | port it |
-| Mods (Ikarus, LeGo; Union isn't possible) | ~ | ~ | ~ | |
-| The editor keeps playing with the headset off | ✗ | ✓ #466 | – | |
+| Mods (Ikarus, LeGo; Union isn't possible) | ~ | ~ Destiny of Myrtana (Gothic 2, Ikarus) gets further: `fix/dom-ikarus-signatures`, `fix/dom-missing-externals`, `fix/dom-compiled-model-scripts`, `fix/dom-focus-without-renderer`, `fix/dom-hidden-vob-visuals`, `fix/mod-item-zen-visual` | ~ #471: Mroczne Tajemnice crash |  |
+| The editor keeps playing with the headset off | ✗ | ✓ #466 | – |  |
+| The desktop VR simulator's grip grabs again | ✗ | ✓ `fix/simulator-grip` | ✓ #475, the same fix | take one of them |
 | Quest 2 performance | ~ | ~ per-NPC checks limited to NPCs near the player, not measured | ✗ never run on Quest | measure a native Quest build |
+| Worlds load faster with gigabytes less memory (texture array mip levels) | ✗ | ✓ `fix/texture-array-mips` | ✗ | measure on Quest |
+
+**✅ Done on `main`** (2)
+
+| Feature | On `main` | Still open on top | BoroBongo |
+|---|---|---|---|
+| ✅ Main menu, new game, intro | ✓ | ✓ `fix/savegame-new-game-spawn` | ✓ |
+| ✅ Body slots tick, quick stash, items keep their size in slots | ✓ #457, #440 |  | ~ #477 also sets slot sizes and the shoulder grab area - conflicts with #440 on `main` |
