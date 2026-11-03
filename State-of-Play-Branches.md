@@ -24,20 +24,20 @@ Legend: ✓ done · ~ partial · ✗ missing · ? not checked · – not applica
 
 ## Merge order
 
-A recommendation from the open PRs, checked on 2026-11-03 with test merges against `main` (dbad206f). The **Order** column in the Open tables says at which step a feature comes. Merge from 1️⃣ upwards.
+A recommendation from the open PRs, checked on 2026-11-03 with test merges against `main` (dbad206f). The **Order** column in the Open tables says at which step a feature comes. Merge from 1️⃣ upwards. "Alignment needed" is counted from the script functions both sides register and the files both change - the same function on both sides means one version has to be chosen first.
 
-| Step | What | Why here |
-|---|---|---|
-| 1️⃣ | #467 chest checks, Damarok's routine check | Small (+103), merges cleanly, fixes the G2 crash in Khorinis |
-| 2️⃣ | #466 editor without headset | Small, only editor code, no conflicts |
-| 3️⃣ | #460 no pop-in after loading, then `fix/loading-feedback-headset` as its follow-up PR | `fix/loading-feedback-headset` is stacked on #460 |
-| 4️⃣ | #458 NPC stutter | Conflicts with #465 in `NpcAiService.cs` - the small one first, #465 adapts |
-| 5️⃣ | #471 Boro's VM robustness and small externals | The base of Boro's stack, merges cleanly, no rival. Next to it: `fix/dom-external-guard` and the small-externals branches, as PRs on top |
-| 6️⃣ | **Decision: who leads damage, knockout and NPC melee** - #465 (`fix/npc-melee`) or #474 | The fork. 17 of Todi's branches carry #465's commits (magic, bow, parry, torches, NPC movement, world effects, fall damage...); Boro's #475 to #481 sit on #474 |
-| 7️⃣ | Perceptions, rooms, theft: #472, #473 or `fix/passive-perceptions`, `feature/rooms`, `feature/theft-and-mob-use`, `fix/world-item-inserted`, `fix/ai-quicklook`, `fix/one-rule-per-npc-check` | First area of Boro's stack after #471 |
-| 8️⃣ | #475 game profiles, #476 hero body | Only Boro has them; `fix/simulator-grip` (also in #475) can go earlier |
-| 9️⃣ | Equipment and items: #477 or `feature/equipment` → `feature/ai-equip-armor` → `fix/dom-head-armor`, `feature/documents` | #477 conflicts with #440 on `main` (slot size, shoulder grab) |
-| 🔟 | NPC AI, VR melee, ranged: #479, #480, #481 or `feature/npc-*`, `feature/parry`, `feature/vr-bow`, `feature/npc-ranged-attacks`, `feature/magic` | The biggest PR (#479: +12,368 lines, 119 files); NavMesh chasing needs a Quest measurement |
+| Step | What | Whose | Alignment needed with the other side | Why here |
+|---|---|---|---|---|
+| 1️⃣ | #467 chest checks, Damarok's routine check | Todi | **No.** Boro has neither function (`Mob_HasItems`, `Npc_IsInRoutine`); his stack only shares files and rebases over it | Small (+103), merges cleanly, fixes the G2 crash in Khorinis |
+| 2️⃣ | #466 editor without headset | Todi | **No.** Editor only; shares `DeveloperConfig.cs` and the VR scene installer with Boro's stack, plain rebase | Small, no conflicts |
+| 3️⃣ | #460 no pop-in after loading, then `fix/loading-feedback-headset` | Todi | **No.** Boro has nothing like it; shared files only | `fix/loading-feedback-headset` is stacked on #460 |
+| 4️⃣ | #458 NPC stutter | Todi | **Light.** Boro's stack changes the same NPC culling files (`NpcMeshCulling*`), so his rebase has to keep the faster checks | Conflicts with #465 in `NpcAiService.cs` - the small one first, #465 adapts |
+| 5️⃣ | #471 Boro's VM robustness and small externals | Boro | **Yes.** 8 of its script functions are also on Todi's branches: `feature/og-small-externals` (5: `AI_PointAtNpc`, `AI_StopPointAt`, `Npc_GetLookAtTarget`, `Npc_IsInCutscene`, `Npc_SetKnowsPlayer`), `feature/npc-ai-externals` (2: `AI_UseItem`, `Npc_GetInvItemBySlot`), `feature/npc-take-items` (`Npc_CanSeeItem`). `fix/dom-external-guard` solves the same VM problem another way | The base of Boro's stack, merges cleanly. Pick one version per function before merging; Todi's branches then drop theirs |
+| 6️⃣ | **Decision: who leads damage, knockout and NPC melee** - #465 (`fix/npc-melee`) or #474 | Both | **Yes - the whole step is the alignment.** #465 and #474 change the same fight code (`FightService`, `NpcAiService`, `StartState`...). #474 also adds `Mdl_ApplyRandomAni`/`Freq` like `feature/npc-random-anis`; `fix/player-lock-owners` against #474's lock follow-up | 17 of Todi's branches carry #465's commits; Boro's #475 to #481 sit on #474 |
+| 7️⃣ | Perceptions, rooms, theft: #472, #473 | Boro | **Yes.** #472 shares 4 functions with `feature/npc-take-items`, 2 with `feature/npc-ai-externals` and `AI_Quicklook` with `fix/ai-quicklook`; it also does what `fix/passive-perceptions` does. #473 shares the room functions with `feature/rooms` (4) and the detected-mob functions with `feature/theft-and-mob-use`, `fix/world-item-inserted`, `feature/hero-sneak`, `feature/hero-weapon-perception` (3 each); "is the hero" with `fix/one-rule-per-npc-check` | First area of Boro's stack after the fork |
+| 8️⃣ | #475 game profiles, #476 hero body | Boro | **Little.** Mostly only Boro has them. #475 carries the same simulator grip fix as `fix/simulator-grip` (take one). #476's knockout view and death menu against `feature/hero-death`, `feature/vr-knockout-view`; its turning lock against `fix/player-lock-owners` | Unique features, but stacked on #474 |
+| 9️⃣ | Equipment and items: #477 | Boro | **Yes.** All 11 `Doc_*` functions are also in `feature/documents` (and `feature/npc-ai-externals`). Equipping against `feature/equipment` → `feature/ai-equip-armor` → `fix/dom-head-armor` (helmets on both sides). Slot size and shoulder grab against #440, already on `main` | Conflicts with `main` (#440) |
+| 🔟 | NPC AI, VR melee, ranged: #479, #480, #481 | Boro | **Yes, the most.** #479 adds 48 script functions; Todi's branches share up to 23 of them (`feature/world-effects` 23, `feature/magic`/`feature/torches`/`feature/torch-hero-light` 22, `feature/damage-triggers` 20, `feature/vr-bow`/`feature/npc-ranged-attacks` 11, #465 itself 7). Also NPC chase/fall/water/ledge (`feature/npc-*`), footsteps, SFX folder, mob state, time jump. #480 against `feature/parry`, `feature/hit-sounds`; #481 against `feature/vr-bow`, `feature/npc-ranged-attacks` | The biggest PR (#479: +12,368 lines, 119 files); NavMesh chasing needs a Quest measurement |
 
 Other marks in the Order column:
 - **⏩ any time** - only on our side and not on #465: open it as a small PR whenever there is review time, best before 6️⃣ (they don't wait for the decision).
