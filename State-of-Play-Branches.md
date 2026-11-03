@@ -1,10 +1,10 @@
 What Gothic-Unity can do on `main`, in the open branches and PRs, and on BoroBongo's branch - and what is still missing. The [[State of Play]] page compares only `main` with BoroBongo's branch; this page adds everything that is built but not merged yet.
 
-- Checked on 2026-11-01.
-- `main` at commit ad6a9594 (2026-10-31).
-- "Our branches": the pushed `feature/…` and `fix/…` branches and the open PRs #456, #458, #460, #462, #465, #466, #467, #468. Nothing of it is on `main` yet.
-- #462 (chest slots) and #468 (saving and loading) are approved and have `main` merged in (2026-11-02, commit 34e943ab). They are next to merge; #467 follows them.
-- BoroBongo's branch [`experimental/game-completion-candidate-vibecoded-borobongo`](https://github.com/Gothic-Unity-Project/Gothic-Unity/tree/experimental/game-completion-candidate-vibecoded-borobongo) at commit 9debdbda (2026-10-31). Parts of it are now open as stacked PRs #471 to #479 ("Wave 2"); a PR number in that column means the feature is in that PR, "branch" means only on the branch so far.
+- Checked on 2026-11-03.
+- `main` at commit dbad206f (2026-11-03).
+- Merged since the last check (2026-11-01): #462 chest slots, #468 saving and loading (both 2026-11-02), #456 ledge climbing, #440 slot scale (both 2026-11-03).
+- "Our branches": the pushed `feature/…` and `fix/…` branches and the open PRs #458, #460, #465, #466, #467. Nothing of it is on `main` yet. #467 is next to merge.
+- BoroBongo's branch [`experimental/game-completion-candidate-vibecoded-borobongo`](https://github.com/Gothic-Unity-Project/Gothic-Unity/tree/experimental/game-completion-candidate-vibecoded-borobongo) at commit 9debdbda (2026-10-31). Parts of it are open as stacked PRs #471 to #481 ("Wave 2"); #478 (saving and loading) was closed after #468 was merged. A PR number in that column means the feature is in that PR, "branch" means only on the branch so far.
 - Made by reading the code and testing in the Unity editor (mostly Gothic 1, little in the headset). BoroBongo's side comes from his code and PR descriptions, not from play tests. Done means it exists and works as far as we know - it can still have bugs.
 
 Legend: ✓ done · ~ partial · ✗ missing · ? not checked · – not applicable
@@ -13,27 +13,27 @@ Legend: ✓ done · ~ partial · ✗ missing · ? not checked · – not applica
 
 | Area | `main` ✓ / ~ / ✗ | With our branches ✓ / ~ / ✗ | BoroBongo ✓ / ~ / ✗ |
 |---|---|---|---|
-| [World](#world) | 4 / 3 / 10 | 16 / 1 / 0 | 11 / 3 / 3 |
-| [Hero](#hero) | 3 / 1 / 9 | 12 / 0 / 1 | 7 / 1 / 4 |
-| [Combat](#combat) | 1 / 2 / 9 | 12 / 0 / 0 | 9 / 3 / 0 |
+| [World](#world) | 5 / 2 / 10 | 16 / 1 / 0 | 11 / 3 / 3 |
+| [Hero](#hero) | 4 / 1 / 8 | 12 / 0 / 1 | 7 / 1 / 4 |
+| [Combat](#combat) | 1 / 2 / 9 | 12 / 0 / 0 | 10 / 2 / 0 |
 | [NPCs](#npcs) | 1 / 4 / 19 | 24 / 0 / 0 | 18 / 4 / 1 |
 | [Story, dialog, items](#story-dialog-items) | 2 / 2 / 4 | 6 / 0 / 2 | 7 / 1 / 0 |
 | [Sound and visuals](#sound-and-visuals) | 0 / 4 / 2 | 6 / 0 / 0 | 2 / 1 / 1 |
 | [Session, comfort, platform](#session-comfort-platform) | 2 / 3 / 7 | 7 / 3 / 2 | 3 / 3 / 5 |
-| **All** | **13 / 19 / 60** | **83 / 4 / 5** | **57 / 16 / 14** |
+| **All** | **15 / 18 / 59** | **83 / 4 / 5** | **58 / 15 / 14** |
 
 ## Same ground in two places
 
-Our branches and BoroBongo's Wave 2 PRs build several features twice, in different ways. They should be compared and one way chosen before either is merged:
+Our branches and BoroBongo's Wave 2 PRs build several features twice, in different ways. They should be compared and one way chosen before either is merged. Saving and loading is settled: #468 is on `main`, #478 was closed.
 
 | Area | Our side | BoroBongo's side |
 |---|---|---|
-| Saving and loading | #468 (Gothic's save format, plus small sections for what it lacks) | #478 (Gothic's save plus a separate Unity save file, NPC snapshots off by default) |
 | Knockout, death, experience | #465, `feature/hero-death`, `feature/vr-knockout-view` | #474, #476 |
-| NPC fights, archers, spell casters | #465, `feature/npc-ranged-attacks`, `feature/magic` | #479 |
+| NPC fights, archers, spell casters | #465, `feature/npc-ranged-attacks`, `feature/magic` | #479, #481 |
 | NPC chase, falling, swimming, climbing | `feature/npc-chase-waynet` (waynet), `feature/npc-fall`, `feature/npc-water`, `feature/npc-ledge-climb` | #479 (NavMesh paths, one jump/fall/climb component) |
 | Perceptions, rooms, theft | `fix/passive-perceptions`, `feature/rooms`, `feature/theft-and-mob-use` | #472, #473 |
 | Equipment, NPC armor | `feature/equipment`, `feature/ai-equip-armor` | #477 |
+| Hero parry, bow and crossbow | `feature/parry`, `feature/vr-bow` | #480, #481 |
 | Sound effects from the SFX folder | `fix/sfx-from-sfx-folder` | #479 |
 | Smaller script functions | `feature/og-small-externals`, `feature/npc-ai-externals`, #467 | #471 |
 
@@ -74,7 +74,7 @@ Every PR branch was reviewed by the architecture and Gothic reviewer agents, and
 | Feature | `main` | Our branches | BoroBongo | Left to do |
 |---|---|---|---|---|
 | Worlds, level changes, barrier | ✓ | | ✓ | |
-| Saving and loading without gaps | ~ gaps | ✓ #468, `fix/savegame-codemaster`, `fix/savegame-new-game-spawn` | ~ #478, NPC snapshots off by default | choose between #468 and #478 |
+| Saving and loading without gaps | ✓ #468 | ✓ `fix/savegame-codemaster`, `fix/savegame-new-game-spawn` | ~ #478 closed | |
 | Gothic 2 subtitles and videos on Linux | ✗ | ✓ `fix/linux-path-case` | ✗ | |
 | Gothic 2's Valley of Mines loads fully | ✗ | ✓ `fix/wld-insert-item-missing` | ✓ | |
 | Day, night, sky | ✓ | | ✓ | |
@@ -83,7 +83,7 @@ Every PR branch was reviewed by the architecture and Gothic reviewer agents, and
 | Particle effects: smoke, sparks, flames | ✗ off | ✓ `feature/world-particles`, `feature/fires` | ~ off by default | still behind a developer switch; measure on Quest |
 | Fires lit and put out by the scripts' routine | ✗ | ✓ `feature/fires` | ✓ | |
 | Animated lights | ✗ | ✓ `feat/animated-lights` (another developer's) | ✓ | |
-| Doors, chests, beds, wheels, switches | ✓ | ✓ #462, #467 | ✓ #479, two NPCs never share a bench | |
+| Doors, chests, beds, wheels, switches | ✓ #462 | ✓ #467 | ✓ #479, two NPCs never share a bench | |
 | Triggers, movers, code masters, message filters | ~ | ✓ `fix/codemaster-like-engine`, `fix/message-filter-enable`, `fix/nested-movers`, `feature/damage-triggers` | ✓ | |
 | Logic objects under far objects (Gothic 2's Irdorath) | ✗ | ✓ `fix/irdorath-logic-vobs` | ✓ | |
 | Objects that need an item to work (Jharkendar) | ✗ | ✓ `fix/mob-target-needs-item` | ✓ | |
@@ -97,7 +97,7 @@ Every PR branch was reviewed by the architecture and Gothic reviewer agents, and
 |---|---|---|---|---|
 | Move, turn, jump, swim, dive | ✓ | ✓ `fix/g2-hero-swim` | ✓ | |
 | Ladders | ✓ | | ✓ | |
-| Ledge climbing with Gothic's rules | ✗ | ✓ #456 | ✗ | |
+| Ledge climbing with Gothic's rules | ✓ #456 | | ✗ | |
 | Drowning | ✗ | ✓ `fix/hero-drowning` | ✗ | |
 | Fall damage | ✗ | ✓ `feature/hero-fall-damage` | ✗ | |
 | Sneaking | ✗ | ✓ `feature/hero-sneak` | ✓ | |
@@ -116,9 +116,9 @@ Every PR branch was reviewed by the architecture and Gothic reviewer agents, and
 | Hero melee | ✓ | | ✓ | |
 | Gothic's damage rules, knockouts, finishing moves, experience | ~ | ✓ #465 | ✓ #474, #479 | choose between both |
 | NPC melee | ~ | ✓ #465 | ✓ #479, NPCs also fight each other | choose between both |
-| Parry and block | ✗ | ✓ `feature/parry` | ✓ #479 for NPCs | |
-| Hero bow and crossbow | ✗ | ✓ `feature/vr-bow` | ✓ branch | |
-| NPC archers | ✗ | ✓ `feature/npc-ranged-attacks` | ~ #479, off by default | |
+| Parry and block | ✗ | ✓ `feature/parry` | ✓ #479 for NPCs, #480 for the hero | choose between both |
+| Hero bow and crossbow | ✗ | ✓ `feature/vr-bow` | ✓ #481 | choose between both |
+| NPC archers | ✗ | ✓ `feature/npc-ranged-attacks` | ✓ #481 | choose between both |
 | Hero magic: runes and scrolls | ✗ | ✓ `feature/magic` | ✓ branch | |
 | NPC spell casters | ✗ | ✓ `feature/magic` | ✓ #479 | |
 | Transformations | ✗ | ✓ `feature/magic` | ✓ | saving while transformed |
@@ -186,7 +186,7 @@ Every PR branch was reviewed by the architecture and Gothic reviewer agents, and
 | Main menu, new game, intro | ✓ | ✓ `fix/savegame-new-game-spawn` | ✓ | |
 | Choose Gothic 1, Gothic 2 or a mod at start | ✗ | ✗ | ✓ #475 | |
 | Menu pauses the world | ✗ | ✓ `fix/menu-pauses-game` | ~ videos only | |
-| Body slots tick, quick stash | ✓ #457 | | ~ | |
+| Body slots tick, quick stash, items keep their size in slots | ✓ #457, #440 | | ~ | |
 | Movement vignette, text size | ✗ | ✓ `feature/vr-comfort-vignette-text-size` | ✗ | |
 | Colour modes for colour-weak eyes | ✗ | ✓ `feature/color-vision` | ✗ | |
 | Controller layout: handedness, jump button, menu button | ✗ | ✓ `feature/vr-controls` | ✗ | free key binding |
