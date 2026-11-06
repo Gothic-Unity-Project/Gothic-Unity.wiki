@@ -176,6 +176,8 @@ There are also settings added and supported by Gothic Unity alone
 [GOTHIC_VR_ACCESSIBILITY]
 sitStand=3
 ; ... VR height adjustments: 0=sitting, 1=standing 3=player height without adjustments
+heightOffset=0.5
+; ... Fine height adjustment between 0=-1m and 1=+1m. 0.5=no offset (5cm steps in the menu)
 moveDirection=0
 ; ... VR Movement direction based on Camera (0), LeftController (1), or RightController (2)
 rotationType=1
@@ -186,10 +188,34 @@ smoothRotationSpeed=0.5
 ; ... VR Smooth Rotation speed between 0=5 and 1=95 (Don't ask me what the number is. It's an internal one from our VR Controls Package ;-)
 smoothSpectator=0
 ; ...  Spectator rotation smoothing for PCVR recordings: 0=off, 3=high smoothing
+ledgeClimbMode=0
+; ... Ledge climbing: 0=pull yourself up, 1=fade onto the ledge
 
 [GOTHIC_VR_IMMERSION]
 microphone=0
 ; ... Selected microphone for SpeechToText feature in VR. 0=off, 1...n=activated Microphone on your device.
+physicalHands=1
+; ... 1=hands stop at walls and push objects, 0=hands follow the controllers directly
+heroHands=1
+; ... 1=the hero's own fists are your hands (needs the VR hero body), 0=VR hand models
+heroFallCamera=1
+; ... 1=knocked out/dead, the camera goes down with the hero's body, 0=the view fades out instead
+ledgeHints=1
+; ... 0=off, 1=glow on climbable ledges
+moveVignette=0
+; ... Darkened view edges while moving/turning: 0=off, 1=light, 2=strong
+textSize=0
+; ... Size of subtitles and dialog choices: 0=normal, 1=large, 2=larger
+colorVision=0
+; ... Colorblind mode: 0=normal, 1=red-weak, 2=green-weak, 3=blue-weak
+
+[GOTHIC_VR_CONTROLS]
+controllerHand=0
+; ... 0=right-handed, 1=left-handed (controller tasks swapped)
+jumpButton=0
+; ... 0=lower button, 1=upper button, 2=stick click. Crouching takes the other button
+menuButton=0
+; ... 0=upper button, 1=lower button, 2=menu button
 ```
 
 **GothicGame.ini**
