@@ -204,6 +204,12 @@ ledgeHints=1
 ; ... 0=off, 1=glow on climbable ledges
 moveVignette=0
 ; ... Darkened view edges while moving/turning: 0=off, 1=light, 2=strong
+itemDetailsPopup=1
+; ... 1=backpack in one hand and an item in the other shows the item's inventory text, 0=off
+backpackVacuum=1
+; ... 1=the opening of the held backpack pulls in nearby world items and stores them, 0=off
+lootTakeAll=1
+; ... 1=loot backpacks of dead NPCs and lidless containers show a green "X" that takes everything, 0=off
 textSize=0
 ; ... Size of subtitles and dialog choices: 0=normal, 1=large, 2=larger
 colorVision=0
