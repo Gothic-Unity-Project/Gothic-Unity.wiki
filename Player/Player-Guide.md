@@ -202,6 +202,10 @@ heroHands=1
 ; ... 1=the hero's own fists are your hands (needs the VR hero body), 0=VR hand models
 heroBlock=1
 ; ... 1=both hands on a melee weapon and both triggers held parry like Gothic, 0=no blocking
+stabFinish=1
+; ... Finishing off a knocked out human: 1=stab and hold the blade in for 2 s, 0=any weapon hit
+crossbowReload=1
+; ... Crossbow after a shot: 1=pull the string back with the other hand until it locks, 0=reloads by itself after 1.5 s
 ledgeHints=1
 ; ... 0=off, 1=glow on climbable ledges
 moveVignette=0
