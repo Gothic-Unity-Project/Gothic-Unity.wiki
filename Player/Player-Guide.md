@@ -198,6 +198,8 @@ physicalHands=1
 ; ... 1=hands stop at walls and push objects, 0=hands follow the controllers directly
 heroHands=1
 ; ... 1=the hero's own fists are your hands (needs the VR hero body), 0=VR hand models
+heroBlock=1
+; ... 1=both hands on a melee weapon and both triggers held parry like Gothic, 0=no blocking
 heroFallCamera=1
 ; ... 1=knocked out/dead, the camera goes down with the hero's body, 0=the view fades out instead
 ledgeHints=1
