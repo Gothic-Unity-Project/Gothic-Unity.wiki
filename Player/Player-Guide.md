@@ -215,6 +215,10 @@ textSize=0
 colorVision=0
 ; ... Colorblind mode: 0=normal, 1=red-weak, 2=green-weak, 3=blue-weak
 
+[SOUND]
+footstepSounds=1
+; ... 1=footsteps sound by the ground below (earth, stone, wood, water), 0=off. VR and Flat
+
 [GOTHIC_VR_CONTROLS]
 controllerHand=0
 ; ... 0=right-handed, 1=left-handed (controller tasks swapped)
