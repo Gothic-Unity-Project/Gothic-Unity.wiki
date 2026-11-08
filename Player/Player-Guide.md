@@ -206,6 +206,8 @@ stabFinish=1
 ; ... Finishing off a knocked out human: 1=stab and hold the blade in for 2 s, 0=any weapon hit
 crossbowReload=1
 ; ... Crossbow after a shot: 1=pull the string back with the other hand until it locks, 0=reloads by itself after 1.5 s
+scrollsSingleUse=1
+; ... Single-use scrolls (menu "Single-use scrolls"): 1=a cast uses the scroll up like in Gothic, 0=scrolls are cast forever
 ledgeHints=1
 ; ... 0=off, 1=glow on climbable ledges
 moveVignette=0
