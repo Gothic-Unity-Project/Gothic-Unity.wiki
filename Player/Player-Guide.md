@@ -190,6 +190,8 @@ smoothSpectator=0
 ; ...  Spectator rotation smoothing for PCVR recordings: 0=off, 3=high smoothing
 ledgeClimbMode=0
 ; ... Ledge climbing: 0=pull yourself up, 1=fade onto the ledge
+heroFallMode=0
+; ... Knocked out, dead or put to sleep: 0=the view goes down with the hero's body, 1=fade out and back at ground level
 
 [GOTHIC_VR_IMMERSION]
 microphone=0
@@ -200,8 +202,6 @@ heroHands=1
 ; ... 1=the hero's own fists are your hands (needs the VR hero body), 0=VR hand models
 heroBlock=1
 ; ... 1=both hands on a melee weapon and both triggers held parry like Gothic, 0=no blocking
-heroFallCamera=1
-; ... 1=knocked out/dead, the camera goes down with the hero's body, 0=the view fades out instead
 ledgeHints=1
 ; ... 0=off, 1=glow on climbable ledges
 moveVignette=0
