@@ -208,6 +208,10 @@ crossbowReload=1
 ; ... Crossbow after a shot: 1=pull the string back with the other hand until it locks, 0=reloads by itself after 1.5 s
 scrollsSingleUse=1
 ; ... Single-use scrolls (menu "Single-use scrolls"): 1=a cast uses the scroll up like in Gothic, 0=scrolls are cast forever
+throwableSpells=1
+; ... Thrown spells (menu "Thrown spells"): 1=hold the rune, charge with the trigger, swing and let go to throw projectile spells (firebolt, ...), 0=they are cast like other spells
+twoHandSpellCharge=1
+; ... Two-hand charge (menu "Two-hand charge"): 1=a charged spell (fireball, fire rain, ...) grows only while both hands are together, 0=one hand is enough
 ledgeHints=1
 ; ... 0=off, 1=glow on climbable ledges
 moveVignette=0
