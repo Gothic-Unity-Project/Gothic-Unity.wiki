@@ -216,6 +216,8 @@ twoHandSpellCharge=1
 ; ... Two-hand charge (menu "Two-hand charge"): 1=a charged spell (fireball, fire rain, ...) grows only while both hands are together, 0=one hand is enough
 favoritesRing=1
 ; ... Favorites ring (menu "Favorites ring"): 1=both hands up (empty) + both triggers held for 1 s open the favorites ring with your equipped spells, weapons, favorite items and money, 0=off
+pickpocketPurse=1
+; ... Pickpocket purse (menu "Pickpocket purse", Gothic 2 only): 1=while you sneak, a purse hangs on NPCs you could pickpocket in their dialog; grab it to pickpocket them (gold, once per NPC - or they catch you). No purse = already robbed or not skilled enough. 0=pickpocketing only in the dialog. Gothic 1's purse is always on
 ledgeHints=1
 ; ... 0=off, 1=glow on climbable ledges
 moveVignette=0
