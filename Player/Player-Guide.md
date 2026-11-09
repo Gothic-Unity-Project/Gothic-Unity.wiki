@@ -192,6 +192,8 @@ ledgeClimbMode=0
 ; ... Ledge climbing: 0=pull yourself up, 1=fade onto the ledge
 heroFallMode=0
 ; ... Knocked out, dead or put to sleep: 0=the view goes down with the hero's body, 1=fade out and back at ground level
+favoritesRingZoom=0.333333
+; ... Favorites ring size (menu "Favorites ring size") between 0=0.5x (close) and 1=2x (far) of the normal distance, 0.333333=normal. Set with the right stick up/down while the ring is open (simulator: mouse wheel) or in the menu
 
 [GOTHIC_VR_IMMERSION]
 microphone=0
@@ -212,6 +214,8 @@ throwableSpells=1
 ; ... Thrown spells (menu "Thrown spells"): 1=hold the rune, charge with the trigger, swing and let go to throw projectile spells (firebolt, ...), 0=they are cast like other spells
 twoHandSpellCharge=1
 ; ... Two-hand charge (menu "Two-hand charge"): 1=a charged spell (fireball, fire rain, ...) grows only while both hands are together, 0=one hand is enough
+favoritesRing=1
+; ... Favorites ring (menu "Favorites ring"): 1=both hands up (empty) + both triggers held for 1 s open the favorites ring with your equipped spells, weapons, favorite items and money, 0=off
 ledgeHints=1
 ; ... 0=off, 1=glow on climbable ledges
 moveVignette=0
