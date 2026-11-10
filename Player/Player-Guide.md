@@ -138,6 +138,16 @@ The `GameSettings.json` file can be used to modify some of Gothic Unity's settin
 |----|----|----|----|----|
 | GothicIPath | GameSettings.json | No | - **PCVR:** C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic <br/> - **Android (Pico4/Quest2):** /sdcard/Android/data/com.GothicUnity/files/Gothic1 | (PCVR only) Gothic Unity requires a full Gothic1 installation/file-dump at runtime. Name its location here (Windows users: Escape the backslash with `\\`). <br>This setting gets ignored on Android (e.g. Pico 4/Quest 2). |
 | LogLevel | GameSettings.json | No | Warning | Defines the level of logging that will be saved. Values are: Message/Warning/Error. |
+| ModFolders | GameSettings.json | No | `[]` | Mods installed in their own copy of a game (e.g. Mroczne Tajemnice next to Gothic) instead of into the game folder. List of `{ "GameVersion": "Gothic1" \| "Gothic2", "Path": "..." }`. Each folder's `system/` game inis show up in the game profile list next to the game's own. A folder without a game ini is skipped with a warning. |
+
+Example with one mod folder (Windows users: escape the backslashes):
+```json
+{
+  "ModFolders": [
+    { "GameVersion": "Gothic1", "Path": "C:\\Games\\Gothic-MT" }
+  ]
+}
+```
 
 Where to find the `GameSettings.json`:
 * **PCVR:** Location is inside download/installation directory: `.\GVR_Data\StreamingAssets\GameSettings.json`
@@ -232,6 +242,14 @@ textSize=0
 ; ... Size of subtitles and dialog choices: 0=normal, 1=large, 2=larger
 colorVision=0
 ; ... Colorblind mode: 0=normal, 1=red-weak, 2=green-weak, 3=blue-weak
+hitNumbers=0
+; ... 1="-X HP" / "+X MANA" numbers float over NPC heads and next to the hero's bars when health/mana changes (menu "Hit numbers"), 0=off
+hitNumbersSize=0
+; ... Size of the hit numbers (menu "Hit numbers size"): slider between 0=normal size and 1=3x bigger
+healthNumbers=0
+; ... 1="HP/MAX" on health bars (and "MANA/MAX" on the hero's mana bar) (menu "HP numbers"), 0=off
+dialogFreeMovement=0
+; ... Walk in dialogs (menu "Walk in dialogs"): 1=move around while talking within 5 m of the NPC (slows down from 3 m), walking away while you can choose an END answer ends the dialog, 0=you stay at your spot like in Gothic
 
 [SOUND]
 footstepSounds=1

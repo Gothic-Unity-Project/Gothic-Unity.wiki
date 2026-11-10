@@ -44,8 +44,12 @@ Like the original F2 console, typed on a virtual keyboard below the panel.
 | `cheat full` | Fill hit points and mana |
 | `cheat level` | Hero gains 5 levels (+50 LP, +60 max HP, +100 max mana, all refilled) |
 | `cheat guild <GUILD>` | Set the hero's guild (`GIL_*` guilds of the running game) |
+| `cheat god` | Toggle: hits and falls don't hurt the hero |
+| `kill` | The NPC a hand pointed at last (or the one you look at) dies, not immortal ones |
+| `goto forward` | 4 m forward where you look and 1 m up, through walls (like Gothic's K) |
 | `goto waypoint <WAYPOINT>` | Teleport to a waypoint of the current world |
-| `insert <INSTANCE> [<AMOUNT>]` | Item into the inventory, or NPC/monster in front of the hero (max. 10). Amount 1-999, default 1 |
+| `insert <ITEM> [<AMOUNT>]` | Item into the inventory. Amount 1-999, default 1 |
+| `insert <NPC>` | NPC/monster in front of the hero (max. 10) |
 | `set time <HOUR> <MINUTE>` | Set the game time. NPC routines follow with the next game minute |
 
 > [!NOTE]
@@ -98,10 +102,10 @@ Opened with F2 in the original games.
 
 | Command | What it does | G1 | G2 | VR | Ref |
 |---|---|---|---|---|---|
-| `cheat god` | God mode toggle | ✓ | ✓ | – | [1][5][7][8][9] |
+| `cheat god` | God mode toggle | ✓ | ✓ | ✅ | [1][5][7][8][9] |
 | `cheat full` | Full heal (G2: HP + mana) | ✓ | ✓ | ✅ | [1][5][8][9] |
 | `cheat eat` | Restore HP | ✓ | ? | – | [9] |
-| `kill` (G1 also `cheat kill`) | Kill focused NPC, no XP | ✓ | ✓ | – | [1][5][8][9] |
+| `kill` (G1 also `cheat kill`) | Kill focused NPC, no XP | ✓ | ✓ | ✅ | [1][5][8][9] |
 | `insert <instance>` | Spawn item, monster or NPC | ✓ | ✓ | ✅ (+ optional amount) | [1][5][7][8][9] |
 | `edit abilities` (G1 also `eab`) | Edit attributes, level, XP, LP | ✓ | ✓ | ≈ `cheat level`, Inspector | [5][7][8] |
 | `edit ai`, `edit species` | AI / species settings | ? | ✓ | – | [6] |
@@ -180,32 +184,32 @@ Opened with F2 in the original games.
 
 # Marvin mode keys
 
-None supported in Gothic Unity yet.
+Only K is supported in Gothic Unity, as the console command `goto forward` (VR column).
 
-| Key | What it does | G1 | G2 | Ref |
-|---|---|---|---|---|
-| F2 | Open / close console | ✓ | ✓ | [2][4][5][8][9] |
-| F3 | Fullscreen ↔ window | ✓ | ✓ | [2][5][8] |
-| F4 | Normal camera (reset to hero) | ✓ | ✓ | [2][5][8] |
-| F5 | Freeze camera position | ✓ | ✓ | [2][5][8] |
-| F6 | Free camera, hero stays | ✓ | ✓ | [2][5][8] |
-| F7 | Jump to another section / pinned camera | ✓ | ✓ | [2][5][8] |
-| F8 | Refill HP + mana, revive; with a movement key the hero flies | ✓ | ✓ | [3][5][8] |
-| F9 | Pause time | ? | ✓ | [2][5] |
-| F10 | Next frame (while paused) | ? | ✓ | [2][5] |
-| K | Move a few metres forward, through walls | ✓ | ✓ | [3][5][8] |
-| O | Control the focused NPC; again on yourself to return | ✓ | ✓ | [3][5][8] |
-| H | Hero hurts himself | ✓ | ✓ | [5][8] |
-| Z | Hero walks in circles | ✓ | ✓ | [5][8] |
-| C | Focused NPC attacks | ? | ✓ | [5] |
-| F | First-person view | ? | ✓ | [5] |
-| G | Show frame rate | ? | ✓ | [5] |
-| Alt+P | Show position | ? | ✓ | [2][5] |
-| Alt+O | Debug info | ? | ✓ | [5] |
-| Alt+K | Combat system info | ? | ✓ | [5] |
-| Alt+E | Environment values | ? | ✓ | [5] |
-| Alt+U | Show waynet | ? | ✓ | [5] |
-| Alt+Ü | Toggle active camera | ? | ✓ | [5] |
+| Key | What it does | G1 | G2 | VR | Ref |
+|---|---|---|---|---|---|
+| F2 | Open / close console | ✓ | ✓ | – | [2][4][5][8][9] |
+| F3 | Fullscreen ↔ window | ✓ | ✓ | – | [2][5][8] |
+| F4 | Normal camera (reset to hero) | ✓ | ✓ | – | [2][5][8] |
+| F5 | Freeze camera position | ✓ | ✓ | – | [2][5][8] |
+| F6 | Free camera, hero stays | ✓ | ✓ | – | [2][5][8] |
+| F7 | Jump to another section / pinned camera | ✓ | ✓ | – | [2][5][8] |
+| F8 | Refill HP + mana, revive; with a movement key the hero flies | ✓ | ✓ | – | [3][5][8] |
+| F9 | Pause time | ? | ✓ | – | [2][5] |
+| F10 | Next frame (while paused) | ? | ✓ | – | [2][5] |
+| K | Move a few metres forward, through walls | ✓ | ✓ | ≈ goto forward (4 m, 1 m up) | [3][5][8] |
+| O | Control the focused NPC; again on yourself to return | ✓ | ✓ | – | [3][5][8] |
+| H | Hero hurts himself | ✓ | ✓ | – | [5][8] |
+| Z | Hero walks in circles | ✓ | ✓ | – | [5][8] |
+| C | Focused NPC attacks | ? | ✓ | – | [5] |
+| F | First-person view | ? | ✓ | – | [5] |
+| G | Show frame rate | ? | ✓ | – | [5] |
+| Alt+P | Show position | ? | ✓ | – | [2][5] |
+| Alt+O | Debug info | ? | ✓ | – | [5] |
+| Alt+K | Combat system info | ? | ✓ | – | [5] |
+| Alt+E | Environment values | ? | ✓ | – | [5] |
+| Alt+U | Show waynet | ? | ✓ | – | [5] |
+| Alt+Ü | Toggle active camera | ? | ✓ | – | [5] |
 
 Outside Marvin mode (G2) [4]: Ctrl+Alt+F8 resets the player's position, Shift+Esc opens a blocked main menu,
 F1-F4 change view distance.
