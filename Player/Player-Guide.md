@@ -222,8 +222,6 @@ scrollsSingleUse=1
 ; ... Single-use scrolls (menu "Single-use scrolls"): 1=a cast uses the scroll up like in Gothic, 0=scrolls are cast forever
 throwableSpells=1
 ; ... Thrown spells (menu "Thrown spells"): 1=hold the rune, charge with the trigger, swing and let go to throw projectile spells (firebolt, ...), 0=they are cast like other spells
-twoHandSpellCharge=1
-; ... Two-hand charge (menu "Two-hand charge"): 1=a charged spell (fireball, fire rain, ...) grows only while both hands are together, 0=one hand is enough
 favoritesRing=1
 ; ... Favorites ring (menu "Favorites ring"): 1=both hands up (empty) + both triggers held for 1 s open the favorites ring with your equipped spells, weapons, favorite items and money, 0=off
 pickpocketPurse=1
