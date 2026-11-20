@@ -2,6 +2,8 @@
 
 Reference list of the achievements of the official Gothic releases, collected as input for Gothic-Unity's own local achievement system (see `Docs/adr/2026-11-20-achievements.md` and `Docs/achievements.md` in the game repo). Gothic-Unity does **not** use these titles, texts or icons: it has its own list with its own wording, inspired by the moments below.
 
+**How to read the tables:** everything on this page is the *original* (official) achievement list - nothing here is ours. Each row is one achievement: the **bold line is its title**, the line below its description. The *English* column is the official English text (Xbox), the *German* column the official German text (PlayStation), and *Icon shows* describes the official icon. Gothic-Unity's own titles and texts (English and German) are in `Docs/achievements.md`, section "Our list", in the game repo.
+
 Collected on 2026-11-20. The icons are THQ Nordic's artwork and are only described here, not shown or copied. Follow the source links to see them.
 
 | Release | Platforms with achievements | Count |
