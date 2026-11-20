@@ -1,10 +1,6 @@
 **Contents**<br>
 [[Home]]<br>
 
-# Project
-[[State of Play]]<br>
-[[State of Play: branches|State-of-Play-Branches]]<br>
-
 # For Players
 [[Player's Guide|Player Guide]]<br>
 [[Cheats & Marvin Mode|Cheats and Marvin Mode]]<br>
