@@ -1,4 +1,4 @@
-# Official Achievements (Reference)
+# Achievements (Reference)
 
 Reference list of the achievements of the official Gothic releases, collected as input for Gothic-Unity's own local achievement system (see `Docs/adr/2026-11-20-achievements.md` and `Docs/achievements.md` in the game repo). Gothic-Unity does **not** use these titles, texts or icons: it has its own list with its own wording, inspired by the same moments (columns *Gothic-Unity*).
 
