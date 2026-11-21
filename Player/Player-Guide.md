@@ -141,7 +141,7 @@ The `GameSettings.json` file can be used to modify some of Gothic Unity's settin
 | ModFolders | GameSettings.json | No | `[]` | Mods installed in their own copy of a game (e.g. Mroczne Tajemnice next to Gothic) instead of into the game folder. List of `{ "GameVersion": "Gothic1" \| "Gothic2", "Path": "..." }`. Each folder's `system/` game inis show up in the game profile list next to the game's own. A folder without a game ini is skipped with a warning. |
 | AchievementsEnabled | GameSettings.json | No | `true` | Achievements on or off. Off: nothing is recorded and no pop-ups appear. |
 
-Unlocked achievements are stored per game in the `Achievements` folder of the persistent data folder (e.g. `Achievements/Gothic1.json`). See [[Achievements]] for the list.
+Unlocked achievements are stored per game in the `Achievements` folder of the persistent data folder (e.g. `Achievements/Gothic1.json`). Every achievement is earned in a tier - Innos (no cheats, never went back to an older save), Adanos (normal play with saving and loading) or Beliar (cheats used). See [[Achievements]] for the tiers and the list.
 
 Example with one mod folder (Windows users: escape the backslashes):
 ```json
