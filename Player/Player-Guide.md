@@ -139,6 +139,9 @@ The `GameSettings.json` file can be used to modify some of Gothic Unity's settin
 | GothicIPath | GameSettings.json | No | - **PCVR:** C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic <br/> - **Android (Pico4/Quest2):** /sdcard/Android/data/com.GothicUnity/files/Gothic1 | (PCVR only) Gothic Unity requires a full Gothic1 installation/file-dump at runtime. Name its location here (Windows users: Escape the backslash with `\\`). <br>This setting gets ignored on Android (e.g. Pico 4/Quest 2). |
 | LogLevel | GameSettings.json | No | Warning | Defines the level of logging that will be saved. Values are: Message/Warning/Error. |
 | ModFolders | GameSettings.json | No | `[]` | Mods installed in their own copy of a game (e.g. Mroczne Tajemnice next to Gothic) instead of into the game folder. List of `{ "GameVersion": "Gothic1" \| "Gothic2", "Path": "..." }`. Each folder's `system/` game inis show up in the game profile list next to the game's own. A folder without a game ini is skipped with a warning. |
+| AchievementsEnabled | GameSettings.json | No | `true` | Achievements on or off. Off: nothing is recorded and no pop-ups appear. |
+
+Unlocked achievements are stored per game in the `Achievements` folder of the persistent data folder (e.g. `Achievements/Gothic1.json`). See [[Achievements]] for the list.
 
 Example with one mod folder (Windows users: escape the backslashes):
 ```json
