@@ -173,6 +173,8 @@ playLogoVideos=1
 [SOUND]
 musicVolume=1
 musicEnabled=1
+soundVolume=1
+; ... Sound effects slider (menu "Sound effects"), 0..1, default 1 = each sound at Gothic's own volume. Affects sound effects only, not voices or music
 
 [INTERNAL]
 playerInstanceName=PC_HERO
