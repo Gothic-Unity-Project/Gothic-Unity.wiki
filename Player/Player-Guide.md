@@ -12,6 +12,7 @@
   * [Supported ini settings](#supported-ini-settings)
 * [Logging](#logging)
 * [Controls](#controls)
+* [What's new (Chronicle)](#whats-new-chronicle)
 
 
 # Setup
@@ -302,3 +303,15 @@ Current controls can be viewed inside Gothic menu (main menu and ingame Menu).
 Look out for the Gothic Unity logo and click on it. It will show you the control scheme for your device.
 
 Cheats (Marvin mode) and their support in Gothic Unity are listed on [[Cheats and Marvin Mode]].
+
+
+# What's new (Chronicle)
+
+The Chronicle tells you what changed in each release of Gothic Unity. It is written for players and shows up inside the game.
+
+* **In VR:** Open the help panel (the same one as the controls, via the Gothic Unity logo). Choose the tab "Chronicle".
+* **Profile menu:** If you have more than one game or mod installed, the game profile menu has a "What's new" button.
+
+A red seal appears on the logo, the Chronicle tab and the "What's new" button when there is a release you have not read yet. Open the Chronicle and the seal goes away. Paging back to older releases does not bring it back. It returns with the next release.
+
+The game remembers what you have read in `Chronicle.json` in the game's data folder (the same folder as the [log files](#logging)). Delete the file to see the seal again.
