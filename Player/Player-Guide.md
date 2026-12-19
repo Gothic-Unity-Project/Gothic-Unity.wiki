@@ -222,6 +222,14 @@ heroBlock=1
 ; ... 1=both hands on a melee weapon and both triggers held parry like Gothic, 0=no blocking
 stabFinish=1
 ; ... Finishing off a knocked out human: 1=stab and hold the blade in for 2 s, 0=any weapon hit
+directionalBlock=1
+; ... 1=a block covers only what the hero looks at, within 60 degrees, 0=every side
+recoverySwing=1
+; ... 1=a swing while the weapon recovers is a weak hit, 0=nothing happens
+hitStop=1
+; ... 1=the weapon pauses where it hit an NPC, 0=it doesn't
+weaponWeight=1
+; ... 1=weapons have weight in the hand, easier to hold with more strength, 0=weightless
 crossbowReload=1
 ; ... Crossbow after a shot: 1=pull the string back with the other hand until it locks, 0=reloads by itself after 1.5 s
 scrollsSingleUse=1
