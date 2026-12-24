@@ -5,7 +5,7 @@
 # Table of Contents
 * [Setup](#setup)
   * [Installing the Game Assets](#installing-the-game-assets)
-    * [Platform: PCVR (Windows)](#platform-pcvr)
+    * [Platform: PCVR (Windows+Linux)](#platform-pcvr)
     * [Platform: Quest/Pico](#platform-quest-and-pico)
   * [Activate SpeechToText](#speech-to-text)
 * [Configuration](#configuration)
