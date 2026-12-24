@@ -303,7 +303,7 @@ unityFallbackLanguage=
 # Logging
 
 Where to find the log files?
-* **PCVR:** Location directory for the logging file: `%USERPROFILE%\AppData\LocalLow\GothicUnityProject\GothicUnity\Gothic-Unity.log.txt`
+* **PCVR:** Location directory for the logging file: `%USERPROFILE%\AppData\LocalLow\GothicUnityProject\GothicUnity\Logs\Gothic-Unity.log.txt`
 * **Mobile VR (Quest2/Pico4):** Location directory for the logging file:`/sdcard/Android/data/org.gothic.unity/files/Gothic-Unity.log.txt`
 
 
