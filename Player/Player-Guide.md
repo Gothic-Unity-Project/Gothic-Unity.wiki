@@ -39,7 +39,9 @@ This process differs between different devices so make sure to choose the right 
 ---
 
 ### Platform: PCVR
-<img alt="Windows logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Windows_logo_-_2012.svg/240px-Windows_logo_-_2012.svg.png" width="100"/>
+<img alt="Windows logo" src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Windows_logo_and_wordmark_-_2021.svg" width="100"/>
+<br/>
+<img alt="Linux logo" src="https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg?" width="100"/>
 
 When playing on PC, all you will need to do is point Gothic Unity to your Gothic 1 installation directory. This can be done by setting the path in the [GameSettings](#configuration). This needs to be done before starting the game.
 
@@ -54,9 +56,9 @@ Information on where the `GameSettings.json` is located and more about the other
 ---
 
 ### Platform: Quest and Pico
-<img alt="Pico logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Pico_website_logo.svg/320px-Pico_website_logo.svg.png" width="100"/>
+<img alt="Pico logo" src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Pico_website_logo.svg" width="100"/>
 <br/>
-<img alt="Meta logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Meta-Logo.png/320px-Meta-Logo.png" width="100"/>
+<img alt="Meta logo" src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg" width="100"/>
 
 To get the Gothic assets onto your headset you have to copy them to the Gothic Unity data directory on your headset: `/sdcard/Android/data/org.gothic.unity/files/Gothic1/`. Make sure that the Gothic1's game files are in their own subfolder (`files/Gothic1`).
 
