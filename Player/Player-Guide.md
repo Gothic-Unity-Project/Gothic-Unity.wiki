@@ -58,7 +58,7 @@ Information on where the `GameSettings.json` is located and more about the other
 <br/>
 <img alt="Meta logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Meta-Logo.png/320px-Meta-Logo.png" width="100"/>
 
-To get the Gothic assets onto your headset you have to copy them to the Gothic Unity data directory on your headset: `/sdcard/Android/data/com.GothicUnity/files/Gothic1/`. Make sure that the Gothic1's game files are in their own subfolder (`files/Gothic1`).
+To get the Gothic assets onto your headset you have to copy them to the Gothic Unity data directory on your headset: `/sdcard/Android/data/org.gothic.unity/files/Gothic1/`. Make sure that the Gothic1's game files are in their own subfolder (`files/Gothic1`).
 
 > [!NOTE]
 > Start the game once to let it create the folder structures automatically for you.
@@ -66,7 +66,7 @@ To get the Gothic assets onto your headset you have to copy them to the Gothic U
 
 After copying your Gothic game files, the folders should look something like this:
 ```
-/sdcard/Android/data/com.GothicUnity
+/sdcard/Android/data/org.gothic.unity
 |-- files
 |---- GameSettings.json (Automatically created during first game start. It's values can be altered.)
 |---- Gothic-Unity.log.txt (Re-created during every game start. Useful for troubleshootings.)
@@ -137,7 +137,7 @@ The `GameSettings.json` file can be used to modify some of Gothic Unity's settin
 
 | Setting | Location | Required | Default | Description |
 |----|----|----|----|----|
-| GothicIPath | GameSettings.json | No | - **PCVR:** C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic <br/> - **Android (Pico4/Quest2):** /sdcard/Android/data/com.GothicUnity/files/Gothic1 | (PCVR only) Gothic Unity requires a full Gothic1 installation/file-dump at runtime. Name its location here (Windows users: Escape the backslash with `\\`). <br>This setting gets ignored on Android (e.g. Pico 4/Quest 2). |
+| GothicIPath | GameSettings.json | No | - **PCVR:** C:\\Program Files (x86)\\Steam\\steamapps\\common\\Gothic <br/> - **Android (Pico4/Quest2):** /sdcard/Android/data/org.gothic.unity/files/Gothic1 | (PCVR only) Gothic Unity requires a full Gothic1 installation/file-dump at runtime. Name its location here (Windows users: Escape the backslash with `\\`). <br>This setting gets ignored on Android (e.g. Pico 4/Quest 2). |
 | LogLevel | GameSettings.json | No | Warning | Defines the level of logging that will be saved. Values are: Message/Warning/Error. |
 | ModFolders | GameSettings.json | No | `[]` | Mods installed in their own copy of a game (e.g. Mroczne Tajemnice next to Gothic) instead of into the game folder. List of `{ "GameVersion": "Gothic1" \| "Gothic2", "Path": "..." }`. Each folder's `system/` game inis show up in the game profile list next to the game's own. A folder without a game ini is skipped with a warning. |
 | AchievementsEnabled | GameSettings.json | No | `true` | Achievements on or off. Off: nothing is recorded and no pop-ups appear. |
@@ -155,7 +155,7 @@ Example with one mod folder (Windows users: escape the backslashes):
 
 Where to find the `GameSettings.json`:
 * **PCVR:** Location is inside download/installation directory: `.\GVR_Data\StreamingAssets\GameSettings.json`
-* **Mobile VR (Quest2/Pico4):** After starting the game for the first time (and/or the file doesn't exist), it will create the `GameSettings.json` file at `/sdcard/Android/data/com.Gothic.Unity/files/GameSettings.json`
+* **Mobile VR (Quest2/Pico4):** After starting the game for the first time (and/or the file doesn't exist), it will create the `GameSettings.json` file at `/sdcard/Android/data/org.gothic.unity/files/GameSettings.json`
 
 ## Supported ini settings
 
@@ -302,7 +302,7 @@ unityFallbackLanguage=
 
 Where to find the log files?
 * **PCVR:** Location directory for the logging file: `%USERPROFILE%\AppData\LocalLow\GothicUnityProject\GothicUnity\Gothic-Unity.log.txt`
-* **Mobile VR (Quest2/Pico4):** Location directory for the logging file:`/sdcard/Android/data/com.GothicUnity/files/Gothic-Unity.log.txt`
+* **Mobile VR (Quest2/Pico4):** Location directory for the logging file:`/sdcard/Android/data/org.gothic.unity/files/Gothic-Unity.log.txt`
 
 
 # Controls
